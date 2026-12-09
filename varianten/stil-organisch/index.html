@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<!--
+  KAPi – Kappelrodeck International · Bürgertreff KaM·in
+  Stilrichtung „Weich und organisch“ (Mockup-Startseite, Branding 2026 – Logo „Ring“)
+  Inhalte 1:1 aus der Studio-Variante übernommen (verbindlich). Platzhalter siehe dort (TODO: prüfen).
+  Bildfelder sind gestaltete Pastellformen mit angeschnittenem Ring-Zeichen – Fotos folgen.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAPi – Kappelrodeck International · Bürgertreff KaM·in</title>
+  <meta name="description" content="Komm herein: Der Bürgertreff KaM·in am Marktplatz 108 in Kappelrodeck. Ein Ort von KAPi – Kappelrodeck International. Alles kostenlos, ohne Anmeldung, alle willkommen.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../../assets/logo/ring-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- JS-Klasse früh setzen: Reveal-Zustände greifen nur mit JS, ohne JS bleibt alles sichtbar -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <!-- Wiederverwendbare Formen: Ring-Zeichen (Original und Tint, aus ring-mark.svg) und drei Wellen als Abschnittsübergänge -->
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="ring" viewBox="4.03 -6.98 91.94 91.94">
+      <path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+      <path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+      <path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+      <path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+      <path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+      <circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+      <circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+      <circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+      <circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+      <circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+    </symbol>
+    <symbol id="ring-tint" viewBox="4.03 -6.98 91.94 91.94">
+      <path fill="#e59eba" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+      <path fill="#bcd5a1" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+      <path fill="#f8cd9a" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+      <path fill="#91ceed" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+      <path fill="#f29c98" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+      <circle cx="11.03" cy="72.5" r="7" fill="#e59eba"/>
+      <circle cx="11.03" cy="27.5" r="7" fill="#bcd5a1"/>
+      <circle cx="50" cy="5" r="7" fill="#f8cd9a"/>
+      <circle cx="88.97" cy="27.5" r="7" fill="#91ceed"/>
+      <circle cx="88.97" cy="72.5" r="7" fill="#f29c98"/>
+    </symbol>
+    <!-- Wellen: sitzen am UNTEREN Rand eines Abschnitts (per CSS vertikal gespiegelt) und tragen unter der Kurve
+         die Farbe des folgenden Abschnitts – Dekorformen enden so an der Kurve, nie an einer geraden Kante -->
+    <symbol id="wave-a" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V40C1250 118 1010 6 740 54C470 102 230 110 0 36Z"/></symbol>
+    <symbol id="wave-b" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V78C1200 4 920 112 640 64C380 20 200 30 0 84Z"/></symbol>
+    <symbol id="wave-c" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V26C1340 100 1120 116 860 76C560 30 360 8 0 70Z"/></symbol>
+  </svg>
+
+  <!-- ============ HEADER: schwebende Pille ============ -->
+  <header class="site-header" id="top">
+    <div class="header-pill">
+      <a class="brand" href="#top" aria-label="KAPi – zur Startseite">
+        <img src="../../assets/logo/ring-primary.svg" alt="KAPi – Kappelrodeck International" width="263" height="82">
+      </a>
+
+      <div class="nav-panel" id="nav-panel">
+        <nav class="site-nav" aria-label="Hauptnavigation">
+          <ul>
+            <li><a href="#kamin">KaM·in</a></li>
+            <li><a href="#programm">Programm</a></li>
+            <li><a href="#angebote">Angebote</a></li>
+            <li><a href="#aktuelles">Aktuelles</a></li>
+            <li><a href="#ueber-uns">Über uns</a></li>
+            <li><a href="#mitmachen">Mitmachen</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="nav-panel-foot">
+          <a class="btn btn-ink nav-panel-cta" href="#kamin">Komm vorbei</a>
+          <div class="lang-switch lang-switch-panel" role="group" aria-label="Sprache wählen">
+            <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+            <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська">UA</button>
+            <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <div class="lang-switch lang-switch-header" role="group" aria-label="Sprache wählen">
+          <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+          <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська">UA</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+        <a class="btn btn-ink btn-small header-cta" href="#kamin">Komm vorbei</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menü öffnen">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO: eine große orange Form läuft über den rechten Rand, das Ring-Zeichen ruht darin;
+         Blau schiebt sich unten in die Textspalte. Die Headline ragt in die Form. ============ -->
+    <section style="--wave-h: clamp(60px, 12vw, 200px)" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-blob hero-blob-a" data-parallax="0.06"><span></span></div>
+        <div class="hero-blob hero-blob-b" data-parallax="0.14"><span></span></div>
+      </div>
+
+      <!-- Die Formen: Orange trägt das Zeichen (Parallaxe auf dem Container, Atmen und Einstieg auf der Haut) -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob blob-orange" data-parallax="-0.05">
+          <span class="blob-skin"></span>
+          <span class="hero-ring"><img src="../../assets/logo/ring-mark.svg" alt="" width="92" height="92"></span>
+        </div>
+        <div class="blob blob-blue" data-parallax="0.12"><span class="blob-skin"></span></div>
+      </div>
+
+      <div class="wrap hero-copy">
+        <p class="kicker hero-kicker">KAPi – Kappelrodeck International · Bürgertreff KaM·in</p>
+        <h1 class="hero-title" id="hero-title"><span class="hero-word">Komm</span> <span class="hero-word hero-word-serif">herein.</span></h1>
+        <p class="hero-lead">KaM·in – gesprochen wie „Come in“. Der Bürgertreff am Kappler Marktplatz. Für alle, die hier leben. Egal, seit wann.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#programm"><span>Zum Wochenprogramm</span><svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-soft" href="#kontakt"><span>So findest du uns</span></a>
+        </div>
+        <ul class="facts" aria-label="Das Wichtigste">
+          <li class="fact" style="--bg:var(--gruen-pastel);--c:var(--green)"><span class="dot"></span>Alles kostenlos.</li>
+          <li class="fact" style="--bg:var(--blau-pastel);--c:var(--blue)"><span class="dot"></span>Ohne Anmeldung.</li>
+          <li class="fact" style="--bg:var(--pink-pastel);--c:var(--pink)"><span class="dot"></span>Alle willkommen.</li>
+          <li class="fact" style="--bg:var(--gelb-pastel);--c:var(--yellow)"><span class="dot"></span>Mo–Sa am Nachmittag.</li>
+        </ul>
+      </div>
+
+      <!-- Handschrift-Akzent 1/2 -->
+      <div class="wrap hero-sign">
+        <img class="claim" src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="Stark durch Vielfalt." width="1396" height="187">
+        <span class="hero-sign-text">Ein Ort von KAPi – Kappelrodeck International</span>
+      </div>
+      <svg class="wave" style="--next: var(--orange-soft)" aria-hidden="true" focusable="false"><use href="#wave-a"/></svg>
+    </section>
+
+    <!-- ============ KaM·in: drei Schnellantworten als Kreise, ein Kieselstein als Bild ============ -->
+    <section style="--wave-h: clamp(28px, 4vw, 56px)" class="sec tone tone-orange" id="kamin" aria-labelledby="kamin-title">
+      <div class="deco deco-ring deco-ring-kamin" aria-hidden="true" data-parallax="0.08"><svg viewBox="4.03 -6.98 91.94 91.94"><use href="#ring-tint"/></svg></div>
+      <div class="wrap kamin-grid">
+        <div class="kamin-head">
+          <img class="kamin-lockup reveal" src="../../assets/logo/ring-kamin.svg" alt="Bürgertreff KaM·in – Kappler Marktplatz" width="334" height="82">
+          <p class="kicker reveal">Der Bürgertreff am Kappler Marktplatz</p>
+          <h2 class="h2 reveal" id="kamin-title">Ein langer Tisch, viele Stühle, immer Tee.</h2>
+          <p class="lead reveal">KaM·in ist ein Raum am Marktplatz mit einem langen Tisch, vielen Stühlen und immer einer Kanne Tee. Hier lernst du Leute aus Kappelrodeck kennen – und Leute aus der ganzen Welt. Du kommst, wann du magst, bleibst, so lange du willst, und niemand fragt nach einem Formular.</p>
+        </div>
+
+        <dl class="answers">
+          <div class="answer answer-1 reveal reveal-pop" style="--bg:var(--gelb-pastel);--deep:var(--gelb-deep)">
+            <dt>Wann?</dt>
+            <dd>Montag bis Samstag, am Nachmittag.</dd>
+          </div>
+          <div class="answer answer-2 reveal reveal-pop" style="--bg:var(--blau-pastel);--deep:var(--blau-deep)">
+            <dt>Wo?</dt>
+            <dd>Marktplatz&nbsp;108, Kappelrodeck.</dd>
+          </div>
+          <div class="answer answer-3 reveal reveal-pop" style="--bg:var(--gruen-pastel);--deep:var(--gruen-deep)">
+            <dt>Bin ich willkommen?</dt>
+            <dd>Ja. Genau so, wie du bist.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="wrap kamin-foot">
+        <figure class="foto foto-1 reveal reveal-pop" style="--f-bg:var(--blau-pastel)">
+          <!-- TODO: echtes Foto (Shotlist Nr. 3: Tee wird eingeschenkt) -->
+          <div class="foto-field"><svg class="foto-ring" viewBox="4.03 -6.98 91.94 91.94" aria-hidden="true" focusable="false"><use href="#ring-tint"/></svg></div>
+          <figcaption>Foto folgt: Tee wird eingeschenkt</figcaption>
+        </figure>
+        <div class="kamin-note reveal">
+          <p class="kamin-name">KaM·in – gesprochen wie das englische „Come in“. Schön, dass du da bist.</p>
+          <p class="text-2">Ein Tee, ein Gespräch, ein Spiel. Mehr braucht es nicht, um anzukommen. Wir freuen uns auf dich.</p>
+          <a class="link-arrow" href="#programm"><span>Zum Wochenprogramm</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <svg class="wave" style="--next: var(--paper)" aria-hidden="true" focusable="false"><use href="#wave-b"/></svg>
+    </section>
+
+    <!-- ============ PROGRAMM: geschwungene Zeitleiste ============ -->
+    <section class="sec sec-white" id="programm" aria-labelledby="programm-title">
+      <div class="wrap prog-head">
+        <div class="reveal">
+          <p class="kicker">Programm</p>
+          <h2 class="h2" id="programm-title">Diese Woche im KaM·in.</h2>
+        </div>
+        <div class="prog-intro reveal">
+          <p class="text-2">Jede Woche das Gleiche, und das ist gut so: Du weißt, wann jemand da ist. Alles kostenlos, ohne Anmeldung. Kommst du einmal, kennst du beim zweiten Mal schon Namen.</p>
+          <div class="btn-row">
+            <button class="btn btn-soft" type="button" id="print-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Programm drucken</span></button>
+            <!-- TODO: prüfen – Link zum Monatsprogramm (PDF), bis dahin deaktiviert -->
+            <button class="btn btn-soft" type="button" disabled><span>Monatsprogramm als PDF</span></button>
+          </div>
+          <div class="print-only">
+            <p><strong>Bürgertreff KaM·in</strong> · Marktplatz 108, 77876 Kappelrodeck</p>
+            <p>Geöffnet Montag bis Samstag am Nachmittag · alles kostenlos, ohne Anmeldung</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="prog-note" id="prog-note" hidden></p>
+        <ol class="timeline" id="timeline">
+          <svg class="tl-curve" aria-hidden="true" focusable="false"><path d=""/></svg>
+
+          <li class="tl-item" data-day="1" style="--c:#6aa12f;--bg:var(--gruen-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Montag</p>
+              <h3 class="tl-title">Wir sprechen Deutsch</h3>
+              <p class="tl-desc">Deutsch üben am Tisch, nicht an der Tafel. Alle Niveaus.</p>
+              <span class="tl-time">15:00–16:30</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="1" style="--c:#0a93d6;--bg:var(--blau-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker tl-day-again">Montag</p>
+              <h3 class="tl-title">Hausaufgabenhilfe / ABC</h3>
+              <p class="tl-desc">Für Kinder mit Hausaufgaben – und für Erwachsene, die Lesen und Schreiben lernen.</p>
+              <span class="tl-time">16:30–18:00</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="3" style="--c:#e2231a;--bg:var(--rot-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Mittwoch</p>
+              <h3 class="tl-title">Feierabendtreff <span class="badge">1× im Monat</span></h3>
+              <p class="tl-desc">Ein Abend für alle, die schon lange hier leben, und für alle, die gerade angekommen sind.</p>
+              <span class="tl-time">18:00–22:00</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="4" style="--c:#c52866;--bg:var(--pink-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Donnerstag</p>
+              <h3 class="tl-title">Nadelspielereien</h3>
+              <p class="tl-desc">Nähen, Stricken, Häkeln – Wolle und Stoff sind da.</p>
+              <span class="tl-time">15:00–17:00</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="5" style="--c:#ef8f1e;--bg:var(--orange-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Freitag</p>
+              <h3 class="tl-title">Spieletreff</h3>
+              <p class="tl-desc">Karten und Brettspiele für alle Altersstufen.</p>
+              <span class="tl-time">15:00–17:00</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="6" style="--c:#f4b400;--bg:var(--gelb-pastel)">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Samstag</p>
+              <h3 class="tl-title">Offene Musikwerkstatt</h3>
+              <p class="tl-desc">Instrumente stehen bereit, Noten sind nicht nötig.</p>
+              <span class="tl-time tl-time-text">nach Vereinbarung</span>
+            </div>
+          </li>
+          <li class="tl-item" data-day="0" style="--c:#ef8f1e;--bg:var(--orange-pastel)">
+            <span class="tl-dot tl-dot-gradient" aria-hidden="true"></span>
+            <div class="tl-body reveal">
+              <p class="tl-day kicker">Sondertermin</p>
+              <h3 class="tl-title">Afrikanisches Trommeln</h3>
+              <p class="tl-desc">Für Kinder und Erwachsene, kein Vorwissen nötig.</p>
+              <span class="tl-time tl-time-text">nach Ankündigung</span>
+            </div>
+          </li>
+        </ol>
+        <p class="prog-foot text-2 reveal">Dazu kommen das Sommerfest, Workshops und alles, was Leute aus dem Ort vorschlagen. Das Monatsprogramm gibt es als PDF – zum Ausdrucken, Aufhängen und Weitergeben.</p>
+      </div>
+      <svg class="wave" style="--next: var(--gelb-soft)" aria-hidden="true" focusable="false"><use href="#wave-c"/></svg>
+    </section>
+
+    <!-- ============ HIGHLIGHTS: drei Kieselsteine in drei Größen ============ -->
+    <section style="--wave-h: clamp(70px, 14vw, 220px)" class="sec tone tone-gelb" aria-labelledby="highlights-title">
+      <div class="wrap">
+        <div class="hl-head reveal">
+          <p class="kicker">Was bleibt</p>
+          <h2 class="h2" id="highlights-title">Was bei uns bleibt.</h2>
+          <p class="text-2 intro">Manche Nachmittage vergisst man nicht: das Sommerfest, an dem der Marktplatz voll war. Das Trommeln, das man bis zur Kirche hörte. Hier sammeln wir, was uns ausmacht.</p>
+        </div>
+
+        <div class="hl-cluster">
+          <a class="hl hl-1 reveal" href="#aktuelles">
+            <figure class="foto" style="--f-bg:var(--orange-pastel)">
+              <!-- TODO: echtes Foto (Shotlist Nr. 20: lange Tafel auf dem Marktplatz) -->
+              <div class="foto-field"><svg class="foto-ring foto-ring-left" viewBox="4.03 -6.98 91.94 91.94" aria-hidden="true" focusable="false"><use href="#ring-tint"/></svg></div>
+              <figcaption>Foto folgt: Lange Tafel beim Sommerfest</figcaption>
+            </figure>
+            <span class="hl-body">
+              <span class="kicker">Fest</span>
+              <span class="h3">Sommerfest am Marktplatz</span>
+              <span class="text-2 hl-text">Einmal im Jahr deckt der Marktplatz den Tisch: Essen aus vielen Ländern, Musik aus der Musikwerkstatt, Trommeln und eine Spielecke für Kinder. Bring gern ein Gericht aus deiner Heimat mit.</span>
+            </span>
+          </a>
+          <a class="hl hl-2 reveal" href="#angebote">
+            <figure class="foto" style="--f-bg:var(--rot-pastel)">
+              <!-- TODO: echtes Foto (Shotlist Nr. 11: Hände auf dem Trommelfell) -->
+              <div class="foto-field"><svg class="foto-ring foto-ring-top" viewBox="4.03 -6.98 91.94 91.94" aria-hidden="true" focusable="false"><use href="#ring-tint"/></svg></div>
+              <figcaption>Foto folgt: Hände auf dem Trommelfell</figcaption>
+            </figure>
+            <span class="hl-body">
+              <span class="kicker">Rhythmus</span>
+              <span class="h3">Afrikanisches Trommeln</span>
+              <span class="text-2 hl-text">Ein Nachmittag, an dem der Marktplatz schneller schlägt. Für Kinder und Erwachsene, kein Vorwissen nötig.</span>
+            </span>
+          </a>
+          <a class="hl hl-3 reveal" href="#ueber-uns">
+            <figure class="foto" style="--f-bg:var(--blau-pastel)">
+              <!-- TODO: echtes Foto (Shotlist Nr. 15: das KAPi-Team vor der Tür) -->
+              <div class="foto-field"><svg class="foto-ring" viewBox="4.03 -6.98 91.94 91.94" aria-hidden="true" focusable="false"><use href="#ring-tint"/></svg></div>
+              <figcaption>Foto folgt: Das KAPi-Team vor der Tür</figcaption>
+            </figure>
+            <span class="hl-body">
+              <span class="kicker">Netzwerk</span>
+              <span class="h3">KAPi – wer steht dahinter</span>
+              <span class="text-2 hl-text">Nachbarn, Vereine, Sprachpaten und die Gemeinde. Menschen, die ihre Zeit schenken, damit niemand fremd bleiben muss.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <svg class="wave" style="--next: var(--paper)" aria-hidden="true" focusable="false"><use href="#wave-a"/></svg>
+    </section>
+
+    <!-- ============ ANGEBOTE: sieben Kieselsteine als Haufen – überlappend, gedreht, einer läuft bis an den Rand ============ -->
+    <section class="sec sec-white" id="angebote" aria-labelledby="angebote-title">
+      <div class="wrap offers-head reveal">
+        <p class="kicker">Was bei uns läuft</p>
+        <h2 class="h2" id="angebote-title">Sieben Gründe vorbei&shy;zukommen.</h2>
+        <p class="text-2 intro">Alles kostenlos, ohne Anmeldung. Du brauchst nichts mitzubringen – nur dich. Und gern jemanden, der auch noch nie da war.</p>
+      </div>
+      <ul class="wrap pebbles">
+        <li class="pebble pb-1 reveal reveal-pop" style="--bg:var(--gruen-pastel);--deep:var(--gruen-deep)">
+          <a href="#programm">
+            <span class="pb-when">Mo · 15:00–16:30 · kostenlos</span>
+            <span class="pb-title">Wir sprechen Deutsch</span>
+            <span class="pb-desc">Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst – und jemand hört zu.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-2 reveal reveal-pop" style="--bg:var(--blau-pastel);--deep:var(--blau-deep)">
+          <a href="#programm">
+            <span class="pb-when">Mo · 16:30–18:00 · kostenlos</span>
+            <span class="pb-title">Hausaufgabenhilfe / ABC</span>
+            <span class="pb-desc">Für Kinder mit Hausaufgaben und für Erwachsene, die Lesen und Schreiben neu lernen. Geduld ist da, Stifte auch.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-3 reveal reveal-pop" style="--bg:var(--rot-pastel);--deep:var(--rot-deep)">
+          <a href="#programm">
+            <span class="pb-when">Mi · 18:00–22:00 · kostenlos <span class="badge">1× im Monat</span></span>
+            <span class="pb-title">Feierabendtreff</span>
+            <span class="pb-desc">Ein Abend für alle, die schon lange hier leben, und für alle, die gerade angekommen sind. Reden, lachen, sitzen bleiben.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-4 reveal reveal-pop" style="--bg:var(--pink-pastel);--deep:var(--pink-deep)">
+          <a href="#programm">
+            <span class="pb-when">Do · 15:00–17:00 · kostenlos</span>
+            <span class="pb-title">Nadelspielereien</span>
+            <span class="pb-desc">Nähen, Stricken, Häkeln – Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-5 reveal reveal-pop" style="--bg:var(--orange-pastel);--deep:var(--orange-deep)">
+          <a href="#programm">
+            <span class="pb-when">Fr · 15:00–17:00 · kostenlos</span>
+            <span class="pb-title">Spieletreff</span>
+            <span class="pb-desc">Karten und Brettspiele für alle Altersstufen. Spielen versteht man in jeder Sprache.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-6 reveal reveal-pop" style="--bg:var(--gelb-pastel);--deep:var(--gelb-deep)">
+          <a href="#programm">
+            <span class="pb-when">Sa · nach Vereinbarung · kostenlos</span>
+            <span class="pb-title">Offene Musikwerkstatt</span>
+            <span class="pb-desc">Instrumente stehen bereit, Noten sind nicht nötig. Wer einen Rhythmus hat, ist Musiker.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li class="pebble pb-7 reveal reveal-pop" style="--bg:linear-gradient(135deg, var(--gelb-pastel), var(--orange-pastel));--deep:var(--orange-deep)">
+          <a href="#aktuelles">
+            <span class="pb-when">nach Ankündigung · kostenlos</span>
+            <span class="pb-title">Afrikanisches Trommeln</span>
+            <span class="pb-desc">Ein Nachmittag, an dem der Marktplatz schneller schlägt. Für Kinder und Erwachsene, kein Vorwissen nötig.</span>
+            <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      </ul>
+      <svg class="wave" style="--next: var(--paper-warm)" aria-hidden="true" focusable="false"><use href="#wave-b"/></svg>
+    </section>
+
+    <!-- ============ AKTUELLES: Daten als Kreise, versetzt ============ -->
+    <section style="--wave-h: clamp(30px, 4.5vw, 64px)" class="sec tone tone-paper" id="aktuelles" aria-labelledby="aktuelles-title">
+      <div class="deco deco-blob deco-blob-news" aria-hidden="true" data-parallax="0.1"></div>
+      <div class="wrap">
+        <div class="news-head reveal">
+          <p class="kicker">Aktuelles</p>
+          <h2 class="h2" id="aktuelles-title">Neues vom Marktplatz.</h2>
+          <p class="text-2 intro">Rückblicke, Termine und Gesuche. Wenn du nichts verpassen willst: Das Monatsprogramm kommt auch per E-Mail zu dir.</p>
+        </div>
+        <!-- TODO: prüfen – Beispielbeiträge, Datum/Text/Link ersetzen -->
+        <ul class="news">
+          <li class="news-item reveal" style="--bg:var(--blau-pastel)">
+            <div class="news-link">
+              <time class="news-date" datetime="2026-05-20"><span class="news-d">20</span><span class="news-m">Mai 2026</span></time>
+              <span class="news-body">
+                <span class="h3">Sommerfest am Marktplatz</span>
+                <span class="text-2 news-text">Einmal im Jahr deckt der Marktplatz den Tisch: Essen aus vielen Ländern, Musik, Trommeln und eine Spielecke. Bring gern ein Gericht aus deiner Heimat mit – ein kleines Schild dazu, dann wissen alle, was drin ist.</span>
+              </span>
+            </div>
+          </li>
+          <li class="news-item reveal" style="--bg:var(--gruen-pastel)">
+            <a href="#mitmachen">
+              <time class="news-date" datetime="2026-05-12"><span class="news-d">12</span><span class="news-m">Mai 2026</span></time>
+              <span class="news-body">
+                <span class="h3">Neue Sprachpaten gesucht</span>
+                <span class="text-2 news-text">Du sprichst Deutsch und hast eine Stunde Zeit? Mehr braucht es nicht. Keine Ausbildung, kein Lehrplan – nur Geduld und ein Gespräch am Tisch.</span>
+                <span class="link-arrow link-arrow-inline"><span>Mitmachen</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="news-item reveal" style="--bg:var(--pink-pastel)">
+            <div class="news-link">
+              <time class="news-date" datetime="2026-04-30"><span class="news-d">30</span><span class="news-m">April 2026</span></time>
+              <span class="news-body">
+                <span class="h3">Rückblick: Trommel-Workshop</span>
+                <span class="text-2 news-text">Man hat es bis zur Kirche gehört. Über 30 Kinder und Erwachsene haben getrommelt, und am Ende hatten alle denselben Rhythmus. Danke an alle, die da waren.</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <svg class="wave" style="--next: var(--gelb-pastel)" aria-hidden="true" focusable="false"><use href="#wave-c"/></svg>
+    </section>
+
+    <!-- ============ HALTUNG: ein großes Zitat in einer weichen weißen Form, Handschrift 2/2 ============ -->
+    <section class="sec tone tone-gelb-deep" id="haltung" aria-label="Unsere Haltung">
+      <div class="deco deco-dot deco-dot-1" aria-hidden="true" data-parallax="0.18"></div>
+      <div class="deco deco-dot deco-dot-2" aria-hidden="true" data-parallax="-0.1"></div>
+      <div class="deco deco-dot deco-dot-3" aria-hidden="true" data-parallax="0.26"></div>
+      <div class="wrap">
+        <blockquote class="quote reveal reveal-pop">
+          <p class="kicker">Unsere Haltung</p>
+          <p class="quote-text">„Man lernt sich nicht auf Formularen kennen. Man lernt sich kennen, wenn man zusammen <em>am Tisch</em> sitzt.“</p>
+          <footer class="quote-sign">
+            <img class="claim claim-lg" src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="Stark durch Vielfalt." width="1396" height="187">
+            <span class="text-2">KAPi – Kappelrodeck International</span>
+          </footer>
+        </blockquote>
+      </div>
+      <svg class="wave" style="--next: var(--paper)" aria-hidden="true" focusable="false"><use href="#wave-a"/></svg>
+    </section>
+
+    <!-- ============ ÜBER UNS: Zahlen in Kreisen, Werte, Team, Partner ============ -->
+    <section class="sec sec-white" id="ueber-uns" aria-labelledby="ueber-title">
+      <!-- weiche Gelb-Fläche rechts unten hinter Team und Partnern, gleitet unter die Welle -->
+      <div class="deco deco-blob deco-blob-about" aria-hidden="true" data-parallax="0.06"></div>
+      <div class="wrap about-grid">
+        <div class="about-head reveal">
+          <p class="kicker">Über uns</p>
+          <h2 class="h2" id="ueber-title">KAPi – Kappelrodeck International.</h2>
+        </div>
+        <div class="about-text">
+          <!-- TODO: prüfen (Stand 2021) – Einwohnerzahl und Länderzahl aus dem Förderantrag -->
+          <p class="lead reveal">KAPi ist ein Projekt der Gemeinde Kappelrodeck. Unser Ort hat rund 6.000 Einwohner:innen, und sie kommen aus über 50 Ländern. Wir finden: Das ist kein Problem, das man lösen muss, sondern ein Reichtum, den man teilen kann.</p>
+          <p class="text-2 reveal">Deshalb bringen wir Menschen zusammen – Einheimische und Zugezogene, Alte und Junge, Vereine und Nachbarn. Getragen wird KAPi von Menschen, die ihre Zeit schenken: Sprachpaten, Helfern beim Spieletreff, Bäckerinnen fürs Sommerfest. Der Bürgertreff KaM·in am Marktplatz ist der Ort, an dem das jeden Nachmittag passiert. Was dort läuft, entscheiden die Leute, die hinkommen.</p>
+        </div>
+      </div>
+
+      <!-- Zahlen (Förderantrag 2021) – TODO: prüfen -->
+      <div class="wrap">
+        <ul class="numbers" aria-label="KAPi in Zahlen">
+          <li class="number number-1 reveal reveal-pop" style="--bg:var(--gruen-pastel)">
+            <span class="num"><span class="count" data-count="50">50</span><span class="num-suffix">+</span></span>
+            <p>Länder – so viele Herkünfte leben in einem Ort, der auf eine Postkarte passt</p>
+          </li>
+          <li class="number number-2 reveal reveal-pop" style="--bg:var(--blau-pastel)">
+            <span class="num"><span class="count" data-count="560">560</span><span class="num-suffix">+</span></span>
+            <p>Nachbarinnen und Nachbarn mit Migrations&shy;geschichte</p>
+          </li>
+          <li class="number number-3 reveal reveal-pop" style="--bg:var(--orange-pastel)">
+            <span class="num"><span class="count" data-count="6">6</span></span>
+            <p>Tage die Woche ist die Tür offen</p>
+          </li>
+          <li class="number number-4 reveal reveal-pop" style="--bg:var(--gelb-pastel)">
+            <span class="num"><span class="count" data-count="0">0</span><span class="num-suffix">&nbsp;€</span></span>
+            <p>Alles kostenlos. Immer.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="wrap about-sub">
+        <p class="kicker reveal">Unsere Werte</p>
+        <ol class="values">
+          <li class="reveal" style="--bg:var(--gruen-pastel);--deep:var(--gruen-deep)">
+            <span class="value-index" aria-hidden="true">01</span>
+            <h3 class="h3">Vielfalt</h3>
+            <p class="text-2">Über 50 Länder in einem Ort. Am Tisch im KaM·in sitzen sie nebeneinander.</p>
+          </li>
+          <li class="reveal" style="--bg:var(--blau-pastel);--deep:var(--blau-deep)">
+            <span class="value-index" aria-hidden="true">02</span>
+            <h3 class="h3">Begegnung</h3>
+            <p class="text-2">Man lernt sich nicht auf Formularen kennen, sondern beim Kartenspiel, beim Stricken, beim Deutschüben.</p>
+          </li>
+          <li class="reveal" style="--bg:var(--pink-pastel);--deep:var(--pink-deep)">
+            <span class="value-index" aria-hidden="true">03</span>
+            <h3 class="h3">Toleranz &amp; Respekt</h3>
+            <p class="text-2">Jede und jeder kommt so, wie sie oder er ist. Niemand muss etwas beweisen.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap about-sub about-team">
+        <div class="reveal">
+          <p class="kicker">Getragen von</p>
+          <p class="lead">Menschen, die ihre Zeit schenken: Sprachpaten, Helfer beim Spieletreff, Bäckerinnen fürs Sommerfest – und die Gemeinde Kappelrodeck.</p>
+        </div>
+        <!-- TODO: prüfen – Team / Ansprechpersonen (keine Namen freigegeben) -->
+        <ul class="team reveal">
+          <li style="--bg:var(--orange-pastel)"><span class="team-avatar" aria-hidden="true"></span><span class="team-role">Ansprechperson Bürgertreff</span><span class="text-2 team-todo">Name folgt</span></li>
+          <li style="--bg:var(--blau-pastel)"><span class="team-avatar" aria-hidden="true"></span><span class="team-role">Koordination Sprachpaten</span><span class="text-2 team-todo">Name folgt</span></li>
+          <li style="--bg:var(--gruen-pastel)"><span class="team-avatar" aria-hidden="true"></span><span class="team-role">Gemeinde Kappelrodeck</span><span class="text-2 team-todo">Name folgt</span></li>
+        </ul>
+      </div>
+
+      <div class="wrap about-sub about-partner reveal">
+        <p class="kicker">Partner &amp; Förderer</p>
+        <!-- TODO: prüfen (aktueller Stand) – Förderzeitraum laut Antrag 06/2021–05/2024 -->
+        <p class="partner-text">KAPi ist ein Projekt der Gemeinde Kappelrodeck. Die Baden-Württemberg Stiftung hilft mit – im Programm „Vielfalt gefällt! Orte der Toleranz“.</p>
+        <!-- TODO: prüfen – Partner-Logos einsetzen -->
+        <ul class="partners">
+          <li class="partner-badge">Gemeinde Kappelrodeck</li>
+          <li class="partner-badge">Baden-Württemberg Stiftung</li>
+        </ul>
+      </div>
+      <svg class="wave" style="--next: var(--gruen-soft)" aria-hidden="true" focusable="false"><use href="#wave-b"/></svg>
+    </section>
+
+    <!-- ============ MITMACHEN: drei Schritte, Formular in weicher weißer Form ============ -->
+    <section style="--wave-h: clamp(28px, 4vw, 56px)" class="sec tone tone-gruen" id="mitmachen" aria-labelledby="mitmachen-title">
+      <div class="deco deco-ring deco-ring-mit" aria-hidden="true" data-parallax="-0.08"><svg viewBox="4.03 -6.98 91.94 91.94"><use href="#ring-tint"/></svg></div>
+      <div class="wrap mit-grid">
+        <div class="mit-head reveal">
+          <p class="kicker">Mitmachen</p>
+          <h2 class="h2" id="mitmachen-title">Mach mit.</h2>
+          <p class="text-2 intro">Du willst mitmachen? Schreib uns oder komm vorbei. Wir zeigen dir alles.</p>
+        </div>
+        <ol class="ways">
+          <li class="reveal" style="--bg:#fff;--deep:var(--gruen-deep)">
+            <span class="value-index" aria-hidden="true">01</span>
+            <h3 class="h3">Vorbeikommen</h3>
+            <p class="text-2">Komm an einem Nachmittag, trink einen Tee und schau, was zu dir passt. Ohne Anmeldung, ohne Verpflichtung, ohne Erwartungen.</p>
+          </li>
+          <li class="reveal" style="--bg:#fff;--deep:var(--gruen-deep)">
+            <span class="value-index" aria-hidden="true">02</span>
+            <h3 class="h3">Mithelfen</h3>
+            <p class="text-2">Werde Sprachpate, hilf beim Spieletreff oder bring Kuchen zum Feierabendtreff. Schon eine Stunde pro Woche macht einen Unterschied – du brauchst keine Ausbildung, nur Geduld und Freude an Menschen.</p>
+          </li>
+          <li class="reveal" style="--bg:#fff;--deep:var(--gruen-deep)">
+            <span class="value-index" aria-hidden="true">03</span>
+            <h3 class="h3">Idee mitbringen</h3>
+            <p class="text-2">Du kannst kochen, schnitzen, tanzen, rechnen? Das Programm entsteht aus den Ideen der Leute, die hier sind. Erzähl uns davon, wir finden einen Nachmittag dafür.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="wrap">
+        <!-- TODO: prüfen – Formular ohne Backend, Absenden öffnet ein E-Mail-Programm (mailto) -->
+        <form class="form form-pebble reveal reveal-pop" id="help-form" action="mailto:info@kam-in.de" method="get">
+          <div class="form-head">
+            <h3 class="h3 form-title">Schreib uns.</h3>
+            <p class="text-2 form-sub">Wir antworten bald.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="f-name">Wie heißt du?</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="f-email">Deine E-Mail-Adresse (damit wir antworten können)</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field field-full">
+              <label class="field-label" for="f-msg">Was möchtest du uns sagen? Auch ein Satz reicht.</label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="Zum Beispiel: Ich kann gut kochen und hätte donnerstags Zeit."></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="f-lang">In welcher Sprache sollen wir antworten?</label>
+              <span class="select-wrap">
+                <select id="f-lang" name="lang">
+                  <option value="Deutsch">Deutsch</option>
+                  <option value="Українська">Українська</option>
+                  <option value="English">English</option>
+                </select>
+              </span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ink" type="submit"><span>Nachricht schicken</span><svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="form-hint text-2">Öffnet dein E-Mail-Programm mit der fertigen Nachricht. Du musst nur noch auf Senden drücken.</p>
+          </div>
+          <p class="form-privacy text-2">Wir nutzen deine Adresse nur, um dir zu antworten. Mehr dazu unter <a href="../../datenschutz.html">Datenschutz</a>.</p>
+        </form>
+      </div>
+      <svg class="wave" style="--next: var(--paper)" aria-hidden="true" focusable="false"><use href="#wave-c"/></svg>
+    </section>
+
+    <!-- ============ KONTAKT & ANFAHRT ============ -->
+    <section class="sec sec-white" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="wrap contact-grid">
+        <div class="contact-head reveal">
+          <p class="kicker">Kontakt &amp; Anfahrt</p>
+          <h2 class="h2" id="kontakt-title">Komm vorbei, schreib oder ruf an.</h2>
+          <!-- TODO: prüfen – Zusage der Antwortsprachen (Deutsch, Englisch, Ukrainisch) -->
+          <p class="text-2 intro">Am einfachsten ist es, du kommst an einem Nachmittag am Marktplatz 108 vorbei. Wenn du lieber erst schreiben willst: Wir antworten in Deutsch, Englisch oder Ukrainisch – und wir antworten bald.</p>
+        </div>
+        <dl class="contact reveal">
+          <div class="contact-row">
+            <dt>Adresse</dt>
+            <dd>Bürgertreff KaM·in<br>Marktplatz 108<br>77876 Kappelrodeck</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Geöffnet</dt>
+            <dd>Montag bis Samstag am Nachmittag. Wann genau, steht im Programm.</dd>
+          </div>
+          <!-- TODO: prüfen – Ansprechpartnerin, Telefon, E-Mail, Instagram -->
+          <div class="contact-row">
+            <dt>Ansprechpartnerin</dt>
+            <dd class="text-2">Angabe folgt</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Telefon</dt>
+            <dd class="text-2">Angabe folgt</dd>
+          </div>
+          <div class="contact-row">
+            <dt>E-Mail</dt>
+            <dd><a href="mailto:info@kam-in.de">info@kam-in.de</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Instagram</dt>
+            <dd class="text-2">Angabe folgt</dd>
+          </div>
+        </dl>
+        <!-- Gestaltete Ortsangabe statt Karten-Einbettung (Datenschutz) -->
+        <div class="place reveal reveal-pop">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <p class="place-kicker">Die Tür am Marktplatz ist offen.</p>
+          <p class="place-name">Marktplatz 108<br>77876 Kappelrodeck</p>
+          <p class="text-2 place-hint">Ortenau, Baden-Württemberg</p>
+          <a class="btn btn-ink" href="https://www.openstreetmap.org/search?query=Marktplatz%20108%2C%2077876%20Kappelrodeck" target="_blank" rel="noopener"><span>Route öffnen</span><svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <p class="text-2 place-note">Öffnet OpenStreetMap in einem neuen Tab.</p>
+        </div>
+      </div>
+      <svg class="wave" style="--next: var(--blau-soft)" aria-hidden="true" focusable="false"><use href="#wave-a"/></svg>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="sec tone tone-blau" aria-labelledby="newsletter-title">
+      <div class="deco deco-ring deco-ring-news" aria-hidden="true" data-parallax="0.1"><svg viewBox="4.03 -6.98 91.94 91.94"><use href="#ring-tint"/></svg></div>
+      <div class="wrap news-letter">
+        <div class="reveal">
+          <p class="kicker">Monatsprogramm</p>
+          <h2 class="h2" id="newsletter-title">Das Programm kommt zu dir.</h2>
+          <p class="lead">Einmal im Monat schicken wir dir per E-Mail, was im KaM·in los ist. Kostenlos, jederzeit abbestellbar.</p>
+        </div>
+        <div class="reveal">
+          <!-- TODO: prüfen – Newsletter ohne Backend (mailto), später Brevo/CleverReach -->
+          <form class="form-inline" id="news-form" action="mailto:info@kam-in.de" method="get">
+            <label class="field-label" for="n-email">Deine E-Mail-Adresse</label>
+            <div class="inline-pill">
+              <input id="n-email" name="email" type="email" autocomplete="email" required placeholder="name@beispiel.de">
+              <button class="btn btn-ink" type="submit"><span>Ja, schick mir das Programm</span></button>
+            </div>
+          </form>
+          <p class="form-hint text-2">Öffnet dein E-Mail-Programm. Abmelden geht jederzeit.</p>
+        </div>
+      </div>
+      <svg class="wave" style="--next: var(--paper-warm)" aria-hidden="true" focusable="false"><use href="#wave-b"/></svg>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="deco deco-ring deco-ring-footer" aria-hidden="true"><svg viewBox="4.03 -6.98 91.94 91.94"><use href="#ring-tint"/></svg></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logos">
+            <img src="../../assets/logo/ring-primary.svg" alt="KAPi – Kappelrodeck International" width="263" height="82">
+            <img src="../../assets/logo/ring-kamin.svg" alt="Bürgertreff KaM·in" width="334" height="82">
+          </div>
+          <p class="footer-claim">Bürgertreff KaM·in am Marktplatz. Ein Ort von KAPi – Kappelrodeck International.<br><strong>Stark durch Vielfalt.</strong></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer-Navigation">
+          <p class="label">Seiten</p>
+          <ul>
+            <li><a href="#kamin">KaM·in</a></li>
+            <li><a href="#programm">Programm</a></li>
+            <li><a href="#angebote">Angebote</a></li>
+            <li><a href="#aktuelles">Aktuelles</a></li>
+            <li><a href="#ueber-uns">Über uns</a></li>
+            <li><a href="#mitmachen">Mitmachen</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <p class="label">Komm vorbei</p>
+          <p>Marktplatz 108<br>77876 Kappelrodeck</p>
+          <p>Mo–Sa am Nachmittag</p>
+          <p class="label footer-lang-label">Sprache</p>
+          <div class="lang-switch lang-switch-footer" role="group" aria-label="Sprache wählen">
+            <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+            <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська">UA</button>
+            <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 KaM·in · KAPi – Kappelrodeck International</p>
+        <ul class="footer-legal">
+          <li><a href="../../impressum.html">Impressum</a></li>
+          <li><a href="../../datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KAPi · KaM·in – Design-Varianten</title>
+  <title>KAPi – Entwürfe für die neue Webseite</title>
   <meta name="description" content="Drei Design-Varianten für die neue Webseite von KAPi – Kappelrodeck International und dem Bürgertreff KaM·in.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/logo/kapi-logo-quadrat.png">
@@ -12,7 +12,7 @@
     :root {
       color-scheme: light;
       --ink: #1d1d1b; --muted: #6b6b69; --line: rgba(29,29,27,.08);
-      --blau: #009fe3; --gelb: #ffcd00; --rot: #d50c52; --gruen: #6aa02e;
+      --blau: #0a93d6; --gelb: #f4b400; --rot: #e2231a; --gruen: #6aa12f; --orange: #ef8f1e;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,6 +25,7 @@
     header img { width: min(360px, 80vw); height: auto; }
     h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.05; margin: 0; }
     .lead { max-width: 640px; color: var(--muted); font-size: 1.125rem; margin: 0; }
+    h2.round { font-size: 1rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 48px 0 16px; }
     .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .card {
       position: relative; display: flex; flex-direction: column; overflow: hidden;
@@ -53,12 +54,44 @@
 <body>
   <div class="wrap">
     <header>
-      <img src="assets/logo/kapi-logo-quer.png" alt="KAPi – Kappelrodeck international. Stark durch Vielfalt." width="944" height="354">
-      <h1>Drei Entwürfe für die neue Webseite</h1>
-      <p class="lead">Alle drei Varianten zeigen dieselben Inhalte (KAPi, Bürgertreff KaM·in, Wochenprogramm, Mitmachen, Kontakt) in Deutsch, Ukrainisch und Englisch – alle modern, hell und ruhig; sie unterscheiden sich in Typografie, Layout und dem einen Signature-Element. Bitte auf einem Handy <em>und</em> am Computer anschauen.</p>
+      <img src="assets/logo/ring-primary.svg" alt="KAPi – Kappelrodeck International" width="320" height="96" style="width:min(320px,70vw);height:auto">
+      <h1>Entwürfe für die neue Webseite</h1>
+      <p class="lead">Runde 2: dieselben Inhalte und Texte, das neue Ring-Logo – in drei Stilrichtungen, die bewusst weg vom Kästchen-Raster gehen. Bitte auf einem Handy <em>und</em> am Computer anschauen. Darunter zur Erinnerung die drei Entwürfe aus Runde 1.</p>
     </header>
 
+    <h2 class="round">Runde 2 · drei Stilrichtungen (mit Ring-Logo)</h2>
     <div class="grid">
+      <a class="card" href="varianten/stil-magazin/index.html">
+        <div class="preview"><img src="assets/preview/stil-magazin.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <span class="tag"><i style="background: var(--orange)"></i> Stil A</span>
+          <h2>Magazin / Editorial</h2>
+          <p>Serif-Headlines als Bild, asymmetrisches Raster mit bewussten Überlappungen, Hairline-Tabelle statt Kästen, Sticky-Bühne im KaM·in-Abschnitt, horizontal scrollende Angebote.</p>
+          <span class="cta">Stil ansehen</span>
+        </div>
+      </a>
+      <a class="card" href="varianten/stil-plakat/index.html">
+        <div class="preview"><img src="assets/preview/stil-plakat.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <span class="tag"><i style="background: var(--rot)"></i> Stil B</span>
+          <h2>Plakativ und mutig</h2>
+          <p>Volle Farbblöcke in den Logofarben, riesige Typografie, das Ring-Zeichen groß angeschnitten, Laufband, Karten, die sich beim Scrollen übereinander schieben.</p>
+          <span class="cta">Stil ansehen</span>
+        </div>
+      </a>
+      <a class="card" href="varianten/stil-organisch/index.html">
+        <div class="preview"><img src="assets/preview/stil-organisch.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <span class="tag"><i style="background: var(--gruen)"></i> Stil C</span>
+          <h2>Weich und organisch</h2>
+          <p>Kurven statt Kanten: Wellen als Übergänge, atmende Pastellformen, geschwungene Zeitleiste fürs Programm, Angebote als Kieselhaufen, sanfte Parallaxe.</p>
+          <span class="cta">Stil ansehen</span>
+        </div>
+      </a>
+    </div>
+
+    <h2 class="round">Runde 1 · erste Entwürfe (altes Logo)</h2>
+<div class="grid">
       <a class="card" href="varianten/studio/index.html">
         <div class="preview"><img src="assets/preview/studio.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="body">

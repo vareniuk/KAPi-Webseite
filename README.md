@@ -2,17 +2,29 @@
 
 Neue Webseite für **KAPi – Kappelrodeck International** („Stark durch Vielfalt“) und den **Bürgertreff KaM·in – Kappler Marktplatz** (Marktplatz 108, 77876 Kappelrodeck).
 
-## Aktueller Stand: drei Design-Varianten zur Auswahl
+## Aktueller Stand: Logo „Ring“ gewählt, drei Stilrichtungen zur Auswahl
 
-Die Startseite `index.html` ist eine Übersicht, die zu den drei Entwürfen führt:
+Die Startseite `index.html` ist eine Übersicht, die zu allen Entwürfen führt.
+
+**Runde 2 – drei Stilrichtungen** (gleiche Inhalte und Texte, neues Ring-Logo, bewusst weg vom Kästchen-Raster):
+
+| Stil | Ordner | Charakter |
+|---|---|---|
+| A – Magazin / Editorial | `varianten/stil-magazin/` | Serif-Headlines, asymmetrisches Raster mit Überlappungen, Hairline-Tabelle, Sticky-Bühne im KaM·in, horizontale Angebote |
+| B – Plakativ und mutig | `varianten/stil-plakat/` | Volle Farbblöcke, riesige Typografie, Ring-Zeichen groß angeschnitten, Laufband, Stacking-Karten |
+| C – Weich und organisch | `varianten/stil-organisch/` | Wellen-Übergänge, atmende Pastellformen, geschwungene Zeitleiste, Kiesel-Angebote, Parallaxe |
+
+Die drei Stilrichtungen sind bisher nur auf Deutsch ausgeführt (Mockups zur Stilentscheidung). Sobald ein Stil gewählt ist, bekommt er die Übersetzungen (UK/EN) und wird zur eigentlichen Startseite.
+
+**Runde 1 – erste Entwürfe** (altes Logo, dreisprachig):
 
 | Variante | Ordner | Charakter |
 |---|---|---|
-| 1 – Studio | `varianten/studio/` | Monochrom, Hairlines, sehr große Typografie, „Vielfalt“ in Logofarben |
+| 1 – Studio | `varianten/studio/` | Pastellflächen, Handschrift-Claim, große Typografie – Favorit aus Runde 1, Basis der Texte |
 | 2 – Aurora | `varianten/aurora/` | Weiß mit einer atmenden Aurora-Fläche als Signature, Manrope |
 | 3 – Editorial | `varianten/editorial/` | Magazin-Raster, Serif-Akzent, große Zahlen, feine Linien |
 
-Sobald eine Variante gewählt ist, wird sie zur eigentlichen Startseite; die anderen beiden werden entfernt.
+**Logo:** Entscheidung für die Richtung „Ring“ (fünf Figuren um einen offenen Kreis). Die Dateien liegen in `assets/logo/ring-*.svg` (Primärlogo, Bildmarke, KaM·in-Fassung, Invers, Weiß, gestapelt, Tint); das Markenkonzept in `branding/`.
 
 ## Technik
 
