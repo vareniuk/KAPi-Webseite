@@ -1,5 +1,5 @@
 /* KAPi · Stil D „Ruhe“ – ruhig, aufgeräumt, große Schrift, Akzentfarben mit Bedeutung */
-/* Nur zwei Schriften: Inter (gedruckt, für alle Texte) und Caveat Brush (geschrieben, nur Akzente) – beide selbst gehostet, SIL OFL */
+/* Nur zwei Schriften: Inter (gedruckt, für alle Texte) und Caveat Brush (geschrieben, für Akzente: Begrüßung, Bereichswörter) – beide selbst gehostet, SIL OFL */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../../assets/fonts/inter-cyrillic-ext.woff2') format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../../assets/fonts/inter-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../../assets/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -96,7 +96,7 @@ p { margin: 0; }
 
 .hero-inner { max-width: 980px; }
 .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
-.hero h1 { margin-top: 18px; font: 700 clamp(56px, 11vw, 148px)/.98 var(--sans); letter-spacing: -.045em; }
+.hero h1 { margin-top: 18px; font: 400 clamp(76px, 15vw, 196px)/.95 var(--hand); letter-spacing: -.005em; }
 .greet { display: block; min-height: 1em; }
 .greet-word { display: inline-block; transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s; }
 .greet-word.is-out { opacity: 0; transform: translateY(.12em); filter: blur(6px); }
