@@ -74,7 +74,7 @@
         var l = amTag(d);
         if (l.length) {
           kopf = 'Nächster Termin · ' + (i === 1 ? 'morgen' : tage[d.getDay()]);
-          markiert = l; badge = i === 1 ? 'Morgen' : 'Nächster Termin';
+          markiert = l; badge = 'Nächster Termin';
           l.forEach(function (e) { zeilen.push([e.titel, e.von + ' - ' + e.bis + ' Uhr']); });
         }
       }
@@ -94,7 +94,7 @@
       });
     }
     /* Wochenprogramm passend zur Karte oben markieren:
-       dieselben Termine, dieselben Worte (Gerade jetzt / Heute / Morgen / Nächster Termin, danach „Später“).
+       dieselben Termine, dieselben Worte (Gerade jetzt / Heute / Nächster Termin, danach „Später“).
        Heute schon vorbei = leicht ausgegraut. */
     var wd = now.getDay() || 7;
     var titelVon = function (li) { var h3 = li.querySelector('h3'); return h3 ? h3.firstChild.nodeValue.trim() : ''; };
