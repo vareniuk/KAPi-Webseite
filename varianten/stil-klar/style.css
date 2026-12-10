@@ -109,16 +109,12 @@ p { margin: 0; }
 .today.is-live .dot { background: #6fc27f; animation: blink 1.6s ease-in-out infinite; }
 @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(111,194,127,.55); } 50% { opacity: .35; box-shadow: 0 0 0 6px rgba(111,194,127,0); } }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; margin-top: 32px; }
-/* Wochenprogramm-Knopf: hell, weich verlaufende Logofarben */
-.btn-rainbow { min-height: 58px; padding: 0 34px; font-size: 17px; color: var(--ink); background:
-  radial-gradient(55% 140% at 4% 60%, rgba(201,85,46,.55), transparent 72%),
-  radial-gradient(45% 150% at 28% 100%, rgba(95,159,108,.55), transparent 72%),
-  radial-gradient(45% 150% at 52% 0%, rgba(31,130,168,.5), transparent 72%),
-  radial-gradient(45% 150% at 76% 100%, rgba(226,160,14,.6), transparent 72%),
-  radial-gradient(55% 140% at 97% 40%, rgba(154,70,150,.5), transparent 72%),
-  #fbf6f0; box-shadow: 0 12px 32px -14px rgba(29,29,27,.45); transition: filter .3s, box-shadow .3s, transform .3s var(--ease); }
-.btn-rainbow:hover { filter: saturate(1.15) brightness(1.04); box-shadow: 0 16px 38px -14px rgba(29,29,27,.6); transform: translateY(-1px); }
-.btn-rainbow:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+/* Wochenprogramm-Knopf: Glas wie die Heute-Zeile – hell am Tag, durchscheinend am Abend */
+.btn-glass { min-height: 58px; padding: 0 34px; font-size: 17px; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s, box-shadow .3s, transform .3s var(--ease); }
+.btn-glass:hover { background: rgba(255,255,255,.26); box-shadow: 0 12px 30px -16px rgba(0,0,0,.5); transform: translateY(-1px); }
+.hero[data-zeit="morgen"] .btn-glass, .hero[data-zeit="tag"] .btn-glass { color: var(--ink); background: rgba(255,255,255,.6); border-color: rgba(29,29,27,.1); }
+.hero[data-zeit="morgen"] .btn-glass:hover, .hero[data-zeit="tag"] .btn-glass:hover { background: rgba(255,255,255,.85); }
+.btn-glass:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .link-quiet { font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .hero-langs { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 var(--gutter); font-size: 13px; letter-spacing: .04em; opacity: .72; }
 .hero[data-zeit="abend"] .hero-langs, .hero[data-zeit="nacht"] .hero-langs { text-shadow: 0 1px 10px rgba(10,10,20,.55); opacity: .85; }
