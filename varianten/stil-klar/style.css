@@ -54,13 +54,10 @@ p { margin: 0; }
 .logo .seg > * { transition: opacity .5s var(--ease); }
 /* Standort-Anzeige im Logo: nur der Kopf des aktuellen Teils bleibt farbig
    Programm = links · Über uns: Bürgertreff = unten links, KAPi = oben · Kontakt = unten rechts · Aktuelles = rechts */
-.site-header[data-active] .seg > * { opacity: .22; }
-.site-header[data-active="programm"] .seg-l > *, .site-header[data-active="kamin"] .seg-bl > *, .site-header[data-active="kapi"] .seg-t > *,
-.site-header[data-active="kontakt"] .seg-br > *, .site-header[data-active="aktuelles"] .seg-r > * { opacity: 1; }
 .nav { margin-left: auto; margin-right: 8px; }
 .nav ul { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
 .nav a { position: relative; display: block; padding: 10px 12px; font-size: 12.5px; white-space: nowrap; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
-.nav a[data-sec="programm"] { --dot: var(--salbei); } .nav a[data-sec="ueber-uns"] { --dot: var(--petrol); }
+.nav a[data-sec="programm"] { --dot: var(--petrol); } .nav a[data-sec="ueber-uns"] { --dot: var(--salbei); }
 .nav a[data-sec="kontakt"] { --dot: var(--beere); } .nav a[data-sec="aktuelles"] { --dot: var(--safran); }
 .nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--dot, currentColor); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
 .nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
@@ -160,7 +157,7 @@ h2 { margin-top: 0; font: 600 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
 .facts div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-weight: 600; } .facts dd { margin: 0; color: var(--ink-2); }
 .photo { position: relative; margin: 0; background: var(--c-soft); overflow: hidden; }
-.photo-ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 70% 20%, #fff7f2 0%, var(--terracotta-soft) 45%, #f4ddd5 100%); }
+.photo-ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 80% at 70% 20%, #f7fbf7 0%, var(--salbei-soft) 45%, #d9eadb 100%); }
 .photo-ph svg { width: 58%; height: auto; opacity: .2; }
 .photo figcaption { position: absolute; left: 24px; bottom: 22px; font-size: 13px; letter-spacing: .08em; color: var(--c-deep); background: rgba(255,255,255,.75); padding: 6px 12px; border-radius: 99px; }
 
