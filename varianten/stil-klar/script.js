@@ -131,31 +131,4 @@
     els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
 
-  /* 7 · Einrasten: Kommt beim Scrollen ein neuer Bereich ins Bild, rückt er ganz nach oben.
-     Richtungsbewusst, damit kleine Bewegungen nicht zurückspringen; lange Bereiche bleiben frei lesbar. */
-  if (!fixedPage) {
-    var stops = [].slice.call(document.querySelectorAll('.hero, main > section'));
-    var lastY = window.scrollY, dir = 0, auto = false, idle = null;
-    var hasEnd = 'onscrollend' in window;
-    function settle() {
-      if (auto) { auto = false; return; }
-      if (document.querySelector('dialog[open]')) return;
-      var vh = window.innerHeight, best = null;
-      stops.forEach(function (s) {
-        var top = s.getBoundingClientRect().top;
-        var ok = dir > 0 ? (top > 2 && top <= vh * 0.6) : (top < -2 && top >= -vh * 0.4);
-        if (ok && (best === null || Math.abs(top) < Math.abs(best))) best = top;
-      });
-      if (best === null) return;
-      auto = true;
-      window.scrollTo({ top: Math.round(window.scrollY + best), behavior: reduce ? 'auto' : 'smooth' });
-    }
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY;
-      if (y !== lastY) dir = y > lastY ? 1 : -1;
-      lastY = y;
-      if (!hasEnd) { clearTimeout(idle); idle = setTimeout(settle, 160); }
-    }, { passive: true });
-    if (hasEnd) window.addEventListener('scrollend', settle);
-  }
 })();
