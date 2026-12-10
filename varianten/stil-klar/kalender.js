@@ -1,7 +1,7 @@
 /* ==========================================================================
    KaM·in · Stil D - Kalender „Alle Termine“ - Verhalten (Kopf, Menü und Fuß steuert script.js)
    Vanilla JS, keine Abhängigkeiten. Termine entstehen aus den Regeln in programm.json (eigene Datumslogik,
-   Montag als Wochenstart, ISO-Kalenderwoche). Ansichten: Woche (mobil: Tag mit Wochenstreifen), Monat, Jahr, Liste.
+   Montag als Wochenstart, ISO-Kalenderwoche). Ansichten: Woche (mobil: Tag mit Wochenstreifen), Monat, Jahr.
    Detail als <dialog> (Popover ab 900 px, Sheet darunter), .ics client-seitig mit TZID Europe/Berlin.
    Ohne JS bleibt die statische Wochentabelle sichtbar; schlägt das Laden fehl, ebenfalls (html.js-failed).
    ========================================================================== */
@@ -149,10 +149,10 @@
   }
 
   /* ---------- Zustand & Routing (#woche/2026-12-10) ---------- */
-  var state = { view: null, date: null, selDay: null, listEnd: null };
+  var state = { view: null, date: null, selDay: null };
   var today = todayDate();
   function parseHash() {
-    var m = location.hash.match(/^#(woche|monat|jahr|liste)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
+    var m = location.hash.match(/^#(woche|monat|jahr)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
     if (!m) return null;
     return { view: m[1], date: m[2] ? parseISO(m[2]) : today };
   }
@@ -171,7 +171,6 @@
     /* Woche/Tag: Sonntags ist geschlossen - gezeigt wird der Montag danach. Das Datum selbst wird verschoben,
        damit Hash und Anzeige übereinstimmen und der Sonntagshinweis nicht an jeder weiteren Woche klebt. */
     if (view === 'woche' && isoDow(state.date) === 7) { state.date = addDays(state.date, 1); moved = true; }
-    if (view === 'liste' && (viewChanged || opts.resetList)) state.listEnd = addDays(state.date, 13);
     if (view === 'monat' && (viewChanged || opts.resetSel || !state.selDay || state.selDay.getMonth() !== state.date.getMonth() || state.selDay.getFullYear() !== state.date.getFullYear())) {
       state.selDay = (today.getMonth() === state.date.getMonth() && today.getFullYear() === state.date.getFullYear()) ? today : mk(state.date.getFullYear(), state.date.getMonth(), 1);
     }
@@ -181,7 +180,7 @@
 
   /* ---------- Rendern ---------- */
   var el = {};
-  ['calendar', 'period-main', 'period-sub', 'print-period', 'legend', 'notice', 'view-woche', 'view-monat', 'view-jahr', 'view-liste', 'btn-today', 'btn-prev', 'btn-next', 'btn-print', 'btn-ics-all', 'detail', 'detail-inner', 'day-sheet', 'day-sheet-inner', 'print-page', 'static-week']
+  ['calendar', 'period-main', 'period-sub', 'print-period', 'legend', 'notice', 'view-woche', 'view-monat', 'view-jahr', 'btn-today', 'btn-prev', 'btn-next', 'btn-print', 'btn-ics-all', 'detail', 'detail-inner', 'day-sheet', 'day-sheet-inner', 'print-page', 'static-week']
     .forEach(function (id) { el[id] = document.getElementById(id); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg[role="tab"]'));
 
@@ -206,7 +205,7 @@
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.setAttribute('tabindex', on ? '0' : '-1');
     });
-    ['woche', 'monat', 'jahr', 'liste'].forEach(function (v) {
+    ['woche', 'monat', 'jahr'].forEach(function (v) {
       var panel = el['view-' + v];
       panel.hidden = v !== view;
       panel.classList.remove('is-in');
@@ -214,12 +213,11 @@
     var active = el['view-' + view];
     if (view === 'woche') renderWeek(active);
     else if (view === 'monat') renderMonth(active);
-    else if (view === 'jahr') renderYear(active);
-    else renderList(active);
+    else renderYear(active);
     if (animate && !reduceMotion) { void active.offsetWidth; active.classList.add('is-in'); }
     el['print-page'].textContent = '@page { size: A4 ' + (view === 'woche' ? 'landscape' : 'portrait') + '; margin: 12mm; }';
-    el['btn-prev'].setAttribute('aria-label', { woche: mqDesk.matches ? 'Vorherige Woche' : 'Vorheriger Tag', monat: 'Vorheriger Monat', jahr: 'Vorheriges Jahr', liste: 'Zwei Wochen zurück' }[view]);
-    el['btn-next'].setAttribute('aria-label', { woche: mqDesk.matches ? 'Nächste Woche' : 'Nächster Tag', monat: 'Nächster Monat', jahr: 'Nächstes Jahr', liste: 'Zwei Wochen vor' }[view]);
+    el['btn-prev'].setAttribute('aria-label', { woche: mqDesk.matches ? 'Vorherige Woche' : 'Vorheriger Tag', monat: 'Vorheriger Monat', jahr: 'Vorheriges Jahr' }[view]);
+    el['btn-next'].setAttribute('aria-label', { woche: mqDesk.matches ? 'Nächste Woche' : 'Nächster Tag', monat: 'Nächster Monat', jahr: 'Nächstes Jahr' }[view]);
   }
 
   /* Bausteine */
@@ -406,37 +404,6 @@
     root.innerHTML = h;
   }
 
-  /* --- Liste (Agenda) --- */
-  function renderList(root) {
-    var start = state.date, end = state.listEnd || addDays(start, 13);
-    var isTodayStart = sameDay(start, today);
-    setPeriod(isTodayStart ? 'Ab heute' : 'Ab ' + dayName(start), isTodayStart ? longDate(start, true) : shortDate(start) + ' ' + start.getFullYear());
-    setNotice(rangeNotice(start, end));
-    var h = '<div class="list">', any = false, lastClosed = null;
-    for (var dt = start; iso(dt) <= iso(end); dt = addDays(dt, 1)) {
-      var closed = closedInfo(dt);
-      if (closed && closed !== lastClosed) {
-        lastClosed = closed;
-        var cv = parseISO(closed.von || closed.datum), cb = parseISO(closed.bis || closed.datum);
-        h += '<section class="list-day"><h3 class="list-day-title"><span class="list-rel">Geschlossen</span><span class="list-date">' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' - ' + shortDate(cb)) + '</span></h3><p class="list-closed">' + esc(closed.grund) + '. Danach geht es weiter wie gewohnt.</p></section>';
-      }
-      var evs = eventsOn(dt), fixed = evs.filter(function (o) { return !isNV(o); }), nv = evs.filter(isNV);
-      /* „Heute“ steht immer - auch ohne festen Termin: „Ist heute was?“ ist die erste Frage (geschlossen: der Block oben sagt es schon) */
-      var todayEmpty = sameDay(dt, today) && !closed && !fixed.length;
-      if (!evs.length && !todayEmpty) continue;
-      var rel = relDay(dt), dateLabel = rel ? longDate(dt) : shortDate(dt) + (dt.getFullYear() !== today.getFullYear() ? ' ' + dt.getFullYear() : '');
-      /* „nach Vereinbarung“ (Musikwerkstatt): eine kompakte Hinweiszeile je Samstag statt eines Agenda-Eintrags */
-      var nvLine = nv.length ? '<p class="list-note">' + nv.map(function (o) { return noteChipHTML(o, (rel || DAYS_SHORT[isoDow(dt) - 1]) + ', ' + shortDate(dt)); }).join('') + '</p>' : '';
-      if (todayEmpty) { any = true; h += '<section class="list-day is-today" aria-label="' + esc(longDate(dt)) + '"><h3 class="list-day-title"><span class="list-rel">Heute</span><span class="list-date">' + dateLabel + '</span></h3><p class="ag-empty">' + esc(dayEmptyText(dt)) + '</p>' + nvLine + '</section>'; continue; }
-      if (!fixed.length) { h += '<section class="list-day list-day-note" aria-label="' + esc(longDate(dt)) + '">' + nvLine + '</section>'; continue; }
-      any = true;
-      h += '<section class="list-day' + (sameDay(dt, today) ? ' is-today' : '') + '" aria-label="' + esc(longDate(dt)) + '"><h3 class="list-day-title"><span class="list-rel">' + (rel || dayName(dt)) + '</span><span class="list-date">' + dateLabel + '</span></h3>' + agendaHTML(fixed, true) + nvLine + '</section>';
-    }
-    if (!any) h += '<p class="ag-empty">Keine Termine in diesem Zeitraum.</p>';
-    h += '<div class="list-more"><button class="btn btn-soft" type="button" id="btn-more">Weitere zwei Wochen laden</button></div></div>';
-    root.innerHTML = h;
-  }
-
   /* ---------- Legende ---------- */
   function renderLegend() {
     el.legend.innerHTML = DATA.angebote.map(function (a) {
@@ -566,24 +533,22 @@
       return;
     }
     if ((b = e.target.closest('.strip-day'))) { state.date = parseISO(b.getAttribute('data-date')); writeHash(); render(false); var sel = document.querySelector('.strip-day[aria-pressed="true"]'); if (sel) sel.focus(); return; }
-    if (e.target.closest('#btn-more')) { state.listEnd = addDays(state.listEnd, 14); render(false); var mb = document.getElementById('btn-more'); if (mb) mb.focus(); return; }
     if ((b = e.target.closest('.seg[role="tab"]'))) { switchView(b.getAttribute('data-view')); return; }
   });
-  /* Tabwechsel: am Sonntag zeigt die Woche den Montag danach - Monat/Jahr/Liste starten dann wieder bei heute */
+  /* Tabwechsel: am Sonntag zeigt die Woche den Montag danach - Monat/Jahr starten dann wieder bei heute */
   function switchView(view) {
     var d = null;
     if (state.view === 'woche' && isoDow(today) === 7 && sameDay(state.date, addDays(today, 1))) d = today;
-    setView(view, d, { resetList: true, resetSel: true });
+    setView(view, d, { resetSel: true });
   }
-  el['btn-today'].addEventListener('click', function () { today = todayDate(); setView(state.view, today, { resetList: true, resetSel: true }); });
+  el['btn-today'].addEventListener('click', function () { today = todayDate(); setView(state.view, today, { resetSel: true }); });
   function step(dir) {
     var d = state.date;
     if (state.view === 'woche') d = mqDesk.matches ? addDays(d, 7 * dir) : addDays(d, dir);
     else if (state.view === 'monat') d = addMonths(mk(d.getFullYear(), d.getMonth(), 1), dir);
-    else if (state.view === 'jahr') d = mk(d.getFullYear() + dir, d.getMonth(), 1);
-    else d = addDays(d, 14 * dir);
+    else d = mk(d.getFullYear() + dir, d.getMonth(), 1);
     if (state.view === 'woche' && !mqDesk.matches && isoDow(d) === 7) d = addDays(d, dir); /* Sonntag überspringen */
-    setView(state.view, d, { resetList: true, resetSel: true });
+    setView(state.view, d, { resetSel: true });
   }
   el['btn-prev'].addEventListener('click', function () { step(-1); });
   el['btn-next'].addEventListener('click', function () { step(1); });
@@ -605,7 +570,7 @@
   window.addEventListener('hashchange', function () {
     var p = parseHash(); if (!p) return;
     if (p.view === state.view && sameDay(p.date, state.date)) return;
-    setView(p.view, p.date, { fromHash: true, resetList: true, resetSel: true });
+    setView(p.view, p.date, { fromHash: true, resetSel: true });
   });
   /* Breitenwechsel rendert neu - aber nicht im Druck: dort legt Chromium kurz auf Papierbreite um, und die
      Bildschirmansicht (z. B. die Sechs-Spalten-Woche) soll so gedruckt werden, wie sie steht. */
@@ -628,11 +593,11 @@
   setInterval(function () {
     var t = todayDate();
     if (!sameDay(t, today)) {
-      /* Stand die Ansicht auf „heute“, wandert sie mit (Liste beginnt dann beim neuen Heute, Hash folgt); sonst bleibt sie, wo sie ist */
+      /* Stand die Ansicht auf „heute“, wandert sie mit (Hash folgt); sonst bleibt sie, wo sie ist */
       var followed = sameDay(state.date, today);
       today = t;
       if (!state.view) return;
-      if (followed) setView(state.view, t, { resetList: true, silent: true }); else render(false);
+      if (followed) setView(state.view, t, { silent: true }); else render(false);
       return;
     }
     if (state.view === 'woche' && !document.hidden) {
@@ -753,7 +718,7 @@
     el.calendar.hidden = false;
     el['static-week'].hidden = true;
     var p = parseHash();
-    setView(p ? p.view : (mqDesk.matches ? 'woche' : 'liste'), p ? p.date : today, { fromHash: true, silent: true });
+    setView(p ? p.view : 'woche', p ? p.date : today, { fromHash: true, silent: true });
     if (!p) writeHash();
   });
 

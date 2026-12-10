@@ -279,21 +279,9 @@ html.is-locked body { padding-right: var(--sbw, 0px); }
 .year-legend .key-sonder { background: var(--pink-tint); }
 .year-legend .key-closed { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; border-radius: 0; font-weight: 600; color: rgba(85, 85, 79, .85); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(85, 85, 79, .7); }
 
-/* ---------- Liste ---------- */
-.list { display: grid; gap: 28px; }
-.list-day { padding-top: 16px; border-top: 1px solid var(--hair); }
-.list-day:first-child { border-top: 0; padding-top: 0; }
-.list-day-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 10px; }
-.list-day-title .list-rel { color: var(--ink); }
-.list-day-title .list-date { font-weight: 500; color: var(--text-2); font-size: 18px; letter-spacing: 0; }
-.list-day.is-today .list-day-title .list-rel { display: inline-flex; align-items: center; padding: 2px 12px; border-radius: 999px; background: var(--today); color: #fff; font-size: 15px; }
-.list-more { margin-top: 8px; }
 .list-note { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
-.list-day-note { padding-top: 8px; padding-bottom: 2px; }
-.list-day .list-note { margin-top: 6px; }
 .list-note .note-chip { padding-left: 8px; margin-left: -8px; }
 .list-note .note-text b { font-size: 16px; } .list-note .note-text small { font-size: 15px; }
-.list-closed { color: var(--text-2); margin: 0; }
 
 /* ---------- Dialog: Popover (ab 900 px) / Sheet ---------- */
 .dlg { border: 0; padding: 0; margin: 0; background: var(--paper); color: var(--text); box-shadow: 0 0 0 1px rgba(29, 29, 27, .08), 0 40px 80px -40px rgba(29, 29, 27, .45); }
@@ -377,7 +365,7 @@ html.js .view.is-in { animation: view-in .35s var(--ease) both; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: #fff; }
   body { font-size: 11pt; }
-  .site-header, .site-footer, .skip-link, .test-sky, .menu, .cal-title, .segmented, .tools, .legend, .notice, .cal-foot, .day-panel, .day-strip, .dlg, .list-more { display: none !important; }
+  .site-header, .site-footer, .skip-link, .test-sky, .menu, .cal-title, .segmented, .tools, .legend, .notice, .cal-foot, .day-panel, .day-strip, .dlg{ display: none !important; }
   /* Ohne JS (oder wenn das Laden scheiterte) druckt die Wochentabelle; der Kalender nur, wenn er auch am Bildschirm steht */
   html.js:not(.js-failed) .static-week, .static-week noscript { display: none !important; }
   .cal { padding: 0; }
@@ -425,7 +413,6 @@ html.js .view.is-in { animation: view-in .35s var(--ease) both; }
   .mini-title { font-size: 12pt; padding-bottom: 4px; margin-bottom: 4px; }
   .md { height: 24px; }
   .year-legend { margin-top: 6mm; font-size: 9.5pt; }
-  .list-day { break-inside: avoid; }
   a[href]::after { content: none; }
   .ev:hover { transform: none; }
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  KaM·in · Stil D - Kalender „Alle Termine“ (Woche · Monat · Jahr · Liste).
+  KaM·in · Stil D - Kalender „Alle Termine“ (Woche · Monat · Jahr).
   Kopf, Menü und Fuß wie auf allen Seiten (style.css, script.js); der Kalender selbst: kalender.css, kalender.js.
   Termine kommen aus programm.json. Ohne JavaScript bleibt die Wochentabelle sichtbar.
   Beim Öffnen per Doppelklick (file://) liest der Kalender die eingebettete Kopie unten (script#programm-data) -
@@ -11,7 +11,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kalender · KaM·in - Bürgertreff am Kappler Marktplatz</title>
-  <meta name="description" content="Alle Termine im Bürgertreff KaM·in in Kappelrodeck: Woche, Monat, Jahr und Liste. Alles kostenlos, ohne Anmeldung.">
+  <meta name="description" content="Alle Termine im Bürgertreff KaM·in in Kappelrodeck: Woche, Monat und Jahr. Alles kostenlos, ohne Anmeldung.">
   <link rel="icon" href="../../branding/anordnung/01-oben-petrolblau-ruhe/ring-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="kalender.css">
@@ -90,7 +90,6 @@
               <button class="seg" role="tab" type="button" id="tab-woche" data-view="woche" aria-selected="false" aria-controls="view-woche" tabindex="-1"><span class="seg-full">Woche</span><span class="seg-short">Tag</span></button>
               <button class="seg" role="tab" type="button" id="tab-monat" data-view="monat" aria-selected="false" aria-controls="view-monat" tabindex="-1">Monat</button>
               <button class="seg" role="tab" type="button" id="tab-jahr" data-view="jahr" aria-selected="false" aria-controls="view-jahr" tabindex="-1">Jahr</button>
-              <button class="seg" role="tab" type="button" id="tab-liste" data-view="liste" aria-selected="false" aria-controls="view-liste" tabindex="-1">Liste</button>
             </div>
             <div class="tools">
               <button class="tool" type="button" id="btn-ics-all" title="Lädt alle festen Termine als Kalenderdatei (.ics) - sie öffnet sich in Apple-, Google- oder Outlook-Kalender"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span>Alle Termine in meinen Kalender</span></button>
@@ -103,7 +102,6 @@
             <div class="view view-woche" id="view-woche" role="tabpanel" aria-labelledby="tab-woche" hidden></div>
             <div class="view view-monat" id="view-monat" role="tabpanel" aria-labelledby="tab-monat" hidden></div>
             <div class="view view-jahr" id="view-jahr" role="tabpanel" aria-labelledby="tab-jahr" hidden></div>
-            <div class="view view-liste" id="view-liste" role="tabpanel" aria-labelledby="tab-liste" hidden></div>
           </div>
         </div>
 
