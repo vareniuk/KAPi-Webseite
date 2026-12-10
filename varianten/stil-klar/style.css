@@ -336,3 +336,21 @@ html:has(body:not([data-page])) { scroll-padding-top: 0; }
   .sec, .quote { padding: 32px 0; }
   .quote { background: none; color: var(--ink); }
 }
+
+/* ---------- Bereiche: Farbe nur oben, läuft weich nach unten aus ---------- */
+body { overflow-x: clip; }
+#programm, #ueber-uns, #kapi, #kontakt, .news-page { position: relative; isolation: isolate; overflow-x: visible; }
+main > section h2, .news-page h1 { color: var(--c-deep); }
+#programm::before, #ueber-uns::before, #kapi::before, #kontakt::before, .news-page::before {
+  content: ''; position: absolute; z-index: -2; top: 0; left: calc(50% - 50vw); width: 100vw;
+  height: min(1000px, 90%); pointer-events: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--c-soft) 0%, transparent) 0,
+    color-mix(in srgb, var(--c-soft) 70%, transparent) 40px,
+    var(--c-soft) 110px,
+    color-mix(in srgb, var(--c-soft) 82%, transparent) 22%,
+    color-mix(in srgb, var(--c-soft) 58%, transparent) 38%,
+    color-mix(in srgb, var(--c-soft) 34%, transparent) 58%,
+    color-mix(in srgb, var(--c-soft) 14%, transparent) 78%,
+    transparent 100%);
+}
