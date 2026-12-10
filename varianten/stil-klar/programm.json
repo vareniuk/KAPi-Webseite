@@ -1,12 +1,12 @@
 {
   "_hinweis": [
-    "Programm KaM·in - Datenquelle für den Kalender (varianten/experimente/kalender/).",
+    "Programm KaM·in - Datenquelle für den Kalender (varianten/stil-klar/, Seite kalender.html).",
     "So änderst du einen Termin: Unter 'angebote' den Eintrag suchen und 'von'/'bis' (Uhrzeit, 24 h) oder 'wochentag' (1 = Montag … 6 = Samstag, 7 = Sonntag) ändern.",
     "Wiederholung: 'woechentlich' = jede Woche am 'wochentag'; 'monatlich' = am n-ten 'wochentag' im Monat ('nthWochentag', z. B. 1 = erster Mittwoch); 'vereinbarung' und 'ankuendigung' = kein fester Termin, erscheint als Hinweis.",
     "Ein neues Angebot: Eintrag kopieren, 'id' eindeutig vergeben (nur Kleinbuchstaben, keine Leerzeichen), 'farbe' aus: gruen, blau, pink, orange, gelb, rot, sonder (Ink für Sonderaktionen).",
     "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum - dort fallen alle Termine weg.",
     "'zeitraum' sagt, für welche Zeit das Programm gilt; davor und danach zeigt der Kalender einen Hinweis.",
-    "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen - dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
+    "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in kalender.html machen - dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
     "Alle mit 'Annahme' oder 'Beispieltermin' gekennzeichneten Angaben bitte mit dem Team prüfen."
   ],
   "zeitraum": {

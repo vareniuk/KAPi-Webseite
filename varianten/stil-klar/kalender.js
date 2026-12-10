@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KAPi · KaM·in - Experiment „Programm-Kalender“ - Verhalten
+   KaM·in · Stil D - Kalender „Alle Termine“ - Verhalten (Kopf, Menü und Fuß steuert script.js)
    Vanilla JS, keine Abhängigkeiten. Termine entstehen aus den Regeln in programm.json (eigene Datumslogik,
    Montag als Wochenstart, ISO-Kalenderwoche). Ansichten: Woche (mobil: Tag mit Wochenstreifen), Monat, Jahr, Liste.
    Detail als <dialog> (Popover ab 900 px, Sheet darunter), .ics client-seitig mit TZID Europe/Berlin.
@@ -14,50 +14,13 @@
   var mqWide = window.matchMedia('(min-width: 1100px)');
   var mqNarrow = window.matchMedia('(max-width: 599.98px)');
 
-  /* ---------- Header & Mobile-Navigation (Stil C) ---------- */
-  var header = document.querySelector('.site-header');
-  var toggle = document.querySelector('.nav-toggle');
-  function onScrollHeader() { header.classList.toggle('is-scrolled', window.scrollY > 12); }
-  onScrollHeader();
-  window.addEventListener('scroll', onScrollHeader, { passive: true });
-  /* Offenes Menü (unter 1024 px): Seite dahinter ist inert (kein Fokus, kein Vorlesen), der Fokus wandert in den ersten
-     Menüpunkt und Tab kreist innerhalb der Pille (Logo · Menüpunkte · Komm vorbei · Sprache · Toggle). Schließen: Escape → Toggle. */
-  var pageParts = Array.prototype.slice.call(document.querySelectorAll('main, .site-footer'));
-  function setMenu(open) {
-    var was = header.classList.contains('is-open');
-    header.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    pageParts.forEach(function (n) { if (open) n.setAttribute('inert', ''); else n.removeAttribute('inert'); });
-    syncScrollLock();
-    if (open && !was) { var first = header.querySelector('.nav-panel a'); if (first) first.focus(); }
-  }
-  function menuFocusables() {
-    return Array.prototype.filter.call(header.querySelectorAll('a[href], button:not([disabled])'), function (n) { return n.getClientRects().length > 0; });
-  }
-  if (toggle) {
-    toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
-    document.addEventListener('keydown', function (e) {
-      if (!header.classList.contains('is-open')) return;
-      if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
-      if (e.key !== 'Tab') return;
-      var list = menuFocusables(); if (!list.length) return;
-      var first = list[0], last = list[list.length - 1], a = document.activeElement, inside = header.contains(a);
-      if (e.shiftKey && (a === first || !inside)) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && (a === last || !inside)) { e.preventDefault(); first.focus(); }
-    });
-    header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
-  }
-  /* Sprachumschalter: nur Deutsch aktiv - die anderen Knöpfe sind disabled, ihr Zustand bleibt korrekt */
-
   /* Hintergrund steht, solange das Menü oder ein Sheet (Detail mobil, Tagesliste) offen ist - wie bei Apple-Sheets.
      Das Popover ab 900 px sperrt nicht: es folgt seinem Auslöser beim Scrollen. */
   function syncScrollLock() {
     var sheetOpen = Array.prototype.some.call(document.querySelectorAll('dialog[open]'), function (d) { return d.classList.contains('sheet') || d.classList.contains('is-sheet'); });
     /* Die Sperre liegt auf <html> (Klasse is-locked): html hat overflow-x: clip, deshalb würde overflow auf <body> nicht bis zum Viewport
        durchreichen. Verschwindet dabei eine klassische Scrollleiste, gleicht --sbw ihre Breite als padding-right aus (nichts springt). */
-    var lock = header.classList.contains('is-open') || sheetOpen;
+    var lock = sheetOpen;
     if (lock && !html.classList.contains('is-locked')) html.style.setProperty('--sbw', (window.innerWidth - html.clientWidth) + 'px');
     html.classList.toggle('is-locked', lock);
   }
@@ -116,7 +79,7 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         /* Die eingebettete Kopie ist nur für die Doppelklick-Vorschau - weicht sie ab, hier ein Hinweis für die Pflege */
-        if (fallback && JSON.stringify(fallback) !== JSON.stringify(data)) console.warn('Programm-Kalender: programm.json und die eingebettete Kopie in index.html (script#programm-data) unterscheiden sich - bitte angleichen.');
+        if (fallback && JSON.stringify(fallback) !== JSON.stringify(data)) console.warn('Programm-Kalender: programm.json und die eingebettete Kopie in kalender.html (script#programm-data) unterscheiden sich - bitte angleichen.');
         cb(data);
       })
       .catch(function () { cb(fallback); });
@@ -350,7 +313,7 @@
           '<span class="dots" aria-hidden="true">' + colors.map(function (c) { return '<i style="' + colorStyle(c) + '"></i>'; }).join('') + '</span></button>';
       }).join('') + '</div>';
     }
-    h += '<div class="week" style="--cols:' + cols.length + ';--grid-hours:' + gh + '">';
+    h += '<div class="wk" style="--cols:' + cols.length + ';--grid-hours:' + gh + '">';
     if (desk) h += '<div class="week-head"><div class="week-corner"></div>' + cols.map(function (dt) { return dayHeadHTML(dt); }).join('') + '</div>';
     if (allClosed) {
       /* Ganze Woche (oder mobil: der Tag) geschlossen: ein Banner statt derselben Notiz in jeder Spalte */
