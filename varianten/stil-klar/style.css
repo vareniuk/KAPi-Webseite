@@ -274,6 +274,17 @@ h2 { margin-top: 18px; font: 400 clamp(46px, 6.4vw, 84px)/1.02 var(--hand); lett
   .today { font-size: 14px; }
   .eyebrow { letter-spacing: .2em; font-size: 12px; }
 }
+/* Großes Bereichswort: kräftig, leicht durchsichtig, liegt hinter den ersten Inhalten */
+#programm, #ueber-uns, #kontakt, .news-page { position: relative; isolation: isolate; overflow-x: clip; }
+.mark { position: absolute; z-index: -1; top: clamp(70px, 6.5vw, 100px); left: var(--gutter); font: 400 clamp(84px, 22vw, 320px)/.82 var(--hand); letter-spacing: -.01em; white-space: nowrap; color: var(--c); opacity: .14; pointer-events: none; user-select: none; transform: translateX(-.04em); }
+.split > .photo { z-index: -2; }
+.split > .mark { left: max(var(--gutter), calc((100vw - var(--max)) / 2 + 20px)); }
+.news-page > .mark { left: max(var(--gutter), calc((100vw - var(--max)) / 2 + 20px)); top: clamp(72px, 8vw, 96px); }
+@media (max-width: 760px) {
+  #programm, #kontakt, #ueber-uns > .split-text { padding-top: 132px; }
+  .mark { top: 80px; }
+  .news-page > .mark { top: 84px; }
+}
 /* Startseite: Sprungziele beginnen ganz oben (Kopfleiste schwebt über dem Innenabstand) */
 html:has(body:not([data-page])) { scroll-padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
