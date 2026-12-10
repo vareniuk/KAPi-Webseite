@@ -80,7 +80,7 @@
   }
 
   /* 4 · Kopf: Pille nach dem Himmel, Standort im Logo */
-  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - 90); };
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - 140); };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

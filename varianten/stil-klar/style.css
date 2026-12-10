@@ -46,18 +46,30 @@ p { margin: 0; }
 .is-scrolled .bar { color: var(--ink); background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border-color: rgba(0,0,0,.06); box-shadow: 0 10px 40px -18px rgba(29,29,27,.25); }
 .brand { display: flex; color: inherit; }
 .logo { width: 118px; height: auto; overflow: visible; }
-.logo .seg { transition: opacity .5s var(--ease); }
-/* Standort-Anzeige: der Kopf des aktuellen Bereichs bleibt farbig, die anderen treten zurück */
-.site-header[data-active] .logo .seg { opacity: .22; }
-.site-header[data-active="kamin"] .seg-bl, .site-header[data-active="programm"] .seg-l, .site-header[data-active="angebote"] .seg-t,
-.site-header[data-active="mitmachen"] .seg-r, .site-header[data-active="kontakt"] .seg-br { opacity: 1 !important; }
+.logo .seg > * { transition: opacity .5s var(--ease); }
+/* Standort-Anzeige im Logo:
+   KaM·in, Programm, Angebote, Mitmachen, Kontakt → nur „ihr“ Kopf bleibt farbig
+   Aktuelles → nur die fünf Köpfe (Menschen, die sich etwas erzählen)
+   Über uns  → der ganze Ring leuchtet nacheinander auf (alle zusammen) */
+.site-header[data-active] .seg > * { opacity: .22; }
+.site-header[data-active="kamin"] .seg-bl > *, .site-header[data-active="programm"] .seg-l > *, .site-header[data-active="angebote"] .seg-t > *,
+.site-header[data-active="mitmachen"] .seg-r > *, .site-header[data-active="kontakt"] .seg-br > *,
+.site-header[data-active="aktuelles"] .seg > circle,
+.site-header[data-active="ueber-uns"] .seg > * { opacity: 1; }
+.site-header[data-active="ueber-uns"] .seg > * { animation: roll .7s var(--ease) both; }
+.site-header[data-active="ueber-uns"] .seg-l > * { animation-delay: .12s; }
+.site-header[data-active="ueber-uns"] .seg-t > * { animation-delay: .24s; }
+.site-header[data-active="ueber-uns"] .seg-r > * { animation-delay: .36s; }
+.site-header[data-active="ueber-uns"] .seg-br > * { animation-delay: .48s; }
+@keyframes roll { from { opacity: .22; } to { opacity: 1; } }
 .nav { margin-left: auto; }
-.nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.nav a { position: relative; display: block; padding: 10px 14px; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
-.nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--dot, currentColor); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.nav ul { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
+.nav a { position: relative; display: block; padding: 10px 12px; font-size: 12.5px; white-space: nowrap; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--dot, currentColor); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
 .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
 .nav a[data-sec="kamin"] { --dot: var(--terracotta); } .nav a[data-sec="programm"] { --dot: var(--salbei); } .nav a[data-sec="angebote"] { --dot: var(--petrol); }
 .nav a[data-sec="mitmachen"] { --dot: var(--safran); } .nav a[data-sec="kontakt"] { --dot: var(--beere); }
+.nav a[data-sec="aktuelles"], .nav a[data-sec="ueber-uns"] { --dot: var(--ink); }
 .bar-cta { min-height: 44px; padding: 0 20px; font-size: 14px; background: var(--petrol-deep); }
 .bar-cta::after { content: none; }
 .menu-btn { display: none; margin-left: auto; min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 14px/1 var(--sans); cursor: pointer; }
@@ -71,7 +83,7 @@ p { margin: 0; }
 .menu-title { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--mut); }
 .menu-close { min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--ink); background: none; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
 .menu-list { list-style: none; margin: 40px 0 0; padding: 0; }
-.menu-list a { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 400 44px/1.15 var(--hand); text-decoration: none; }
+.menu-list a { display: flex; align-items: center; gap: 16px; padding: 10px 0; font: 400 clamp(32px, 5.4vh, 44px)/1.15 var(--hand); text-decoration: none; }
 .menu-list a::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
 .menu-foot { margin-top: auto; color: var(--mut); font-size: 15px; }
 
@@ -204,7 +216,7 @@ h2 { margin-top: 18px; font: 400 clamp(46px, 6.4vw, 84px)/1.02 var(--hand); lett
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- Breiten ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav, .bar-cta { display: none; }
   .menu-btn { display: inline-flex; align-items: center; }
   .bar { padding: 0 10px 0 18px; height: 60px; }
@@ -234,7 +246,7 @@ h2 { margin-top: 18px; font: 400 clamp(46px, 6.4vw, 84px)/1.02 var(--hand); lett
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .sky, .today.is-live .dot { animation: none; }
+  .js .sky, .today.is-live .dot, .site-header[data-active] .seg > * { animation: none !important; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .greet-word, .greet-lang { transition: none; }
 }
