@@ -54,25 +54,38 @@
   };
   var box = document.getElementById('today');
   if (box) {
-    var text = box.querySelector('.today-text');
+    var label = box.querySelector('.today-label');
+    var list = box.querySelector('.today-list');
     var jetzt = now.getHours() * 60 + now.getMinutes();
     var heute = amTag(now).filter(function (e) { return min(e.bis) > jetzt; });
-    /* [vorne, Veranstaltung (fett), hinten] */
-    var msg = null;
+    /* Kopfzeile, darunter je Veranstaltung eine Zeile: [Titel (fett), Zeit] */
+    var kopf = '', zeilen = [];
     if (heute.length) {
-      var e = heute[0];
-      if (min(e.von) <= jetzt) { msg = ['Gerade jetzt: ', e.titel, ' · bis ' + e.bis + ' Uhr']; box.classList.add('is-live'); }
-      else msg = ['Heute im KaM·in: ', e.titel, ' · ab ' + e.von + ' Uhr'];
+      var laeuft = min(heute[0].von) <= jetzt;
+      if (laeuft) box.classList.add('is-live');
+      kopf = laeuft ? 'Gerade jetzt' : 'Heute im KaM·in';
+      heute.forEach(function (e, k) {
+        zeilen.push([e.titel, k === 0 && laeuft ? 'bis ' + e.bis + ' Uhr' : e.von + '–' + e.bis + ' Uhr']);
+      });
     } else {
-      for (var i = 1; i <= 14 && !msg; i++) {
+      for (var i = 1; i <= 14 && !kopf; i++) {
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
         var l = amTag(d);
-        if (l.length) msg = ['Nächster Termin: ' + (i === 1 ? 'morgen' : tage[d.getDay()]) + ', ' + l[0].von + ' Uhr · ', l[0].titel, ''];
+        if (l.length) {
+          kopf = 'Nächster Termin · ' + (i === 1 ? 'morgen' : tage[d.getDay()]);
+          l.forEach(function (e) { zeilen.push([e.titel, e.von + '–' + e.bis + ' Uhr']); });
+        }
       }
     }
-    if (msg) {
-      var b = document.createElement('strong'); b.textContent = msg[1];
-      text.textContent = msg[0]; text.appendChild(b); text.appendChild(document.createTextNode(msg[2]));
+    if (kopf) {
+      label.textContent = kopf;
+      list.textContent = '';
+      zeilen.forEach(function (z) {
+        var li = document.createElement('li'), b = document.createElement('strong');
+        var s = document.createElement('span'); s.className = 'today-time';
+        b.textContent = z[0]; s.textContent = z[1]; li.appendChild(b); li.appendChild(document.createTextNode(' · ')); li.appendChild(s);
+        list.appendChild(li);
+      });
     }
     /* Heutige Zeilen im Wochenprogramm markieren */
     var wd = now.getDay() || 7;
