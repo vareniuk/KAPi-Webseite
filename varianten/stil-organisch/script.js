@@ -37,7 +37,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
-    header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    header.querySelectorAll('.nav-panel a, .brand').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
@@ -49,7 +49,12 @@
     var target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (target === header) {
+      /* Der Header ist sticky und steht immer bei 0 – „zur Startseite“ heißt also: ganz nach oben. */
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    } else {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
     if (history.pushState) history.pushState(null, '', '#' + id);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
