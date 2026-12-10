@@ -11,7 +11,7 @@ Die Startseite `index.html` ist eine Übersicht, die zu allen Entwürfen führt.
 | Seite | Ordner | Kurz |
 |---|---|---|
 | Zehn Logo-Anordnungen | `branding/anordnung/` | Fünf feste Farben (Beere #9a4696, Salbei #5f9f6c, Petrolblau #1f82a8, Terracotta #c9552e, Safran #e2a00e), zwei Anordnungen je Farbe oben, aus 120 Reihenfolgen bewertet. Empfehlung: 01 „Ruhe“, Petrolblau oben. |
-| Stil D · Ruhe | `varianten/stil-klar/` | Ruhige Startseite: Himmel nach Tageszeit, „Willkommen“ in zwölf Sprachen (Caveat Brush), „Heute im KaM·in“, Bereiche in den Farben ihres Ring-Kopfes, Standort im Logo. |
+| Stil D · Ruhe | `varianten/stil-klar/` | Startseite des Bürgertreffs KaM·in (Logo `assets/logo/kamin-ring.svg`, neue Farben + Caveat Brush). Fünf Bereiche = fünf Köpfe im Ring: KaM·in, Programm, Über uns (KAPi mit Original-Logo, Infos aus dem Antrag 2021), Mitmachen, Kontakt. Himmel nach Tageszeit, „Willkommen“ in zwölf Sprachen, „Heute im KaM·in“, Standort im Logo. |
 
 **Runde 3 – Farben, Schrift und zwei Prototypen** (Header aus Stil C ist gesetzt; das Programm aus Stil B soll klarer werden):
 
