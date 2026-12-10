@@ -2,9 +2,18 @@
 
 Neue Webseite für **KAPi – Kappelrodeck International** („Stark durch Vielfalt“) und den **Bürgertreff KaM·in – Kappler Marktplatz** (Marktplatz 108, 77876 Kappelrodeck).
 
-## Aktueller Stand: Logo „Ring“ gewählt, drei Stilrichtungen zur Auswahl
+## Aktueller Stand: Logo „Ring“ gewählt, Farben und Schrift zur Entscheidung, zwei Prototypen
 
 Die Startseite `index.html` ist eine Übersicht, die zu allen Entwürfen führt.
+
+**Runde 3 – Farben, Schrift und zwei Prototypen** (Header aus Stil C ist gesetzt; das Programm aus Stil B soll klarer werden):
+
+| Seite | Ordner | Inhalt |
+|---|---|---|
+| Zehn Farbvarianten | `branding/farbvarianten/` | Zwei Rottöne auflösen, Orange ersetzen; je Variante alle Logo-SVGs, `palette.json` (Pastelle, Textfarben, AA-geprüft), Prüfwerte (Farbabstand, Farbfehlsichtigkeit), Jury-Schnitt. Reihenfolge nach Jury. |
+| Zehn Schriftvarianten | `branding/schriftvarianten/` | Wortmarke „KAPi“ in fünf Handschriften, vier Sans, einer Serif; je Variante `kapi-primary.svg`, `kapi-stacked.svg`, `wortmarke.svg` (konturiert, ohne Schriftdatei). `04-eigene-handschrift/` ist aus den Buchstaben des Claims gebaut (Studie). Schriften selbst gehostet in `fonts/`. |
+| Prototyp Programm-Kalender | `varianten/experimente/kalender/` | Eigene Seite „Programm & Termine“: Woche/Monat/Jahr/Liste, Heute, Detail mit ICS-Export (Einzeltermin und „Alle Termine“), Druckansicht, statische Wochentabelle ohne JS. Daten in `programm.json` (Wiederholregeln; Feierabendtreff am ersten Mittwoch ist eine Annahme, Sondertermine sind Beispiele). |
+| Prototyp Ring-Navigation | `varianten/experimente/ring-navigation/` | Stil C mit drei Mechaniken: Ring im Hero als Wegweiser, Header-Logo als Standortanzeige, Handy-Menü als Ring; Erklärkasten mit Einschätzung (Standortanzeige behalten, Wegweiser nur mit Namen, Menü-Ring erst nach Nutzertest). |
 
 **Runde 2 – drei Stilrichtungen** (gleiche Inhalte und Texte, neues Ring-Logo, bewusst weg vom Kästchen-Raster):
 
