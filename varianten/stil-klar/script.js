@@ -1,4 +1,4 @@
-/* KAPi · Stil D „Ruhe“ – kleine, ruhige Helfer. Ohne Skript bleibt alles lesbar. */
+/* KAPi · Stil D „Ruhe“ - kleine, ruhige Helfer. Ohne Skript bleibt alles lesbar. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,7 +7,7 @@
   var fixedPage = document.body.getAttribute('data-page');
   var now = new Date();
 
-  /* 1 · Himmel nach Tageszeit: morgen 5–11, tag 11–17, abend 17–21, nacht 21–5 */
+  /* 1 · Himmel nach Tageszeit: morgen 5 - 11, tag 11 - 17, abend 17 - 21, nacht 21 - 5 */
   var h = now.getHours();
   var zeit = h >= 5 && h < 11 ? 'morgen' : h >= 11 && h < 17 ? 'tag' : h >= 17 && h < 21 ? 'abend' : 'nacht';
   if (hero) { hero.setAttribute('data-zeit', zeit); header.setAttribute('data-zeit', zeit); }
@@ -65,7 +65,7 @@
       if (laeuft) box.classList.add('is-live');
       kopf = laeuft ? 'Gerade jetzt' : 'Heute im KaM·in';
       heute.forEach(function (e, k) {
-        zeilen.push([e.titel, k === 0 && laeuft ? 'bis ' + e.bis + ' Uhr' : e.von + '–' + e.bis + ' Uhr']);
+        zeilen.push([e.titel, k === 0 && laeuft ? 'bis ' + e.bis + ' Uhr' : e.von + ' - ' + e.bis + ' Uhr']);
       });
     } else {
       for (var i = 1; i <= 14 && !kopf; i++) {
@@ -73,7 +73,7 @@
         var l = amTag(d);
         if (l.length) {
           kopf = 'Nächster Termin · ' + (i === 1 ? 'morgen' : tage[d.getDay()]);
-          l.forEach(function (e) { zeilen.push([e.titel, e.von + '–' + e.bis + ' Uhr']); });
+          l.forEach(function (e) { zeilen.push([e.titel, e.von + ' - ' + e.bis + ' Uhr']); });
         }
       }
     }
@@ -124,7 +124,7 @@
     a.addEventListener('click', function (ev) { ev.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   });
 
-  /* 5 · Menü (Telefon): natives <dialog> – Fokus bleibt drin, Esc schließt */
+  /* 5 · Menü (Telefon): natives <dialog> - Fokus bleibt drin, Esc schließt */
   var menu = document.getElementById('menu');
   var openBtn = document.querySelector('.menu-btn');
   if (menu && typeof menu.showModal === 'function') {

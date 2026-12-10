@@ -1,5 +1,5 @@
 /* ============================================================
-   TEST-SCHALTER „Himmel“ – NUR ZUM ZEIGEN IM TEAM.
+   TEST-SCHALTER „Himmel“ - NUR ZUM ZEIGEN IM TEAM.
    VOR DER VERÖFFENTLICHUNG LÖSCHEN:
    1. diese Datei (test-himmel.js) löschen
    2. in index.html die Zeile <script src="test-himmel.js"></script> löschen

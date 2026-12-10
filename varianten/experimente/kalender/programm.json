@@ -1,23 +1,23 @@
 {
   "_hinweis": [
-    "Programm KaM·in – Datenquelle für den Kalender (varianten/experimente/kalender/).",
+    "Programm KaM·in - Datenquelle für den Kalender (varianten/experimente/kalender/).",
     "So änderst du einen Termin: Unter 'angebote' den Eintrag suchen und 'von'/'bis' (Uhrzeit, 24 h) oder 'wochentag' (1 = Montag … 6 = Samstag, 7 = Sonntag) ändern.",
     "Wiederholung: 'woechentlich' = jede Woche am 'wochentag'; 'monatlich' = am n-ten 'wochentag' im Monat ('nthWochentag', z. B. 1 = erster Mittwoch); 'vereinbarung' und 'ankuendigung' = kein fester Termin, erscheint als Hinweis.",
     "Ein neues Angebot: Eintrag kopieren, 'id' eindeutig vergeben (nur Kleinbuchstaben, keine Leerzeichen), 'farbe' aus: gruen, blau, pink, orange, gelb, rot, sonder (Ink für Sonderaktionen).",
-    "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum – dort fallen alle Termine weg.",
+    "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum - dort fallen alle Termine weg.",
     "'zeitraum' sagt, für welche Zeit das Programm gilt; davor und danach zeigt der Kalender einen Hinweis.",
-    "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen – dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
+    "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen - dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
     "Alle mit 'Annahme' oder 'Beispieltermin' gekennzeichneten Angaben bitte mit dem Team prüfen."
   ],
   "zeitraum": {
     "von": "2026-09-01",
     "bis": "2027-12-31",
-    "hinweis": "Annahme: Gültigkeit des Wochenprogramms – bitte bestätigen."
+    "hinweis": "Annahme: Gültigkeit des Wochenprogramms - bitte bestätigen."
   },
   "ort": {
     "name": "KaM·in",
     "adresse": "Marktplatz 108, 77876 Kappelrodeck",
-    "oeffnung": "Mo–Sa am Nachmittag"
+    "oeffnung": "Mo - Sa am Nachmittag"
   },
   "angebote": [
     {
@@ -25,7 +25,7 @@
       "titel": "Wir sprechen Deutsch",
       "kurz": "Deutsch",
       "farbe": "gruen",
-      "beschreibung": "Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst – und jemand hört zu. Alle Niveaus.",
+      "beschreibung": "Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst - und jemand hört zu. Alle Niveaus.",
       "ort": "KaM·in, Marktplatz 108",
       "kostenlos": true,
       "anmeldung": false,
@@ -61,7 +61,7 @@
       "ort": "KaM·in, Marktplatz 108",
       "kostenlos": true,
       "anmeldung": false,
-      "hinweis": "Annahme: erster Mittwoch im Monat – bitte bestätigen.",
+      "hinweis": "Annahme: erster Mittwoch im Monat - bitte bestätigen.",
       "wiederholung": {
         "typ": "monatlich",
         "wochentag": 3,
@@ -75,7 +75,7 @@
       "titel": "Nadelspielereien",
       "kurz": "Nähen & Co.",
       "farbe": "pink",
-      "beschreibung": "Nähen, Stricken, Häkeln – Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
+      "beschreibung": "Nähen, Stricken, Häkeln - Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
       "ort": "KaM·in, Marktplatz 108",
       "kostenlos": true,
       "anmeldung": false,
@@ -140,7 +140,7 @@
       "von": "15:00",
       "bis": "17:00",
       "farbe": "sonder",
-      "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+      "beschreibung": "Beispieltermin - der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
       "ort": "KaM·in, Marktplatz 108"
     },
     {
@@ -152,7 +152,7 @@
       "von": "15:00",
       "bis": "17:00",
       "farbe": "sonder",
-      "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+      "beschreibung": "Beispieltermin - der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
       "ort": "KaM·in, Marktplatz 108"
     },
     {
@@ -163,7 +163,7 @@
       "von": "14:00",
       "bis": "20:00",
       "farbe": "sonder",
-      "beschreibung": "Beispieltermin – das Datum steht noch nicht fest. Einmal im Jahr: Musik, Essen aus aller Welt, Kinderspiele.",
+      "beschreibung": "Beispieltermin - das Datum steht noch nicht fest. Einmal im Jahr: Musik, Essen aus aller Welt, Kinderspiele.",
       "ort": "Marktplatz, Kappelrodeck"
     }
   ],
@@ -171,7 +171,7 @@
     {
       "von": "2026-12-24",
       "bis": "2027-01-06",
-      "grund": "Weihnachtsferien – Beispiel, bitte bestätigen"
+      "grund": "Weihnachtsferien - Beispiel, bitte bestätigen"
     }
   ]
 }

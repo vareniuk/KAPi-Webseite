@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--
-  KAPi – Kappelrodeck International · Bürgertreff KaM·in
+  KAPi - Kappelrodeck International · Bürgertreff KaM·in
   Experiment 2: „Programm & Termine“ als Kalender (Woche · Monat · Jahr · Liste), Basis Stil C („Weich und organisch“).
   Termine werden client-seitig aus programm.json erzeugt (keine Bibliothek). Ohne JS: statische Wochentabelle.
-  Logofarben nur über CSS-Variablen (--c-bl, --c-l, --c-t, --c-r, --c-br) – die Farben werden noch angepasst.
+  Logofarben nur über CSS-Variablen (--c-bl, --c-l, --c-t, --c-r, --c-br) - die Farben werden noch angepasst.
   Beispieltermine und Annahmen sind in programm.json und in den Texten als solche gekennzeichnet.
-  Entscheidungen (Runde 2): Mobil zeigt „Tag“ einen einzelnen Tag mit Wochenstreifen statt sechs schmaler Snap-Spalten –
+  Entscheidungen (Runde 2): Mobil zeigt „Tag“ einen einzelnen Tag mit Wochenstreifen statt sechs schmaler Snap-Spalten - 
   sechs Spalten auf 390 px machen die Blöcke unlesbar; das Zeitraster endet mobil dort, wo der letzte Termin des Tages endet
-  (mindestens 14–18 Uhr), damit nicht fünf leere Stunden unter einem Block stehen. Legende und Werkzeuge stehen unter dem
+  (mindestens 14 - 18 Uhr), damit nicht fünf leere Stunden unter einem Block stehen. Legende und Werkzeuge stehen unter dem
   Kalender, damit die erste Terminreihe im ersten Bildschirm sichtbar ist.
   Runde 3: Sonntag wird beim Setzen der Ansicht auf den Montag danach verschoben (Hash = Anzeige, Hinweis nur am Sonntag selbst);
   Druck ohne Controls, Woche und Monat auf je einer A4-Seite; Liste zeigt „Heute“ auch ohne festen Termin; Sondertermine in der
@@ -20,7 +20,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Programm &amp; Termine · KaM·in – KAPi Kappelrodeck International</title>
+  <title>Programm &amp; Termine · KaM·in - KAPi Kappelrodeck International</title>
   <meta name="description" content="Wann ist was im KaM·in? Das Wochenprogramm des Bürgertreffs am Marktplatz 108 in Kappelrodeck als Kalender: Woche, Monat, Jahr und Liste. Alles kostenlos, ohne Anmeldung.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="../../../assets/logo/ring-mark.svg" type="image/svg+xml">
@@ -35,7 +35,7 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <!-- Ring-Zeichen als Symbol: Figuren = Kopf (Kreis) + Körper (Bogen). Farben über CSS-Variablen,
-       Reihenfolge wie im Logo: unten links, links, oben, rechts, unten rechts – unten offen (die Tür). -->
+       Reihenfolge wie im Logo: unten links, links, oben, rechts, unten rechts - unten offen (die Tür). -->
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="ring" viewBox="4.03 -6.98 91.94 91.94">
       <g class="fig fig-bl"><path d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/><circle cx="11.03" cy="72.5" r="7"/></g>
@@ -54,8 +54,8 @@
   <!-- ============ HEADER: schwebende Pille (aus Stil C), Navigation reduziert ============ -->
   <header class="site-header" id="top">
     <div class="header-pill">
-      <a class="brand" href="../../stil-klar/index.html" aria-label="KAPi – zur Startseite">
-        <svg class="logo" viewBox="4.03 -2 263.41 81.98" role="img" aria-label="KAPi – Kappelrodeck International" focusable="false">
+      <a class="brand" href="../../stil-klar/index.html" aria-label="KAPi - zur Startseite">
+        <svg class="logo" viewBox="4.03 -2 263.41 81.98" role="img" aria-label="KAPi - Kappelrodeck International" focusable="false">
           <use href="#ring" x="4.03" y="-6.98" width="91.94" height="91.94"/>
           <use href="#wordmark" x="111.05" y="-3.28" width="160.68" height="69.86"/>
         </svg>
@@ -74,8 +74,8 @@
           <!-- Sprachumschalter sichtbar, aber korrekt inaktiv: der Kalender liegt bisher nur auf Deutsch vor -->
           <div class="lang-switch lang-switch-panel" role="group" aria-label="Sprache wählen (Übersetzungen folgen)">
             <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-            <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська – Übersetzung folgt" disabled>UA</button>
-            <button type="button" data-lang="en" aria-pressed="false" aria-label="English – Übersetzung folgt" disabled>EN</button>
+            <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська - Übersetzung folgt" disabled>UA</button>
+            <button type="button" data-lang="en" aria-pressed="false" aria-label="English - Übersetzung folgt" disabled>EN</button>
           </div>
         </div>
       </div>
@@ -83,8 +83,8 @@
       <div class="header-tools">
         <div class="lang-switch lang-switch-header" role="group" aria-label="Sprache wählen (Übersetzungen folgen)">
           <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-          <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська – Übersetzung folgt" disabled>UA</button>
-          <button type="button" data-lang="en" aria-pressed="false" aria-label="English – Übersetzung folgt" disabled>EN</button>
+          <button type="button" data-lang="uk" aria-pressed="false" aria-label="Українська - Übersetzung folgt" disabled>UA</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English - Übersetzung folgt" disabled>EN</button>
         </div>
         <a class="btn btn-ink btn-small header-cta" href="../../stil-klar/index.html#ueber-uns">Komm vorbei</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menü öffnen">
@@ -113,7 +113,7 @@
         </svg>
         <div>
           <p class="print-title">Programm KaM·in · <span id="print-period"></span></p>
-          <p class="print-sub">Bürgertreff KaM·in · Marktplatz 108, 77876 Kappelrodeck · Mo–Sa am Nachmittag · alles kostenlos, ohne Anmeldung</p>
+          <p class="print-sub">Bürgertreff KaM·in · Marktplatz 108, 77876 Kappelrodeck · Mo - Sa am Nachmittag · alles kostenlos, ohne Anmeldung</p>
         </div>
       </div>
 
@@ -134,7 +134,7 @@
             </div>
         </div>
 
-            <!-- Segmented Control: unter 900 px heißt der erste Tab „Tag“ – nur einer der beiden Spans wird gerendert, der Name bleibt zugänglich -->
+            <!-- Segmented Control: unter 900 px heißt der erste Tab „Tag“ - nur einer der beiden Spans wird gerendert, der Name bleibt zugänglich -->
             <div class="segmented" role="tablist" aria-label="Ansicht">
               <button class="seg" role="tab" type="button" id="tab-woche" data-view="woche" aria-selected="false" aria-controls="view-woche" tabindex="-1"><span class="seg-full">Woche</span><span class="seg-short">Tag</span></button>
               <button class="seg" role="tab" type="button" id="tab-monat" data-view="monat" aria-selected="false" aria-controls="view-monat" tabindex="-1">Monat</button>
@@ -142,7 +142,7 @@
               <button class="seg" role="tab" type="button" id="tab-liste" data-view="liste" aria-selected="false" aria-controls="view-liste" tabindex="-1">Liste</button>
             </div>
             <div class="tools">
-              <button class="tool" type="button" id="btn-ics-all" title="Lädt alle festen Termine als Kalenderdatei (.ics) – sie öffnet sich in Apple-, Google- oder Outlook-Kalender"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span>Alle Termine in meinen Kalender</span></button>
+              <button class="tool" type="button" id="btn-ics-all" title="Lädt alle festen Termine als Kalenderdatei (.ics) - sie öffnet sich in Apple-, Google- oder Outlook-Kalender"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span>Alle Termine in meinen Kalender</span></button>
               <button class="tool" type="button" id="btn-print"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Drucken</span></button>
             </div>
 
@@ -159,7 +159,7 @@
         <!-- Legende unter dem Kalender: die Blöcke tragen ihre Namen selbst; jeder Eintrag öffnet das Angebot -->
         <ul class="legend" id="legend" aria-label="Angebote und ihre Farben"></ul>
 
-        <p class="cal-foot text-2">Alles kostenlos, ohne Anmeldung. Montag bis Samstag am Nachmittag, Marktplatz 108 – sonntags ist das KaM·in geschlossen. Zeiten können sich ändern – im Zweifel kurz vorbeischauen oder schreiben: <a href="mailto:info@kam-in.de">info@kam-in.de</a>. Mit „Annahme“ oder „Beispieltermin“ markierte Einträge sind noch nicht bestätigt.</p>
+        <p class="cal-foot text-2">Alles kostenlos, ohne Anmeldung. Montag bis Samstag am Nachmittag, Marktplatz 108 - sonntags ist das KaM·in geschlossen. Zeiten können sich ändern - im Zweifel kurz vorbeischauen oder schreiben: <a href="mailto:info@kam-in.de">info@kam-in.de</a>. Mit „Annahme“ oder „Beispieltermin“ markierte Einträge sind noch nicht bestätigt.</p>
       </div>
 
       <!-- ============ Statische Wochentabelle: ohne JS sichtbar, mit JS ersetzt der Kalender sie ============ -->
@@ -171,13 +171,13 @@
             <tr><th scope="col">Tag</th><th scope="col">Zeit</th><th scope="col">Angebot</th><th scope="col">Beschreibung</th></tr>
           </thead>
           <tbody>
-            <tr style="--c:var(--gruen)"><th scope="row">Montag</th><td>15:00–16:30</td><td><span class="bar"></span>Wir sprechen Deutsch</td><td>Deutsch üben am Tisch, nicht an der Tafel. Alle Niveaus.</td></tr>
-            <tr style="--c:var(--blau)"><th scope="row">Montag</th><td>16:30–18:00</td><td><span class="bar"></span>Hausaufgabenhilfe / ABC</td><td>Für Kinder mit Hausaufgaben – und für Erwachsene, die Lesen und Schreiben lernen.</td></tr>
-            <tr style="--c:var(--rot)"><th scope="row">Mittwoch</th><td>18:00–22:00<br><small>1× im Monat</small></td><td><span class="bar"></span>Feierabendtreff</td><td>Ein Abend für alle, die schon lange hier leben, und für alle, die gerade angekommen sind. (Annahme: erster Mittwoch im Monat.)</td></tr>
-            <tr style="--c:var(--pink)"><th scope="row">Donnerstag</th><td>15:00–17:00</td><td><span class="bar"></span>Nadelspielereien</td><td>Nähen, Stricken, Häkeln – Wolle und Stoff sind da.</td></tr>
-            <tr style="--c:var(--orange)"><th scope="row">Freitag</th><td>15:00–17:00</td><td><span class="bar"></span>Spieletreff</td><td>Karten und Brettspiele für alle Altersstufen.</td></tr>
+            <tr style="--c:var(--gruen)"><th scope="row">Montag</th><td>15:00 - 16:30</td><td><span class="bar"></span>Wir sprechen Deutsch</td><td>Deutsch üben am Tisch, nicht an der Tafel. Alle Niveaus.</td></tr>
+            <tr style="--c:var(--blau)"><th scope="row">Montag</th><td>16:30 - 18:00</td><td><span class="bar"></span>Hausaufgabenhilfe / ABC</td><td>Für Kinder mit Hausaufgaben - und für Erwachsene, die Lesen und Schreiben lernen.</td></tr>
+            <tr style="--c:var(--rot)"><th scope="row">Mittwoch</th><td>18:00 - 22:00<br><small>1× im Monat</small></td><td><span class="bar"></span>Feierabendtreff</td><td>Ein Abend für alle, die schon lange hier leben, und für alle, die gerade angekommen sind. (Annahme: erster Mittwoch im Monat.)</td></tr>
+            <tr style="--c:var(--pink)"><th scope="row">Donnerstag</th><td>15:00 - 17:00</td><td><span class="bar"></span>Nadelspielereien</td><td>Nähen, Stricken, Häkeln - Wolle und Stoff sind da.</td></tr>
+            <tr style="--c:var(--orange)"><th scope="row">Freitag</th><td>15:00 - 17:00</td><td><span class="bar"></span>Spieletreff</td><td>Karten und Brettspiele für alle Altersstufen.</td></tr>
             <tr style="--c:var(--gelb)"><th scope="row">Samstag</th><td>nach Vereinbarung</td><td><span class="bar"></span>Offene Musikwerkstatt</td><td>Instrumente stehen bereit, Noten sind nicht nötig.</td></tr>
-            <tr style="--c:var(--ink)"><th scope="row">–</th><td>nach Ankündigung</td><td><span class="bar"></span>Afrikanisches Trommeln</td><td>Für Kinder und Erwachsene, kein Vorwissen nötig.</td></tr>
+            <tr style="--c:var(--ink)"><th scope="row"> - </th><td>nach Ankündigung</td><td><span class="bar"></span>Afrikanisches Trommeln</td><td>Für Kinder und Erwachsene, kein Vorwissen nötig.</td></tr>
           </tbody>
         </table>
         <p class="text-2">Dazu kommen das Sommerfest am Marktplatz einmal im Jahr, Workshops und alles, was Leute aus dem Ort vorschlagen. Alles kostenlos, ohne Anmeldung. Sonntags geschlossen.</p>
@@ -201,13 +201,13 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="footer-logo" href="../../stil-klar/index.html" aria-label="KAPi – zur Startseite">
-            <svg class="logo" viewBox="4.03 -2 263.41 81.98" role="img" aria-label="KAPi – Kappelrodeck International" focusable="false">
+          <a class="footer-logo" href="../../stil-klar/index.html" aria-label="KAPi - zur Startseite">
+            <svg class="logo" viewBox="4.03 -2 263.41 81.98" role="img" aria-label="KAPi - Kappelrodeck International" focusable="false">
               <use href="#ring" x="4.03" y="-6.98" width="91.94" height="91.94"/>
               <use href="#wordmark" x="111.05" y="-3.28" width="160.68" height="69.86"/>
             </svg>
           </a>
-          <p class="footer-claim"><strong>Stark durch Vielfalt.</strong> KaM·in ist der Bürgertreff von KAPi – Kappelrodeck International. Ein Ort für alle, die hier leben.</p>
+          <p class="footer-claim"><strong>Stark durch Vielfalt.</strong> KaM·in ist der Bürgertreff von KAPi - Kappelrodeck International. Ein Ort für alle, die hier leben.</p>
         </div>
         <nav class="footer-nav" aria-label="Fußnavigation">
           <ul>
@@ -221,12 +221,12 @@
         <div class="footer-col">
           <p class="label">Komm vorbei</p>
           <p>Marktplatz 108<br>77876 Kappelrodeck</p>
-          <p>Mo–Sa am Nachmittag</p>
+          <p>Mo - Sa am Nachmittag</p>
           <p><a href="mailto:info@kam-in.de">info@kam-in.de</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 KaM·in · KAPi – Kappelrodeck International</p>
+        <p>© 2026 KaM·in · KAPi - Kappelrodeck International</p>
         <ul class="footer-legal">
           <li><a href="../../../impressum.html">Impressum</a></li>
           <li><a href="../../../datenschutz.html">Datenschutz</a></li>
@@ -240,24 +240,24 @@
   <script type="application/json" id="programm-data">
   {
     "_hinweis": [
-      "Programm KaM·in – Datenquelle für den Kalender (varianten/experimente/kalender/).",
+      "Programm KaM·in - Datenquelle für den Kalender (varianten/experimente/kalender/).",
       "So änderst du einen Termin: Unter 'angebote' den Eintrag suchen und 'von'/'bis' (Uhrzeit, 24 h) oder 'wochentag' (1 = Montag … 6 = Samstag, 7 = Sonntag) ändern.",
       "Wiederholung: 'woechentlich' = jede Woche am 'wochentag'; 'monatlich' = am n-ten 'wochentag' im Monat ('nthWochentag', z. B. 1 = erster Mittwoch); 'vereinbarung' und 'ankuendigung' = kein fester Termin, erscheint als Hinweis.",
       "Ein neues Angebot: Eintrag kopieren, 'id' eindeutig vergeben (nur Kleinbuchstaben, keine Leerzeichen), 'farbe' aus: gruen, blau, pink, orange, gelb, rot, sonder (Ink für Sonderaktionen).",
-      "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum – dort fallen alle Termine weg.",
+      "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum - dort fallen alle Termine weg.",
       "'zeitraum' sagt, für welche Zeit das Programm gilt; davor und danach zeigt der Kalender einen Hinweis.",
-      "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen – dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
+      "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen - dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
       "Alle mit 'Annahme' oder 'Beispieltermin' gekennzeichneten Angaben bitte mit dem Team prüfen."
     ],
     "zeitraum": {
       "von": "2026-09-01",
       "bis": "2027-12-31",
-      "hinweis": "Annahme: Gültigkeit des Wochenprogramms – bitte bestätigen."
+      "hinweis": "Annahme: Gültigkeit des Wochenprogramms - bitte bestätigen."
     },
     "ort": {
       "name": "KaM·in",
       "adresse": "Marktplatz 108, 77876 Kappelrodeck",
-      "oeffnung": "Mo–Sa am Nachmittag"
+      "oeffnung": "Mo - Sa am Nachmittag"
     },
     "angebote": [
       {
@@ -265,7 +265,7 @@
         "titel": "Wir sprechen Deutsch",
         "kurz": "Deutsch",
         "farbe": "gruen",
-        "beschreibung": "Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst – und jemand hört zu. Alle Niveaus.",
+        "beschreibung": "Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst - und jemand hört zu. Alle Niveaus.",
         "ort": "KaM·in, Marktplatz 108",
         "kostenlos": true,
         "anmeldung": false,
@@ -301,7 +301,7 @@
         "ort": "KaM·in, Marktplatz 108",
         "kostenlos": true,
         "anmeldung": false,
-        "hinweis": "Annahme: erster Mittwoch im Monat – bitte bestätigen.",
+        "hinweis": "Annahme: erster Mittwoch im Monat - bitte bestätigen.",
         "wiederholung": {
           "typ": "monatlich",
           "wochentag": 3,
@@ -315,7 +315,7 @@
         "titel": "Nadelspielereien",
         "kurz": "Nähen & Co.",
         "farbe": "pink",
-        "beschreibung": "Nähen, Stricken, Häkeln – Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
+        "beschreibung": "Nähen, Stricken, Häkeln - Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
         "ort": "KaM·in, Marktplatz 108",
         "kostenlos": true,
         "anmeldung": false,
@@ -380,7 +380,7 @@
         "von": "15:00",
         "bis": "17:00",
         "farbe": "sonder",
-        "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+        "beschreibung": "Beispieltermin - der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
         "ort": "KaM·in, Marktplatz 108"
       },
       {
@@ -392,7 +392,7 @@
         "von": "15:00",
         "bis": "17:00",
         "farbe": "sonder",
-        "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+        "beschreibung": "Beispieltermin - der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
         "ort": "KaM·in, Marktplatz 108"
       },
       {
@@ -403,7 +403,7 @@
         "von": "14:00",
         "bis": "20:00",
         "farbe": "sonder",
-        "beschreibung": "Beispieltermin – das Datum steht noch nicht fest. Einmal im Jahr: Musik, Essen aus aller Welt, Kinderspiele.",
+        "beschreibung": "Beispieltermin - das Datum steht noch nicht fest. Einmal im Jahr: Musik, Essen aus aller Welt, Kinderspiele.",
         "ort": "Marktplatz, Kappelrodeck"
       }
     ],
@@ -411,7 +411,7 @@
       {
         "von": "2026-12-24",
         "bis": "2027-01-06",
-        "grund": "Weihnachtsferien – Beispiel, bitte bestätigen"
+        "grund": "Weihnachtsferien - Beispiel, bitte bestätigen"
       }
     ]
   }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KAPi · KaM·in – Experiment „Programm-Kalender“ – Verhalten
+   KAPi · KaM·in - Experiment „Programm-Kalender“ - Verhalten
    Vanilla JS, keine Abhängigkeiten. Termine entstehen aus den Regeln in programm.json (eigene Datumslogik,
    Montag als Wochenstart, ISO-Kalenderwoche). Ansichten: Woche (mobil: Tag mit Wochenstreifen), Monat, Jahr, Liste.
    Detail als <dialog> (Popover ab 900 px, Sheet darunter), .ics client-seitig mit TZID Europe/Berlin.
@@ -49,9 +49,9 @@
     header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
-  /* Sprachumschalter: nur Deutsch aktiv – die anderen Knöpfe sind disabled, ihr Zustand bleibt korrekt */
+  /* Sprachumschalter: nur Deutsch aktiv - die anderen Knöpfe sind disabled, ihr Zustand bleibt korrekt */
 
-  /* Hintergrund steht, solange das Menü oder ein Sheet (Detail mobil, Tagesliste) offen ist – wie bei Apple-Sheets.
+  /* Hintergrund steht, solange das Menü oder ein Sheet (Detail mobil, Tagesliste) offen ist - wie bei Apple-Sheets.
      Das Popover ab 900 px sperrt nicht: es folgt seinem Auslöser beim Scrollen. */
   function syncScrollLock() {
     var sheetOpen = Array.prototype.some.call(document.querySelectorAll('dialog[open]'), function (d) { return d.classList.contains('sheet') || d.classList.contains('is-sheet'); });
@@ -115,8 +115,8 @@
     fetch('programm.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
-        /* Die eingebettete Kopie ist nur für die Doppelklick-Vorschau – weicht sie ab, hier ein Hinweis für die Pflege */
-        if (fallback && JSON.stringify(fallback) !== JSON.stringify(data)) console.warn('Programm-Kalender: programm.json und die eingebettete Kopie in index.html (script#programm-data) unterscheiden sich – bitte angleichen.');
+        /* Die eingebettete Kopie ist nur für die Doppelklick-Vorschau - weicht sie ab, hier ein Hinweis für die Pflege */
+        if (fallback && JSON.stringify(fallback) !== JSON.stringify(data)) console.warn('Programm-Kalender: programm.json und die eingebettete Kopie in index.html (script#programm-data) unterscheiden sich - bitte angleichen.');
         cb(data);
       })
       .catch(function () { cb(fallback); });
@@ -133,7 +133,7 @@
   function repLabel(typ) {
     return { woechentlich: 'jede Woche', monatlich: 'einmal im Monat', vereinbarung: 'nach Vereinbarung', ankuendigung: 'nach Ankündigung', einzel: 'einmaliger Termin' }[typ] || '';
   }
-  /* Ein Termin (Vorkommen) – aus Angebot + Datum oder aus einem Sondertermin */
+  /* Ein Termin (Vorkommen) - aus Angebot + Datum oder aus einem Sondertermin */
   function occ(a, dt) {
     var w = a.wiederholung, timed = !!(w.von && w.bis);
     return {
@@ -174,7 +174,7 @@
     return eventsOn(dt).filter(function (o) { return o.key === key; })[0] || null;
   }
   /* Nächstes Vorkommen eines Angebots ab heute (Legende/Angebots-Chip). viaOffer: das Detail sagt „Nächster Termin“;
-     skipped: Termine davor, die wegen geschlossener Tage ausfallen – so ist der Sprung (z. B. in den Februar) erklärt. */
+     skipped: Termine davor, die wegen geschlossener Tage ausfallen - so ist der Sprung (z. B. in den Februar) erklärt. */
   function nextOcc(a) {
     var t = today, skipped = [];
     for (var i = 0; i < 400; i++) {
@@ -205,7 +205,7 @@
     var viewChanged = view !== state.view, moved = false;
     state.view = view;
     if (date) state.date = date;
-    /* Woche/Tag: Sonntags ist geschlossen – gezeigt wird der Montag danach. Das Datum selbst wird verschoben,
+    /* Woche/Tag: Sonntags ist geschlossen - gezeigt wird der Montag danach. Das Datum selbst wird verschoben,
        damit Hash und Anzeige übereinstimmen und der Sonntagshinweis nicht an jeder weiteren Woche klebt. */
     if (view === 'woche' && isoDow(state.date) === 7) { state.date = addDays(state.date, 1); moved = true; }
     if (view === 'liste' && (viewChanged || opts.resetList)) state.listEnd = addDays(state.date, 13);
@@ -276,7 +276,7 @@
     var dur = e - s;
     var title = o.kurz && o.kurz !== o.titel ? '<span class="ev-title-full">' + esc(o.titel) + '</span><span class="ev-title-short" aria-hidden="true">' + esc(o.kurz) + '</span>' : esc(o.titel);
     return '<button class="ev' + (o.farbe === 'sonder' ? ' is-sonder' : '') + (dur < 1.25 ? ' is-short' : '') + '" type="button" data-occ="' + esc(o.key) + '" style="' + colorStyle(o.farbe) + ';--start:' + (s - gs) + ';--dur:' + dur + '" aria-label="' + esc(evLabel(o)) + '">' +
-      '<span class="ev-title">' + title + '</span><span class="ev-time">' + esc(o.von + '–' + o.bis) + '</span></button>';
+      '<span class="ev-title">' + title + '</span><span class="ev-time">' + esc(o.von + ' - ' + o.bis) + '</span></button>';
   }
   /* Hinweis-Chip für Angebote ohne feste Zeit; mit lead (z. B. „Sa, 12. Dezember“) steht der Titel in der zweiten Zeile */
   function noteChipHTML(o, lead) {
@@ -287,7 +287,7 @@
   function agendaHTML(list, withDesc) {
     if (!list.length) return '';
     return '<ul class="agenda">' + list.map(function (o) {
-      var meta = o.timed ? '<strong class="nowrap">' + esc(o.von + '–' + o.bis) + '\u00a0Uhr</strong>' : '<strong>' + repLabel(o.rep) + '</strong>';
+      var meta = o.timed ? '<strong class="nowrap">' + esc(o.von + ' - ' + o.bis) + '\u00a0Uhr</strong>' : '<strong>' + repLabel(o.rep) + '</strong>';
       return '<li><button class="ag-item" type="button" data-occ="' + esc(o.key) + '" style="' + colorStyle(o.farbe) + '" aria-label="' + esc(evLabel(o)) + '"><span class="ag-bar"></span><span class="ag-body">' +
         '<span class="ag-title">' + esc(o.titel) + '</span>' +
         '<span class="ag-meta">' + meta + ' · ' + esc(o.ort) + '</span>' +
@@ -300,37 +300,37 @@
     if (c) return 'Geschlossen: ' + c.grund + '.';
     if (isoDow(dt) === 7) return 'Kein Termin. Sonntags ist das KaM·in geschlossen.';
     if (!inRange(dt)) return 'Für diesen Tag liegt noch kein Programm vor.';
-    return 'Kein fester Termin an diesem Tag. Vorbeikommen geht trotzdem: Mo–Sa am Nachmittag.';
+    return 'Kein fester Termin an diesem Tag. Vorbeikommen geht trotzdem: Mo - Sa am Nachmittag.';
   }
   function relDay(dt) {
     var n = diffDays(today, dt);
     return n === 0 ? 'Heute' : n === 1 ? 'Morgen' : n === -1 ? 'Gestern' : '';
   }
 
-  /* --- Woche (Desktop: Mo–Sa; mobil: ein Tag mit Wochenstreifen) --- */
+  /* --- Woche (Desktop: Mo - Sa; mobil: ein Tag mit Wochenstreifen) --- */
   function renderWeek(root) {
     var focus = state.date; /* nie ein Sonntag: setView verschiebt auf den Montag danach */
     var monday = startOfWeek(focus), days = [], i;
     for (i = 0; i < 6; i++) days.push(addDays(monday, i));
     var kw = isoWeek(monday), kwEnd = isoWeek(days[5]);
     var sub = 'KW ' + kw.week + ' · ' + (kw.year === days[5].getFullYear() ? kw.year : kw.year + '/' + days[5].getFullYear());
-    if (monday.getMonth() === days[5].getMonth()) var main = monday.getDate() + '.–' + days[5].getDate() + '. ' + MONTHS[monday.getMonth()];
-    else main = monday.getDate() + '. ' + MONTHS[monday.getMonth()] + ' – ' + days[5].getDate() + '. ' + MONTHS[days[5].getMonth()];
+    if (monday.getMonth() === days[5].getMonth()) var main = monday.getDate() + '. - ' + days[5].getDate() + '. ' + MONTHS[monday.getMonth()];
+    else main = monday.getDate() + '. ' + MONTHS[monday.getMonth()] + ' - ' + days[5].getDate() + '. ' + MONTHS[days[5].getMonth()];
     var desk = mqDesk.matches || printMode; /* im Druck immer die Woche (A4 quer), auch vom Handy */
     var cols = desk ? days : [focus];
     var mainHTML = null;
     if (!desk) {
       main = longDate(focus);
-      /* unter 600 px: „Do, 10. Dezember“ – der volle Wochentag bleibt fürs Vorlesen und im Druckkopf erhalten */
+      /* unter 600 px: „Do, 10. Dezember“ - der volle Wochentag bleibt fürs Vorlesen und im Druckkopf erhalten */
       if (mqNarrow.matches) mainHTML = '<span aria-hidden="true">' + DAYS_SHORT[isoDow(focus) - 1] + '</span><span class="visually-hidden">' + dayName(focus) + '</span>, ' + esc(shortDate(focus));
     }
     setPeriod(main, sub, mainHTML);
-    /* Heute Sonntag: erklären, warum die kommende Woche (bzw. der Montag) steht – nur genau dort, nicht beim Weiterblättern */
+    /* Heute Sonntag: erklären, warum die kommende Woche (bzw. der Montag) steht - nur genau dort, nicht beim Weiterblättern */
     var sundayNote = '';
-    if (isoDow(today) === 7 && sameDay(desk ? monday : focus, addDays(today, 1))) sundayNote = 'Heute ist Sonntag – das KaM·in ist geschlossen. ' + (desk ? 'Das ist die kommende Woche.' : 'Hier geht es mit Montag weiter.');
+    if (isoDow(today) === 7 && sameDay(desk ? monday : focus, addDays(today, 1))) sundayNote = 'Heute ist Sonntag - das KaM·in ist geschlossen. ' + (desk ? 'Das ist die kommende Woche.' : 'Hier geht es mit Montag weiter.');
     setNotice([sundayNote, rangeNotice(monday, days[5])].filter(Boolean).join(' '));
 
-    /* Zeitraster: Desktop immer 14–22 Uhr (ruhig, Wochen gleich hoch); mobil endet es mit dem letzten Termin des Tages, mindestens 14–18 Uhr */
+    /* Zeitraster: Desktop immer 14 - 22 Uhr (ruhig, Wochen gleich hoch); mobil endet es mit dem letzten Termin des Tages, mindestens 14 - 18 Uhr */
     var gs = 14, gh = 8;
     if (!desk) {
       var maxEnd = 18;
@@ -355,7 +355,7 @@
     if (allClosed) {
       /* Ganze Woche (oder mobil: der Tag) geschlossen: ein Banner statt derselben Notiz in jeder Spalte */
       var c0 = closedInfo(cols[0]), cv = parseISO(c0.von || c0.datum), cb = parseISO(c0.bis || c0.datum);
-      h += '<p class="closed-banner"><strong>Geschlossen ' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' – ' + shortDate(cb) + (cv.getFullYear() !== cb.getFullYear() ? ' ' + cb.getFullYear() : '')) + ':</strong> ' + esc(c0.grund) + '.</p>';
+      h += '<p class="closed-banner"><strong>Geschlossen ' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' - ' + shortDate(cb) + (cv.getFullYear() !== cb.getFullYear() ? ' ' + cb.getFullYear() : '')) + ':</strong> ' + esc(c0.grund) + '.</p>';
     }
     if (showGrid) {
       h += '<div class="week-body"><div class="hours" aria-hidden="true">';
@@ -393,7 +393,7 @@
   /* --- Monat --- */
   function monthCellHTML(dt, y, m) {
     var evs = eventsOn(dt), other = dt.getMonth() !== m, closed = closedInfo(dt), isToday = sameDay(dt, today);
-    var chipEvs = evs.filter(function (o) { return !isNV(o); }); /* Musikwerkstatt n. V. ist kein fester Termin – kein Chip */
+    var chipEvs = evs.filter(function (o) { return !isNV(o); }); /* Musikwerkstatt n. V. ist kein fester Termin - kein Chip */
     var shown = chipEvs.slice(0, 3), more = chipEvs.length - shown.length;
     var label = longDate(dt, dt.getFullYear() !== y) + (isToday ? ', heute' : '') + (closed ? ', geschlossen' : '') + ', ' + (evs.length ? evs.length + (evs.length === 1 ? ' Termin: ' : ' Termine: ') + evs.map(function (o) { return o.kurz; }).join(', ') : 'kein Termin');
     return '<button class="mday' + (other ? ' is-other' : '') + (isToday ? ' is-today' : '') + (isoDow(dt) === 7 ? ' is-sunday' : '') + (closed ? ' is-closed' : '') + '" type="button" data-date="' + iso(dt) + '" aria-pressed="' + (state.selDay && sameDay(dt, state.selDay) ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
@@ -415,7 +415,7 @@
     setPeriod(MONTHS[m], String(y));
     setNotice(rangeNotice(first, mk(y, m, daysInMonth(y, m))));
     var h = '<div class="month-layout"><div class="month"><div class="month-dows" aria-hidden="true">' + DAYS_SHORT.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
-    h += '<div class="month-grid" role="group" aria-label="' + MONTHS[m] + ' ' + y + ' – Tag wählen">' + cells.map(function (dt) { return monthCellHTML(dt, y, m); }).join('') + '</div></div>';
+    h += '<div class="month-grid" role="group" aria-label="' + MONTHS[m] + ' ' + y + ' - Tag wählen">' + cells.map(function (dt) { return monthCellHTML(dt, y, m); }).join('') + '</div></div>';
     h += '<aside class="day-panel" aria-labelledby="day-panel-title">' + dayPanelHTML(state.selDay, 'day-panel-title', 'h3') + '</aside></div>';
     root.innerHTML = h;
   }
@@ -423,12 +423,12 @@
   /* --- Jahr --- */
   function renderYear(root) {
     var y = state.date.getFullYear();
-    setPeriod(String(y), 'Januar – Dezember');
+    setPeriod(String(y), 'Januar - Dezember');
     setNotice(rangeNotice(mk(y, 0, 1), mk(y, 11, 31)));
     var h = '<div class="year">';
     for (var m = 0; m < 12; m++) {
       var first = mk(y, m, 1), lead = isoDow(first) - 1, n = daysInMonth(y, m), isCur = (today.getFullYear() === y && today.getMonth() === m);
-      h += '<a class="mini' + (isCur ? ' is-current' : '') + '" href="#monat/' + iso(first) + '" aria-label="' + MONTHS[m] + ' ' + y + ' – Monatsansicht öffnen">';
+      h += '<a class="mini' + (isCur ? ' is-current' : '') + '" href="#monat/' + iso(first) + '" aria-label="' + MONTHS[m] + ' ' + y + ' - Monatsansicht öffnen">';
       h += '<span class="mini-title">' + MONTHS[m] + '</span><span class="mini-dows" aria-hidden="true">' + DAYS_LETTER.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</span><span class="mini-grid" aria-hidden="true">';
       for (var i = 0; i < lead; i++) h += '<span class="md md-empty"></span>';
       for (var d = 1; d <= n; d++) {
@@ -455,10 +455,10 @@
       if (closed && closed !== lastClosed) {
         lastClosed = closed;
         var cv = parseISO(closed.von || closed.datum), cb = parseISO(closed.bis || closed.datum);
-        h += '<section class="list-day"><h3 class="list-day-title"><span class="list-rel">Geschlossen</span><span class="list-date">' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' – ' + shortDate(cb)) + '</span></h3><p class="list-closed">' + esc(closed.grund) + '. Danach geht es weiter wie gewohnt.</p></section>';
+        h += '<section class="list-day"><h3 class="list-day-title"><span class="list-rel">Geschlossen</span><span class="list-date">' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' - ' + shortDate(cb)) + '</span></h3><p class="list-closed">' + esc(closed.grund) + '. Danach geht es weiter wie gewohnt.</p></section>';
       }
       var evs = eventsOn(dt), fixed = evs.filter(function (o) { return !isNV(o); }), nv = evs.filter(isNV);
-      /* „Heute“ steht immer – auch ohne festen Termin: „Ist heute was?“ ist die erste Frage (geschlossen: der Block oben sagt es schon) */
+      /* „Heute“ steht immer - auch ohne festen Termin: „Ist heute was?“ ist die erste Frage (geschlossen: der Block oben sagt es schon) */
       var todayEmpty = sameDay(dt, today) && !closed && !fixed.length;
       if (!evs.length && !todayEmpty) continue;
       var rel = relDay(dt), dateLabel = rel ? longDate(dt) : shortDate(dt) + (dt.getFullYear() !== today.getFullYear() ? ' ' + dt.getFullYear() : '');
@@ -485,9 +485,9 @@
   var lastTrigger = null, lastDayTrigger = null;
   function closeIcon() { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; }
   function detailHTML(o) {
-    var when, time = o.timed ? '<span class="nowrap">' + esc(o.von) + '–' + esc(o.bis) + '\u00a0Uhr</span>' : repLabel(o.rep);
+    var when, time = o.timed ? '<span class="nowrap">' + esc(o.von) + ' - ' + esc(o.bis) + '\u00a0Uhr</span>' : repLabel(o.rep);
     var dateText = o.date ? longDate(o.date, o.date.getFullYear() !== today.getFullYear()) : '';
-    if (!o.date) when = '<strong>' + repLabel(o.rep) + '</strong> – Termine stehen im Aushang und auf der Startseite unter „Aktuelles“.';
+    if (!o.date) when = '<strong>' + repLabel(o.rep) + '</strong> - Termine stehen im Aushang und auf der Startseite unter „Aktuelles“.';
     else if (o.viaOffer && isNV(o)) when = '<strong>' + dayName(o.date) + 's ' + repLabel(o.rep) + '</strong> · nächster ' + dayName(o.date) + ': ' + esc(shortDate(o.date)) + (o.date.getFullYear() !== today.getFullYear() ? ' ' + o.date.getFullYear() : '');
     else if (o.nextOf || o.viaOffer) when = '<strong>Nächster Termin' + (/Beispieltermin/.test(o.beschreibung) ? ' (Beispiel)' : '') + ':</strong> ' + dateText + ' · ' + time;
     else when = '<strong>' + dateText + '</strong> · ' + time;
@@ -502,9 +502,9 @@
     if (!o.angebot || o.angebot.anmeldung !== true) badges.push('<span class="badge">ohne Anmeldung</span>');
     var ort = o.ort + (/Kappelrodeck/.test(o.ort) ? '' : ', 77876 Kappelrodeck');
     var series = o.rep === 'woechentlich' || o.rep === 'monatlich';
-    /* Fußzeile erklärt die Kalenderdatei in Alltagssprache – „.ics“ steht nur hier, nicht auf den Knöpfen */
+    /* Fußzeile erklärt die Kalenderdatei in Alltagssprache - „.ics“ steht nur hier, nicht auf den Knöpfen */
     var foot;
-    if (o.timed && o.date) foot = series ? 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender – mit diesem und allen weiteren Terminen (' + (o.rep === 'woechentlich' ? 'jeden ' + dayName(o.date) : 'jeden ' + ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'][(o.angebot.wiederholung.nthWochentag || 1) - 1] + ' ' + dayName(o.date) + ' im Monat') + '), geschlossene Tage ausgenommen.' : 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender – nur mit diesem Termin.';
+    if (o.timed && o.date) foot = series ? 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender - mit diesem und allen weiteren Terminen (' + (o.rep === 'woechentlich' ? 'jeden ' + dayName(o.date) : 'jeden ' + ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'][(o.angebot.wiederholung.nthWochentag || 1) - 1] + ' ' + dayName(o.date) + ' im Monat') + '), geschlossene Tage ausgenommen.' : 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender - nur mit diesem Termin.';
     else foot = '„Alle Termine übernehmen“ lädt alle festen Termine als Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender.';
     return '<div class="dlg-head"><span class="dlg-color" style="' + colorStyle(o.farbe) + '"></span><h2 class="dlg-title" id="detail-title" tabindex="-1">' + esc(o.titel) + '</h2><button class="dlg-close" type="button" data-close aria-label="Schließen">' + closeIcon() + '</button></div>' +
       '<p class="dlg-when">' + when + '</p>' +
@@ -512,7 +512,7 @@
       '<p class="dlg-desc">' + esc(o.beschreibung) + '</p>' +
       '<p class="dlg-place">' + esc(ort) + '</p>' +
       (o.hinweis ? '<p class="dlg-hint">' + esc(o.hinweis) + '</p>' : '') + skippedHint +
-      (o.nextOf ? '<p class="dlg-hint">Weitere Termine werden angekündigt – im Aushang und auf der Startseite unter „Aktuelles“.</p>' : '') +
+      (o.nextOf ? '<p class="dlg-hint">Weitere Termine werden angekündigt - im Aushang und auf der Startseite unter „Aktuelles“.</p>' : '') +
       '<div class="dlg-actions">' + (o.timed && o.date ? '<button class="btn btn-ink" type="button" data-ics="' + esc(o.key) + '">In meinen Kalender</button>' : '') + '<button class="btn btn-soft" type="button" data-ics-all title="Alle festen Termine als Kalenderdatei (.ics)">Alle Termine übernehmen</button></div>' +
       '<p class="dlg-foot">' + foot + '</p>';
   }
@@ -606,7 +606,7 @@
     if (e.target.closest('#btn-more')) { state.listEnd = addDays(state.listEnd, 14); render(false); var mb = document.getElementById('btn-more'); if (mb) mb.focus(); return; }
     if ((b = e.target.closest('.seg[role="tab"]'))) { switchView(b.getAttribute('data-view')); return; }
   });
-  /* Tabwechsel: am Sonntag zeigt die Woche den Montag danach – Monat/Jahr/Liste starten dann wieder bei heute */
+  /* Tabwechsel: am Sonntag zeigt die Woche den Montag danach - Monat/Jahr/Liste starten dann wieder bei heute */
   function switchView(view) {
     var d = null;
     if (state.view === 'woche' && isoDow(today) === 7 && sameDay(state.date, addDays(today, 1))) d = today;
@@ -644,7 +644,7 @@
     if (p.view === state.view && sameDay(p.date, state.date)) return;
     setView(p.view, p.date, { fromHash: true, resetList: true, resetSel: true });
   });
-  /* Breitenwechsel rendert neu – aber nicht im Druck: dort legt Chromium kurz auf Papierbreite um, und die
+  /* Breitenwechsel rendert neu - aber nicht im Druck: dort legt Chromium kurz auf Papierbreite um, und die
      Bildschirmansicht (z. B. die Sechs-Spalten-Woche) soll so gedruckt werden, wie sie steht. */
   function printing() { return window.matchMedia('print').matches; }
   mqDesk.addEventListener('change', function () { if (state.view && !printing()) render(false); });
@@ -678,7 +678,7 @@
     }
   }, 60000);
 
-  /* ---------- iCalendar (.ics) – TZID Europe/Berlin, RRULE für Reihen, EXDATE für geschlossene Tage ---------- */
+  /* ---------- iCalendar (.ics) - TZID Europe/Berlin, RRULE für Reihen, EXDATE für geschlossene Tage ---------- */
   function berlinOffsetMinutes(dt) {
     /* Sommerzeit: letzter Sonntag im März 01:00 UTC bis letzter Sonntag im Oktober 01:00 UTC */
     var y = dt.getFullYear();
@@ -742,7 +742,7 @@
       var ex = exdates(o); if (ex.length) lines.push('EXDATE;TZID=Europe/Berlin:' + ex.join(','));
     }
     lines.push('SUMMARY:' + icsEscape(o.titel));
-    var desc = o.beschreibung + (o.hinweis ? ' ' + o.hinweis : '') + ' Kostenlos, ohne Anmeldung. KaM·in – Bürgertreff von KAPi Kappelrodeck International.';
+    var desc = o.beschreibung + (o.hinweis ? ' ' + o.hinweis : '') + ' Kostenlos, ohne Anmeldung. KaM·in - Bürgertreff von KAPi Kappelrodeck International.';
     lines.push('DESCRIPTION:' + icsEscape(desc));
     lines.push('LOCATION:' + icsEscape(o.ort + (/Kappelrodeck/.test(o.ort) ? '' : ', 77876 Kappelrodeck')));
     lines.push('CATEGORIES:' + icsEscape('KaM·in'));
