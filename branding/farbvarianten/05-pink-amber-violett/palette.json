@@ -5,7 +5,7 @@
   "pastel_soft": "#faecf1",
   "tint": "#e59eba",
   "deep": "#c52866",
-  "deep_on_pastel": "#b6255e"
+  "deep_on_pastel": "#ae235a"
  },
  "Grün": {
   "base": "#6aa12f",
@@ -39,13 +39,13 @@
   "deep": "#7a4fb0",
   "deep_on_pastel": "#754ca9"
  },
- "Petrol": {
-  "base": "#1a9e8f",
-  "pastel": "#d1ece9",
-  "pastel_soft": "#eaf6f5",
-  "tint": "#98d3cd",
-  "deep": "#158175",
-  "deep_on_pastel": "#137267"
+ "Terracotta": {
+  "base": "#c9552e",
+  "pastel": "#f4ddd5",
+  "pastel_soft": "#faf0ec",
+  "tint": "#e7b2a1",
+  "deep": "#c1522c",
+  "deep_on_pastel": "#a44526"
  },
  "_ring": {
   "BL": "#c52866",

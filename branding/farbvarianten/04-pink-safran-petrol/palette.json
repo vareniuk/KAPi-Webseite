@@ -5,7 +5,7 @@
   "pastel_soft": "#faecf1",
   "tint": "#e59eba",
   "deep": "#c52866",
-  "deep_on_pastel": "#b6255e"
+  "deep_on_pastel": "#ae235a"
  },
  "Grün": {
   "base": "#6aa12f",
@@ -40,12 +40,12 @@
   "deep_on_pastel": "#137267"
  },
  "Violett": {
-  "base": "#7a4fb0",
-  "pastel": "#e4dcef",
-  "pastel_soft": "#f3eff8",
-  "tint": "#c3b0db",
-  "deep": "#7a4fb0",
-  "deep_on_pastel": "#754ca9"
+  "base": "#8e6ac7",
+  "pastel": "#e8e1f4",
+  "pastel_soft": "#f5f2fa",
+  "tint": "#ccbce6",
+  "deep": "#8362b7",
+  "deep_on_pastel": "#7456a2"
  },
  "_ring": {
   "BL": "#c52866",

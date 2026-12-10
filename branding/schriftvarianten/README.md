@@ -22,7 +22,7 @@ Alle Wortmarken sind **konturierte Pfade** (mit fontTools aus den woff2 gewandel
 | 09 | Rund und herzlich | Gabarito | 600 | SIL OFL 1.1 | Rund-geometrische Sans mit weichen Terminals und offenem Charakter | 7,3 |
 | 10 | Schneller Stift | Covered By Your Grace | 400 | SIL OFL 1.1 | Schmaler, rechtsgeneigter Marker mit genau dem Tempo des Claims | 7 |
 
-Schreibweise: **K A P i** in allen Varianten; Ausnahme 04 „eigene Handschrift“ setzt bewusst `kapi` in Kleinbuchstaben, weil die Claim-Handschrift keine Versalien kennt (als Abweichung und als Studie gekennzeichnet). Konstruktion: k und a aus „stark“, i aus „Vielfalt“, p aus dem Abstrich des h in „durch“ plus Bauch des a – ein handgeschriebenes p und K vom Original-Schreiber wären die saubere Lösung.
+Schreibweise: **K A P i** in allen Varianten; Ausnahme 04 „eigene Handschrift“ setzt bewusst `kapi` in Kleinbuchstaben, weil die Claim-Handschrift keine Versalien kennt (als Abweichung und als Studie gekennzeichnet). Konstruktion: k und a aus „stark“, i aus „Vielfalt“, p aus dem Abstrich des h in „durch“ plus Bauch des a (der Bauch ist an der Stammkante beschnitten, damit der Stamm die Strichstärke von k und i behält) – ein handgeschriebenes p und K vom Original-Schreiber wären die saubere Lösung.
 
 Empfehlung (Top 3): 01 Caveat Brush, 02 Plus Jakarta Sans, 03 Mansalva. Für das Web bleibt die Wortmarke ein SVG-Pfad; die Schrift kann selbst gehostet per `@font-face` zusätzlich für Überschriften genutzt werden.
 
