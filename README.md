@@ -49,6 +49,7 @@ Die drei Stilrichtungen sind bisher nur auf Deutsch ausgeführt (Mockups zur Sti
 - Dreisprachig: Deutsch (Standard), Ukrainisch, Englisch – Umschalter oben auf jeder Seite; die Übersetzungen stehen je Variante in `i18n.js`.
 - Logos in `assets/logo/`.
 - **Test-Schalter „Himmel“ in Stil D entfernen:** `varianten/stil-klar/test-himmel.js` löschen und in `varianten/stil-klar/index.html` die Zeile `<script src="test-himmel.js"></script>` (samt Kommentar darüber) löschen. Der Schalter ist nur zum Zeigen im Team da.
+- **Termine aus dem Google Kalender (geplant, abhängig vom Hosting):** Das Team pflegt Termine im gemeinsamen Google Kalender des KaM·in (Titel, Zeit, Wiederholung, Ort, Farbe und eine kurze **Beschreibung**, die im Termin-Fenster der Webseite erscheint). Sobald das Hosting feststeht, wird `varianten/stil-klar/kalender.js` (und die Wochenliste auf der Startseite) von `programm.json` auf den Google Kalender umgestellt - bevorzugt über ein kleines Server-Skript (PHP, Zwischenspeicher alle ~15 Min.), damit Besucher keinen Kontakt zu Google haben. Bis dahin gilt `programm.json`.
 - `impressum.html` und `datenschutz.html` sind **Platzhalter** und müssen vor Veröffentlichung ausgefüllt werden. Alle weiteren Platzhalter sind im HTML mit `<!-- TODO: prüfen -->` markiert und oben in jeder `index.html` aufgelistet.
 
 ## Lokal ansehen
