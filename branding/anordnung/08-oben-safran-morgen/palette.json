@@ -1,0 +1,28 @@
+{
+ "nr": 8,
+ "slug": "08-oben-safran-morgen",
+ "oben": "Safran",
+ "kennwort": "morgen",
+ "ring": {
+  "BL": "Terracotta",
+  "L": "Salbei",
+  "T": "Safran",
+  "R": "Beere",
+  "BR": "Petrolblau"
+ },
+ "hex": [
+  "#c9552e",
+  "#5f9f6c",
+  "#e2a00e",
+  "#9a4696",
+  "#1f82a8"
+ ],
+ "ipunkt": "Petrolblau",
+ "platz": 18,
+ "score": 70.0,
+ "nachbar_min": {
+  "normal": 35.8,
+  "deutan": 31.2,
+  "protan": 20.5
+ }
+}

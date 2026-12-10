@@ -1,0 +1,28 @@
+{
+ "nr": 6,
+ "slug": "06-oben-salbei-fruehling",
+ "oben": "Salbei",
+ "kennwort": "fruehling",
+ "ring": {
+  "BL": "Beere",
+  "L": "Safran",
+  "T": "Salbei",
+  "R": "Petrolblau",
+  "BR": "Terracotta"
+ },
+ "hex": [
+  "#9a4696",
+  "#e2a00e",
+  "#5f9f6c",
+  "#1f82a8",
+  "#c9552e"
+ ],
+ "ipunkt": "Terracotta",
+ "platz": 6,
+ "score": 73.3,
+ "nachbar_min": {
+  "normal": 35.1,
+  "deutan": 24.2,
+  "protan": 29.3
+ }
+}

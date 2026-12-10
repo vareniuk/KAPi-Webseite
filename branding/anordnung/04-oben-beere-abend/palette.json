@@ -1,0 +1,28 @@
+{
+ "nr": 4,
+ "slug": "04-oben-beere-abend",
+ "oben": "Beere",
+ "kennwort": "abend",
+ "ring": {
+  "BL": "Terracotta",
+  "L": "Petrolblau",
+  "T": "Beere",
+  "R": "Safran",
+  "BR": "Salbei"
+ },
+ "hex": [
+  "#c9552e",
+  "#1f82a8",
+  "#9a4696",
+  "#e2a00e",
+  "#5f9f6c"
+ ],
+ "ipunkt": "Salbei",
+ "platz": 5,
+ "score": 74.3,
+ "nachbar_min": {
+  "normal": 35.8,
+  "deutan": 31.2,
+  "protan": 20.5
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "nr": 2,
+ "slug": "02-oben-petrolblau-klar",
+ "oben": "Petrolblau",
+ "kennwort": "klar",
+ "ring": {
+  "BL": "Beere",
+  "L": "Safran",
+  "T": "Petrolblau",
+  "R": "Salbei",
+  "BR": "Terracotta"
+ },
+ "hex": [
+  "#9a4696",
+  "#e2a00e",
+  "#1f82a8",
+  "#5f9f6c",
+  "#c9552e"
+ ],
+ "ipunkt": "Terracotta",
+ "platz": 2,
+ "score": 78.3,
+ "nachbar_min": {
+  "normal": 35.1,
+  "deutan": 24.2,
+  "protan": 24.7
+ }
+}

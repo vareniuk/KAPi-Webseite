@@ -1,0 +1,28 @@
+{
+ "nr": 3,
+ "slug": "03-oben-beere-herz",
+ "oben": "Beere",
+ "kennwort": "herz",
+ "ring": {
+  "BL": "Salbei",
+  "L": "Safran",
+  "T": "Beere",
+  "R": "Petrolblau",
+  "BR": "Terracotta"
+ },
+ "hex": [
+  "#5f9f6c",
+  "#e2a00e",
+  "#9a4696",
+  "#1f82a8",
+  "#c9552e"
+ ],
+ "ipunkt": "Terracotta",
+ "platz": 3,
+ "score": 76.3,
+ "nachbar_min": {
+  "normal": 35.8,
+  "deutan": 31.2,
+  "protan": 20.5
+ }
+}

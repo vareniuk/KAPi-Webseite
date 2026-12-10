@@ -1,0 +1,28 @@
+{
+ "nr": 10,
+ "slug": "10-oben-terracotta-erde",
+ "oben": "Terracotta",
+ "kennwort": "erde",
+ "ring": {
+  "BL": "Safran",
+  "L": "Salbei",
+  "T": "Terracotta",
+  "R": "Beere",
+  "BR": "Petrolblau"
+ },
+ "hex": [
+  "#e2a00e",
+  "#5f9f6c",
+  "#c9552e",
+  "#9a4696",
+  "#1f82a8"
+ ],
+ "ipunkt": "Petrolblau",
+ "platz": 35,
+ "score": 59.1,
+ "nachbar_min": {
+  "normal": 35.8,
+  "deutan": 26.9,
+  "protan": 20.5
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "nr": 7,
+ "slug": "07-oben-safran-sonne",
+ "oben": "Safran",
+ "kennwort": "sonne",
+ "ring": {
+  "BL": "Salbei",
+  "L": "Petrolblau",
+  "T": "Safran",
+  "R": "Beere",
+  "BR": "Terracotta"
+ },
+ "hex": [
+  "#5f9f6c",
+  "#1f82a8",
+  "#e2a00e",
+  "#9a4696",
+  "#c9552e"
+ ],
+ "ipunkt": "Terracotta",
+ "platz": 17,
+ "score": 70.1,
+ "nachbar_min": {
+  "normal": 35.1,
+  "deutan": 24.2,
+  "protan": 24.7
+ }
+}
