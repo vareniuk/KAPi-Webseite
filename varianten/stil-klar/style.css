@@ -397,8 +397,11 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
 .week li.is-today:has(+ li.w-same.is-today)::before { border-radius: 2px 2px 0 0; bottom: -1px; } .week li.w-same.is-today::before { border-radius: 0 0 2px 2px; }
 
 /* Wochenliste: dieselben Hinweise wie die Karte oben */
-.w-badge { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; padding: 4px 11px; border-radius: 99px; background: var(--c-deep); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; }
+.w-main h3 { display: inline; }
+.w-main p { margin-top: 6px; }
+.w-badge { display: inline-flex; vertical-align: 4px; margin-left: 6px; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; background: var(--c-deep); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; }
 .w-badge.is-later { background: transparent; color: var(--c-deep); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-deep) 45%, transparent); }
 .w-dot { width: 7px; height: 7px; border-radius: 50%; background: #6fc27f; animation: blink 1.6s ease-in-out infinite; }
 .week li.is-past { opacity: .5; }
 @media (prefers-reduced-motion: reduce) { .w-dot { animation: none; } }
+@media (max-width: 680px) { .w-badge { margin-left: 0; } }

@@ -110,8 +110,9 @@
       b.className = 'w-badge' + (k > 0 ? ' is-later' : '') + (live ? ' is-live' : '');
       if (live) { var dot = document.createElement('span'); dot.className = 'w-dot'; b.appendChild(dot); }
       b.appendChild(document.createTextNode(k === 0 ? badge : 'Später'));
-      var main = li.querySelector('.w-main');
-      main.insertBefore(b, main.firstChild);
+      var h3 = li.querySelector('h3');
+      h3.parentNode.insertBefore(b, h3.nextSibling);
+      h3.parentNode.insertBefore(document.createTextNode(' '), b);
     });
   }
 
