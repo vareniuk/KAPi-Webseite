@@ -20,21 +20,47 @@
   function onScrollHeader() { header.classList.toggle('is-scrolled', window.scrollY > 12); }
   onScrollHeader();
   window.addEventListener('scroll', onScrollHeader, { passive: true });
+  /* Offenes Menü (unter 1024 px): Seite dahinter ist inert (kein Fokus, kein Vorlesen), der Fokus wandert in den ersten
+     Menüpunkt und Tab kreist innerhalb der Pille (Logo · Menüpunkte · Komm vorbei · Sprache · Toggle). Schließen: Escape → Toggle. */
+  var pageParts = Array.prototype.slice.call(document.querySelectorAll('main, .site-footer'));
   function setMenu(open) {
+    var was = header.classList.contains('is-open');
     header.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    document.body.style.overflow = open ? 'hidden' : '';
+    pageParts.forEach(function (n) { if (open) n.setAttribute('inert', ''); else n.removeAttribute('inert'); });
+    syncScrollLock();
+    if (open && !was) { var first = header.querySelector('.nav-panel a'); if (first) first.focus(); }
+  }
+  function menuFocusables() {
+    return Array.prototype.filter.call(header.querySelectorAll('a[href], button:not([disabled])'), function (n) { return n.getClientRects().length > 0; });
   }
   if (toggle) {
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+      if (!header.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
+      if (e.key !== 'Tab') return;
+      var list = menuFocusables(); if (!list.length) return;
+      var first = list[0], last = list[list.length - 1], a = document.activeElement, inside = header.contains(a);
+      if (e.shiftKey && (a === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (a === last || !inside)) { e.preventDefault(); first.focus(); }
     });
     header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
   /* Sprachumschalter: nur Deutsch aktiv – die anderen Knöpfe sind disabled, ihr Zustand bleibt korrekt */
+
+  /* Hintergrund steht, solange das Menü oder ein Sheet (Detail mobil, Tagesliste) offen ist – wie bei Apple-Sheets.
+     Das Popover ab 900 px sperrt nicht: es folgt seinem Auslöser beim Scrollen. */
+  function syncScrollLock() {
+    var sheetOpen = Array.prototype.some.call(document.querySelectorAll('dialog[open]'), function (d) { return d.classList.contains('sheet') || d.classList.contains('is-sheet'); });
+    /* Die Sperre liegt auf <html> (Klasse is-locked): html hat overflow-x: clip, deshalb würde overflow auf <body> nicht bis zum Viewport
+       durchreichen. Verschwindet dabei eine klassische Scrollleiste, gleicht --sbw ihre Breite als padding-right aus (nichts springt). */
+    var lock = header.classList.contains('is-open') || sheetOpen;
+    if (lock && !html.classList.contains('is-locked')) html.style.setProperty('--sbw', (window.innerWidth - html.clientWidth) + 'px');
+    html.classList.toggle('is-locked', lock);
+  }
 
   /* ---------- Datum: eigene Logik, Montag = 1 … Sonntag = 7 ---------- */
   var DAY_MS = 86400000;
@@ -290,7 +316,7 @@
     var sub = 'KW ' + kw.week + ' · ' + (kw.year === days[5].getFullYear() ? kw.year : kw.year + '/' + days[5].getFullYear());
     if (monday.getMonth() === days[5].getMonth()) var main = monday.getDate() + '.–' + days[5].getDate() + '. ' + MONTHS[monday.getMonth()];
     else main = monday.getDate() + '. ' + MONTHS[monday.getMonth()] + ' – ' + days[5].getDate() + '. ' + MONTHS[days[5].getMonth()];
-    var desk = mqDesk.matches;
+    var desk = mqDesk.matches || printMode; /* im Druck immer die Woche (A4 quer), auch vom Handy */
     var cols = desk ? days : [focus];
     var mainHTML = null;
     if (!desk) {
@@ -476,8 +502,10 @@
     if (!o.angebot || o.angebot.anmeldung !== true) badges.push('<span class="badge">ohne Anmeldung</span>');
     var ort = o.ort + (/Kappelrodeck/.test(o.ort) ? '' : ', 77876 Kappelrodeck');
     var series = o.rep === 'woechentlich' || o.rep === 'monatlich';
-    var foot = '';
-    if (o.timed && o.date) foot = series ? 'Die Datei enthält diesen Termin und alle weiteren (' + (o.rep === 'woechentlich' ? 'jeden ' + dayName(o.date) : 'jeden ' + ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'][(o.angebot.wiederholung.nthWochentag || 1) - 1] + ' ' + dayName(o.date) + ' im Monat') + '), geschlossene Tage ausgenommen.' : 'Die Datei enthält nur diesen Termin.';
+    /* Fußzeile erklärt die Kalenderdatei in Alltagssprache – „.ics“ steht nur hier, nicht auf den Knöpfen */
+    var foot;
+    if (o.timed && o.date) foot = series ? 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender – mit diesem und allen weiteren Terminen (' + (o.rep === 'woechentlich' ? 'jeden ' + dayName(o.date) : 'jeden ' + ['ersten', 'zweiten', 'dritten', 'vierten', 'fünften'][(o.angebot.wiederholung.nthWochentag || 1) - 1] + ' ' + dayName(o.date) + ' im Monat') + '), geschlossene Tage ausgenommen.' : 'Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender – nur mit diesem Termin.';
+    else foot = '„Alle Termine übernehmen“ lädt alle festen Termine als Kalenderdatei (.ics) für Apple-, Google- oder Outlook-Kalender.';
     return '<div class="dlg-head"><span class="dlg-color" style="' + colorStyle(o.farbe) + '"></span><h2 class="dlg-title" id="detail-title" tabindex="-1">' + esc(o.titel) + '</h2><button class="dlg-close" type="button" data-close aria-label="Schließen">' + closeIcon() + '</button></div>' +
       '<p class="dlg-when">' + when + '</p>' +
       '<p class="dlg-badges">' + badges.join('') + '</p>' +
@@ -485,8 +513,8 @@
       '<p class="dlg-place">' + esc(ort) + '</p>' +
       (o.hinweis ? '<p class="dlg-hint">' + esc(o.hinweis) + '</p>' : '') + skippedHint +
       (o.nextOf ? '<p class="dlg-hint">Weitere Termine werden angekündigt – im Aushang und auf der Startseite unter „Aktuelles“.</p>' : '') +
-      '<div class="dlg-actions">' + (o.timed && o.date ? '<button class="btn btn-ink" type="button" data-ics="' + esc(o.key) + '">In meinen Kalender</button>' : '') + '<button class="btn btn-soft" type="button" data-ics-all>Alle Termine (.ics)</button></div>' +
-      (foot ? '<p class="dlg-foot">' + foot + '</p>' : '');
+      '<div class="dlg-actions">' + (o.timed && o.date ? '<button class="btn btn-ink" type="button" data-ics="' + esc(o.key) + '">In meinen Kalender</button>' : '') + '<button class="btn btn-soft" type="button" data-ics-all title="Alle festen Termine als Kalenderdatei (.ics)">Alle Termine übernehmen</button></div>' +
+      '<p class="dlg-foot">' + foot + '</p>';
   }
   function positionDetail(dlg, trigger) {
     if (!mqDesk.matches) { dlg.classList.add('is-sheet'); dlg.style.left = dlg.style.top = ''; return; }
@@ -511,6 +539,7 @@
     if (dlg.open) dlg.close();
     dlg.showModal();
     positionDetail(dlg, trigger);
+    syncScrollLock();
     var t = dlg.querySelector('.dlg-title'); if (t) t.focus();
   }
   function openOffer(id, trigger) {
@@ -530,6 +559,7 @@
     el['day-sheet-inner'].innerHTML = '<div class="dlg-head">' + dayPanelHTML(dt, 'day-sheet-title', 'h2').replace('class="dp-title"', 'class="dlg-title" tabindex="-1"').replace('</h2>', '</h2><button class="dlg-close" type="button" data-close aria-label="Schließen">' + closeIcon() + '</button></div>');
     if (dlg.open) dlg.close();
     dlg.showModal();
+    syncScrollLock();
     var t = dlg.querySelector('.dlg-title'); if (t) t.focus();
   }
   [el.detail, el['day-sheet']].forEach(function (dlg) {
@@ -541,10 +571,11 @@
   var closedByScroll = false;
   el.detail.addEventListener('close', function () {
     var t = lastTrigger, quiet = closedByScroll; lastTrigger = null; closedByScroll = false;
+    syncScrollLock();
     if (t && document.contains(t)) t.focus({ preventScroll: quiet }); else if (el['day-sheet'].open) { var x = el['day-sheet'].querySelector('.dlg-title'); if (x) x.focus(); }
   });
-  el['day-sheet'].addEventListener('close', function () { var t = lastDayTrigger; lastDayTrigger = null; if (t && document.contains(t)) t.focus(); });
-  window.addEventListener('resize', function () { if (el.detail.open) positionDetail(el.detail, lastTrigger); });
+  el['day-sheet'].addEventListener('close', function () { var t = lastDayTrigger; lastDayTrigger = null; syncScrollLock(); if (t && document.contains(t)) t.focus(); });
+  window.addEventListener('resize', function () { if (el.detail.open) { positionDetail(el.detail, lastTrigger); syncScrollLock(); } });
   /* Popover folgt beim Scrollen seinem Auslöser; verlässt der Auslöser den Bildschirm, schließt es sich (das Sheet mobil bleibt) */
   window.addEventListener('scroll', function () {
     if (!el.detail.open || !mqDesk.matches) return;
@@ -619,12 +650,28 @@
   mqDesk.addEventListener('change', function () { if (state.view && !printing()) render(false); });
   mqWide.addEventListener('change', function () { if (state.view === 'monat' && !printing()) render(false); });
   mqNarrow.addEventListener('change', function () { if (state.view === 'woche' && !printing()) render(false); });
-  window.addEventListener('beforeprint', function () { el['print-page'].textContent = '@page { size: A4 ' + (state.view === 'woche' ? 'landscape' : 'portrait') + '; margin: 12mm; }'; });
+  /* Druck vom Handy/Tablet: die Ansicht „Tag“ wird für den Ausdruck als ganze Woche gerendert (Brief: Woche als A4 quer)
+     und nach dem Druck wieder als Tag. */
+  var printMode = false;
+  function setPrintMode(on) {
+    if (printMode === on) return;
+    printMode = on;
+    if (state.view === 'woche' && !mqDesk.matches) render(false);
+  }
+  window.addEventListener('beforeprint', function () { setPrintMode(true); el['print-page'].textContent = '@page { size: A4 ' + (state.view === 'woche' ? 'landscape' : 'portrait') + '; margin: 12mm; }'; });
+  window.addEventListener('afterprint', function () { setPrintMode(false); });
 
   /* Minütlich: Jetzt-Linie nachführen, Tageswechsel erkennen */
   setInterval(function () {
     var t = todayDate();
-    if (!sameDay(t, today)) { today = t; if (state.view) render(false); return; }
+    if (!sameDay(t, today)) {
+      /* Stand die Ansicht auf „heute“, wandert sie mit (Liste beginnt dann beim neuen Heute, Hash folgt); sonst bleibt sie, wo sie ist */
+      var followed = sameDay(state.date, today);
+      today = t;
+      if (!state.view) return;
+      if (followed) setView(state.view, t, { resetList: true, silent: true }); else render(false);
+      return;
+    }
     if (state.view === 'woche' && !document.hidden) {
       var line = document.querySelector('.now-line'), n = new Date(), nowH = n.getHours() + n.getMinutes() / 60;
       if (line) line.style.setProperty('--now', (nowH - 14).toFixed(3)); else if (nowH >= 14 && nowH <= 22) render(false);

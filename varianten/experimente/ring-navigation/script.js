@@ -68,7 +68,8 @@
         else { items[(i + (e.shiftKey ? n - 1 : 1)) % n].focus(); }
       }
     });
-    header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    // auch das Logo („zur Startseite“) schließt das Menü – sonst bliebe es nach dem Tipp offen
+    header.querySelectorAll('.nav-panel a, .brand').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
@@ -83,7 +84,8 @@
     var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
     var start = window.scrollY;
     var maxY = Math.max(0, html.scrollHeight - window.innerHeight);
-    var end = Math.min(maxY, Math.max(0, Math.round(target.getBoundingClientRect().top + start - pad)));
+    // Der Header (#top, Ziel des Logos) klebt oben: sein rect.top ist beim Scrollen immer 0 – „zur Startseite“ heißt Seitenanfang
+    var end = (target === header) ? 0 : Math.min(maxY, Math.max(0, Math.round(target.getBoundingClientRect().top + start - pad)));
     var dist = Math.abs(end - start);
     stopScrollAnim();
     if (reduceMotion || dist < 2) { window.scrollTo(0, end); return; }

@@ -59,6 +59,9 @@
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: calc(var(--nav-h) + 16px); overflow-x: clip; }
+/* Menü oder Sheet offen: die Seite dahinter steht; --sbw (script.js) ersetzt eine verschwundene klassische Scrollleiste, damit nichts springt */
+html.is-locked { overflow: hidden; }
+html.is-locked body { padding-right: var(--sbw, 0px); }
 body {
   margin: 0; font-family: var(--font); font-size: 18px; line-height: 1.65; color: var(--text);
   background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: clip;
@@ -344,9 +347,12 @@ svg { flex: none; }
 @media (min-width: 1100px) { .month-layout { grid-template-columns: minmax(0, 1fr) 264px; gap: 28px; align-items: start; } }
 @media (min-width: 1280px) { .month-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; } }
 @media (min-width: 1100px) and (max-width: 1279.98px) { .chip { padding: 3px 6px; font-size: 12.5px; } .chip::before { display: none; } .day-panel { padding: 20px 18px 16px; } }
+/* 720–899 px: Zellen 80–105 px breit – ohne Farbpunkt (die Fläche trägt die Farbe) und etwas kleiner, damit „Feierabend“ und
+   „Nähen & Co.“ ganz zu lesen sind; was trotzdem nicht passt, bricht um statt „Feierabe…“ */
+@media (min-width: 720px) and (max-width: 899.98px) { .chip { padding: 2px 5px; font-size: 12px; line-height: 1.25; } .chip::before { display: none; } .chip-text { white-space: normal; overflow-wrap: anywhere; } }
 .month-dows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
 .month-dows span { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); padding-left: 8px; }
-.month-dows span:last-child { color: rgba(85, 85, 79, .8); }
+.month-dows span:last-child { color: rgba(85, 85, 79, .85); }
 .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(104px, auto); border-left: 1px solid var(--hair-soft); }
 .mday {
   position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0;
@@ -356,7 +362,7 @@ svg { flex: none; }
 .mday:hover { background: rgba(29, 29, 27, .035); }
 .mday[aria-pressed="true"] { background: rgba(29, 29, 27, .05); }
 .mday .dnum { font-size: 20px; min-width: 36px; height: 36px; margin: 0 0 0 -2px; align-self: flex-start; }
-.mday.is-other .dnum { color: rgba(85, 85, 79, .7); }
+.mday.is-other .dnum { color: rgba(85, 85, 79, .85); } /* ≈ 5,1:1 – blass, aber AA auch bei 17 px */
 /* Tage anderer Monate: Termine nur als Punkte – blass, aber ohne kaum lesbaren Text (der Name steht im aria-label) */
 .mday.is-other .chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 0 4px; }
 .mday.is-other .chip { padding: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c); opacity: .75; }
@@ -398,11 +404,11 @@ svg { flex: none; }
 .mini-dows span { text-align: center; font-family: var(--font-head); font-size: 11px; font-weight: 700; color: var(--text-2); letter-spacing: .04em; margin-bottom: 4px; }
 .md { display: grid; justify-items: center; align-content: start; gap: 2px; height: 34px; }
 .md-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-family: var(--font-head); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
-.md.is-sunday .md-num { color: rgba(85, 85, 79, .7); }
+.md.is-sunday .md-num { color: rgba(85, 85, 79, .85); } /* ≈ 5,1:1 bei 13 px */
 .md.is-today .md-num { background: var(--today); color: #fff; font-weight: 800; }
 /* Sondertermin (Fest, Workshop): gefüllter Kreis in Pink-Tint mit Ziffer in Ink – deutlich, aber von „Heute“ (Ink, weiße Ziffer) unterscheidbar */
 .md.is-sonder:not(.is-today) .md-num { background: var(--pink-tint); color: var(--ink); font-weight: 800; }
-.md.is-closed:not(.is-today):not(.is-sonder) .md-num { color: rgba(85, 85, 79, .75); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(85, 85, 79, .55); }
+.md.is-closed:not(.is-today):not(.is-sonder) .md-num { color: rgba(85, 85, 79, .85); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(85, 85, 79, .7); }
 .md-dots { display: flex; gap: 2px; height: 5px; }
 .md-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
 .year-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 28px; font-size: 15px; color: var(--text-2); }
@@ -410,7 +416,7 @@ svg { flex: none; }
 .year-legend .key { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .year-legend .key-today { background: var(--today); }
 .year-legend .key-sonder { background: var(--pink-tint); }
-.year-legend .key-closed { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; border-radius: 0; font-family: var(--font-head); font-weight: 600; color: rgba(85, 85, 79, .75); text-decoration: line-through; text-decoration-thickness: 1px; }
+.year-legend .key-closed { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; border-radius: 0; font-family: var(--font-head); font-weight: 600; color: rgba(85, 85, 79, .85); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(85, 85, 79, .7); }
 
 /* ---------- Liste ---------- */
 .list { display: grid; gap: 28px; }
@@ -447,11 +453,11 @@ svg { flex: none; }
 .dlg-place { margin: 0 0 6px; color: var(--text-2); }
 .dlg-hint { margin: 10px 0 0; font-size: 16px; color: var(--text-2); padding: 10px 14px; border-radius: 12px; background: var(--paper-grey); }
 .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.dlg-actions .btn { min-height: 48px; padding: 10px 20px; font-size: 16px; }
-.dlg-foot { margin: 14px 0 0; font-size: 15px; color: var(--text-2); }
+.dlg-actions .btn { min-height: 48px; padding: 10px 18px; font-size: 15px; } /* beide Knöpfe passen so im Popover (460 px) in eine Zeile */
+.dlg-foot { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 
 @media (min-width: 900px) {
-  .dlg.detail { position: fixed; inset: auto; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border-radius: 22px; }
+  .dlg.detail { position: fixed; inset: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border-radius: 22px; }
   .dlg.detail::backdrop { background: rgba(29, 29, 27, .06); }
 }
 @media (max-width: 899.98px) {
@@ -527,7 +533,9 @@ html.js .view.is-in { animation: view-in .35s var(--ease) both; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: #fff; }
   body { font-size: 11pt; }
-  .site-header, .site-footer, .skip-link, .cal-title, .segmented, .tools, .legend, .notice, .cal-foot, .static-week, .day-panel, .day-strip, .dlg, .list-more { display: none !important; }
+  .site-header, .site-footer, .skip-link, .cal-title, .segmented, .tools, .legend, .notice, .cal-foot, .day-panel, .day-strip, .dlg, .list-more { display: none !important; }
+  /* Ohne JS (oder wenn das Laden scheiterte) druckt die Wochentabelle; der Kalender nur, wenn er auch am Bildschirm steht */
+  html.js:not(.js-failed) .static-week, .static-week noscript { display: none !important; }
   .cal { padding: 0; }
   .page-head { display: none; }
   .print-head { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #1d1d1b; }
@@ -535,7 +543,16 @@ html.js .view.is-in { animation: view-in .35s var(--ease) both; }
   .print-title { margin: 0; font-family: var(--font-head); font-size: 16pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
   .print-sub { margin: 0; font-size: 9.5pt; color: #333; }
   .wrap { max-width: none; padding: 0; }
-  .calendar { display: block !important; }
+  .calendar:not([hidden]) { display: block !important; }
+  .calendar[hidden] { display: none !important; }
+  #print-period:empty::before { content: "Wochenprogramm"; }
+  .static-week { margin-top: 0; }
+  .static-week .h2-small { font-size: 14pt; margin-bottom: 8px; }
+  .week-table { font-size: 10.5pt; }
+  .week-table th, .week-table td { padding: 6px 8px 6px 0; border-bottom: 1px solid #999; }
+  /* A4 hoch ist schmaler als 720 px: die Tabelle bleibt im Druck trotzdem eine Tabelle */
+  .week-table thead { display: table-header-group; } .week-table tr { display: table-row; } .week-table th, .week-table td { display: table-cell; }
+  .week-table td:nth-child(2) { text-align: left; }
   .cal-body { border-top: 0; margin-top: 0; padding-top: 0; }
   .view[hidden] { display: none !important; }
   /* Woche: 8 h × 14 mm = 112 mm + Kopf (≈ 30 mm) + Hinweiszeilen (≈ 20 mm) + ggf. Geschlossen-Banner */

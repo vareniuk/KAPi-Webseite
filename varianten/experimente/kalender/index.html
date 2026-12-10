@@ -12,6 +12,9 @@
   Runde 3: Sonntag wird beim Setzen der Ansicht auf den Montag danach verschoben (Hash = Anzeige, Hinweis nur am Sonntag selbst);
   Druck ohne Controls, Woche und Monat auf je einer A4-Seite; Liste zeigt „Heute“ auch ohne festen Termin; Sondertermine in der
   Jahresansicht als gefüllter Pink-Tint-Kreis (Heute bleibt Ink); Fremdmonatstage im Monat nur mit Punkten statt blassem Text.
+  Runde 4: Offenes Menü (< 1024 px) nimmt den Fokus mit, Tab kreist in der Pille, Seite dahinter ist inert; Druck ohne JS zeigt die
+  Wochentabelle, Druck vom Handy die ganze Woche; Sheets sperren den Hintergrund; Tageswechsel nimmt die Ansicht mit; „.ics“ nur
+  noch als Erklärung, nicht als Beschriftung; blasse Kleinziffern (Fremdmonat, Sonntag, geschlossen) auf ≥ 4,5:1 angehoben.
 -->
 <html lang="de">
 <head>
@@ -25,8 +28,8 @@
   <link rel="stylesheet" href="style.css">
   <!-- JS-Klasse früh setzen: die statische Tabelle verschwindet erst, wenn der Kalender gerendert ist -->
   <script>document.documentElement.classList.add('js');</script>
-  <!-- Druckformat wird je Ansicht von script.js gesetzt (Woche quer, Monat hoch) -->
-  <style id="print-page">@page { size: A4 landscape; margin: 12mm; }</style>
+  <!-- Druckformat wird je Ansicht von script.js gesetzt (Woche quer, Monat hoch); ohne JS druckt die Wochentabelle hoch -->
+  <style id="print-page">@page { size: A4 portrait; margin: 12mm; }</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -139,7 +142,7 @@
               <button class="seg" role="tab" type="button" id="tab-liste" data-view="liste" aria-selected="false" aria-controls="view-liste" tabindex="-1">Liste</button>
             </div>
             <div class="tools">
-              <button class="tool" type="button" id="btn-ics-all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span>Alle Termine (.ics)</span></button>
+              <button class="tool" type="button" id="btn-ics-all" title="Lädt alle festen Termine als Kalenderdatei (.ics) – sie öffnet sich in Apple-, Google- oder Outlook-Kalender"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><span>Alle Termine in meinen Kalender</span></button>
               <button class="tool" type="button" id="btn-print"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Drucken</span></button>
             </div>
 
