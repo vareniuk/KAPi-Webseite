@@ -394,3 +394,11 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
 #programm .sec-head h2 { margin: calc(var(--mark-size) * .08) 0 0 calc(var(--mark-size) * 1.44); font: 400 calc(var(--mark-size) * .3)/1 var(--hand); letter-spacing: 0; text-transform: none; white-space: nowrap; color: color-mix(in srgb, var(--c) 55%, transparent); transform: rotate(-3deg); transform-origin: left center; }
 #programm .week { margin-top: clamp(28px, 3vw, 40px); }
 #programm .sec-head h2 { color: var(--c); opacity: .14; }
+
+/* Mehrere Termine am selben Tag: Tag nur einmal zeigen (für Vorleser bleibt er im Text) */
+.week li.w-same .w-day { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.week li.w-same .w-main { grid-column: 2; }
+.week li:has(+ li.w-same) { border-bottom-color: transparent; padding-bottom: 10px; }
+.week li.w-same { padding-top: 10px; }
+@media (max-width: 680px) { .week li.w-same .w-main { grid-column: 1 / -1; } }
+.week li.is-today:has(+ li.w-same.is-today)::before { border-radius: 2px 2px 0 0; bottom: -1px; } .week li.w-same.is-today::before { border-radius: 0 0 2px 2px; }
