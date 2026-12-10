@@ -48,6 +48,7 @@ Die drei Stilrichtungen sind bisher nur auf Deutsch ausgeführt (Mockups zur Sti
 - Keine Cookies, kein Tracking, keine Google-Fonts-Einbindung: die Schriften **Inter**, **Manrope** und **Instrument Serif** liegen selbst gehostet in `assets/fonts/` (SIL Open Font License), inklusive kyrillischer Zeichen für Ukrainisch.
 - Dreisprachig: Deutsch (Standard), Ukrainisch, Englisch – Umschalter oben auf jeder Seite; die Übersetzungen stehen je Variante in `i18n.js`.
 - Logos in `assets/logo/`.
+- **Test-Schalter „Himmel“ in Stil D entfernen:** `varianten/stil-klar/test-himmel.js` löschen und in `varianten/stil-klar/index.html` die Zeile `<script src="test-himmel.js"></script>` (samt Kommentar darüber) löschen. Der Schalter ist nur zum Zeigen im Team da.
 - `impressum.html` und `datenschutz.html` sind **Platzhalter** und müssen vor Veröffentlichung ausgefüllt werden. Alle weiteren Platzhalter sind im HTML mit `<!-- TODO: prüfen -->` markiert und oben in jeder `index.html` aufgelistet.
 
 ## Lokal ansehen
