@@ -388,5 +388,5 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
 /* ---------- Programm: Überschrift klein unter dem Schriftzug, ab dem „g“ ---------- */
 #programm { padding-top: calc(var(--mark-top) + var(--mark-size) * .7); }
 #programm .sec-head h2 { margin-left: calc(var(--mark-size) * 1.56); font: 600 clamp(14px, 1.4vw, 19px)/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
-#programm .sec-head .body-l { margin-top: clamp(28px, 3vw, 44px); }
+#programm .week { border-top: 0; margin-top: clamp(36px, 4vw, 56px); }
 @media (min-width: 601px) { #programm .sec-head h2 { white-space: nowrap; } }
