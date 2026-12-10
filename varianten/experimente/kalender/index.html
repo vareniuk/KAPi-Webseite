@@ -9,6 +9,9 @@
   sechs Spalten auf 390 px machen die Blöcke unlesbar; das Zeitraster endet mobil dort, wo der letzte Termin des Tages endet
   (mindestens 14–18 Uhr), damit nicht fünf leere Stunden unter einem Block stehen. Legende und Werkzeuge stehen unter dem
   Kalender, damit die erste Terminreihe im ersten Bildschirm sichtbar ist.
+  Runde 3: Sonntag wird beim Setzen der Ansicht auf den Montag danach verschoben (Hash = Anzeige, Hinweis nur am Sonntag selbst);
+  Druck ohne Controls, Woche und Monat auf je einer A4-Seite; Liste zeigt „Heute“ auch ohne festen Termin; Sondertermine in der
+  Jahresansicht als gefüllter Pink-Tint-Kreis (Heute bleibt Ink); Fremdmonatstage im Monat nur mit Punkten statt blassem Text.
 -->
 <html lang="de">
 <head>
@@ -153,7 +156,7 @@
         <!-- Legende unter dem Kalender: die Blöcke tragen ihre Namen selbst; jeder Eintrag öffnet das Angebot -->
         <ul class="legend" id="legend" aria-label="Angebote und ihre Farben"></ul>
 
-        <p class="cal-foot text-2">Alles kostenlos, ohne Anmeldung. Montag bis Samstag am Nachmittag, Marktplatz 108 – sonntags ist das KaM·in geschlossen. Zeiten können sich ändern, im Zweifel kurz anrufen oder vorbeischauen. Mit „Annahme“ oder „Beispieltermin“ markierte Einträge sind noch nicht bestätigt.</p>
+        <p class="cal-foot text-2">Alles kostenlos, ohne Anmeldung. Montag bis Samstag am Nachmittag, Marktplatz 108 – sonntags ist das KaM·in geschlossen. Zeiten können sich ändern – im Zweifel kurz vorbeischauen oder schreiben: <a href="mailto:info@kam-in.de">info@kam-in.de</a>. Mit „Annahme“ oder „Beispieltermin“ markierte Einträge sind noch nicht bestätigt.</p>
       </div>
 
       <!-- ============ Statische Wochentabelle: ohne JS sichtbar, mit JS ersetzt der Kalender sie ============ -->
@@ -240,7 +243,7 @@
       "Ein neues Angebot: Eintrag kopieren, 'id' eindeutig vergeben (nur Kleinbuchstaben, keine Leerzeichen), 'farbe' aus: gruen, blau, pink, orange, gelb, rot, sonder (Ink für Sonderaktionen).",
       "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum – dort fallen alle Termine weg.",
       "'zeitraum' sagt, für welche Zeit das Programm gilt; davor und danach zeigt der Kalender einen Hinweis.",
-      "Hinweis für die Technik: Beim Öffnen per Doppelklick (file://) kann der Browser diese Datei nicht laden; dann greift die eingebettete Kopie in index.html (script id=\"programm-data\"). Auf dem Server gilt diese Datei. Beide sollten gleich sein.",
+      "PFLICHT-SCHRITT nach jeder Änderung: dieselbe Änderung auch in index.html machen – dort steht eine eingebettete Kopie dieser Datei (script id=\"programm-data\"). Grund: Beim Öffnen per Doppelklick (file://) kann der Browser programm.json nicht laden, dann gilt die Kopie; auf dem Server gilt diese Datei. Weichen beide ab, meldet der Kalender das in der Browser-Konsole.",
       "Alle mit 'Annahme' oder 'Beispieltermin' gekennzeichneten Angaben bitte mit dem Team prüfen."
     ],
     "zeitraum": {
@@ -307,7 +310,7 @@
       {
         "id": "nadel",
         "titel": "Nadelspielereien",
-        "kurz": "Nadel",
+        "kurz": "Nähen & Co.",
         "farbe": "pink",
         "beschreibung": "Nähen, Stricken, Häkeln – Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
         "ort": "KaM·in, Marktplatz 108",

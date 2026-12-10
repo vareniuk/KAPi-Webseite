@@ -12,6 +12,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqDesk = window.matchMedia('(min-width: 900px)');
   var mqWide = window.matchMedia('(min-width: 1100px)');
+  var mqNarrow = window.matchMedia('(max-width: 599.98px)');
 
   /* ---------- Header & Mobile-Navigation (Stil C) ---------- */
   var header = document.querySelector('.site-header');
@@ -31,7 +32,7 @@
       if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
     header.querySelectorAll('.nav-panel a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    mqDesk.addEventListener('change', function () { if (window.innerWidth >= 1024) setMenu(false); });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
   /* Sprachumschalter: nur Deutsch aktiv – die anderen Knöpfe sind disabled, ihr Zustand bleibt korrekt */
 
@@ -125,19 +126,18 @@
       rep: 'einzel', angebot: null, sonder: true, offerId: s.angebot || null
     };
   }
+  /* Gilt die Regel eines Angebots an diesem Tag? (ohne Rücksicht auf geschlossene Tage und Gültigkeit) */
+  function offerOn(a, dt) {
+    var w = a.wiederholung;
+    if (w.wochentag !== isoDow(dt)) return false;
+    if (w.typ === 'woechentlich' || w.typ === 'vereinbarung') return true;
+    if (w.typ === 'monatlich') { var nth = nthWeekday(dt.getFullYear(), dt.getMonth(), w.wochentag, w.nthWochentag || 1); return !!(nth && sameDay(nth, dt)); }
+    return false;
+  }
   /* Alle Termine eines Tages, sortiert (feste Zeiten zuerst). Geschlossene Tage: nur Sondertermine. */
   function eventsOn(dt) {
-    var list = [], s = iso(dt), dow = isoDow(dt);
-    if (!closedInfo(dt) && inRange(dt)) {
-      DATA.angebote.forEach(function (a) {
-        var w = a.wiederholung;
-        if (w.typ === 'woechentlich' && w.wochentag === dow) list.push(occ(a, dt));
-        else if (w.typ === 'monatlich' && w.wochentag === dow) {
-          var nth = nthWeekday(dt.getFullYear(), dt.getMonth(), w.wochentag, w.nthWochentag || 1);
-          if (nth && sameDay(nth, dt)) list.push(occ(a, dt));
-        } else if (w.typ === 'vereinbarung' && w.wochentag === dow) list.push(occ(a, dt));
-      });
-    }
+    var list = [], s = iso(dt);
+    if (!closedInfo(dt) && inRange(dt)) DATA.angebote.forEach(function (a) { if (offerOn(a, dt)) list.push(occ(a, dt)); });
     DATA.sondertermine.forEach(function (sd) { if (sd.datum === s) list.push(occSonder(sd, dt)); });
     list.sort(function (a, b) { if (a.timed !== b.timed) return a.timed ? -1 : 1; return (a.start || 0) - (b.start || 0); });
     return list;
@@ -147,14 +147,16 @@
     var dt = parseISO(key.slice(at + 1));
     return eventsOn(dt).filter(function (o) { return o.key === key; })[0] || null;
   }
-  /* Nächstes Vorkommen eines Angebots ab heute (für Legende/Angebotsdetail) */
+  /* Nächstes Vorkommen eines Angebots ab heute (Legende/Angebots-Chip). viaOffer: das Detail sagt „Nächster Termin“;
+     skipped: Termine davor, die wegen geschlossener Tage ausfallen – so ist der Sprung (z. B. in den Februar) erklärt. */
   function nextOcc(a) {
-    var t = todayDate();
+    var t = todayDate(), skipped = [];
     for (var i = 0; i < 400; i++) {
       var dt = addDays(t, i), hits = eventsOn(dt).filter(function (o) { return o.id === a.id || o.offerId === a.id; });
-      if (hits.length) { if (hits[0].sonder) hits[0].nextOf = a; return hits[0]; }
+      if (hits.length) { var o = hits[0]; if (o.sonder) o.nextOf = a; o.viaOffer = true; o.skipped = skipped; return o; }
+      var c = closedInfo(dt); if (c && inRange(dt) && offerOn(a, dt)) skipped.push({ date: dt, grund: c.grund });
     }
-    var o = occ(a, t); o.date = null; o.dateISO = ''; return o;
+    var o2 = occ(a, t); o2.date = null; o2.dateISO = ''; o2.viaOffer = true; return o2;
   }
 
   /* ---------- Zustand & Routing (#woche/2026-12-10) ---------- */
@@ -174,14 +176,17 @@
   }
   function setView(view, date, opts) {
     opts = opts || {};
-    var viewChanged = view !== state.view;
+    var viewChanged = view !== state.view, moved = false;
     state.view = view;
     if (date) state.date = date;
+    /* Woche/Tag: Sonntags ist geschlossen – gezeigt wird der Montag danach. Das Datum selbst wird verschoben,
+       damit Hash und Anzeige übereinstimmen und der Sonntagshinweis nicht an jeder weiteren Woche klebt. */
+    if (view === 'woche' && isoDow(state.date) === 7) { state.date = addDays(state.date, 1); moved = true; }
     if (view === 'liste' && (viewChanged || opts.resetList)) state.listEnd = addDays(state.date, 13);
     if (view === 'monat' && (viewChanged || opts.resetSel || !state.selDay || state.selDay.getMonth() !== state.date.getMonth() || state.selDay.getFullYear() !== state.date.getFullYear())) {
       state.selDay = (today.getMonth() === state.date.getMonth() && today.getFullYear() === state.date.getFullYear()) ? today : mk(state.date.getFullYear(), state.date.getMonth(), 1);
     }
-    if (!opts.fromHash) writeHash();
+    if (!opts.fromHash || moved) writeHash();
     render(!opts.silent);
   }
 
@@ -191,8 +196,8 @@
     .forEach(function (id) { el[id] = document.getElementById(id); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg[role="tab"]'));
 
-  function setPeriod(main, sub) {
-    el['period-main'].textContent = main;
+  function setPeriod(main, sub, mainHTML) {
+    if (mainHTML) el['period-main'].innerHTML = mainHTML; else el['period-main'].textContent = main;
     el['period-sub'].textContent = sub;
     el['print-period'].textContent = main + (sub ? ' · ' + sub : '');
   }
@@ -278,7 +283,7 @@
 
   /* --- Woche (Desktop: Mo–Sa; mobil: ein Tag mit Wochenstreifen) --- */
   function renderWeek(root) {
-    var focus = isoDow(state.date) === 7 ? addDays(state.date, 1) : state.date; /* Sonntag geschlossen → die kommende Woche */
+    var focus = state.date; /* nie ein Sonntag: setView verschiebt auf den Montag danach */
     var monday = startOfWeek(focus), days = [], i;
     for (i = 0; i < 6; i++) days.push(addDays(monday, i));
     var kw = isoWeek(monday), kwEnd = isoWeek(days[5]);
@@ -287,11 +292,16 @@
     else main = monday.getDate() + '. ' + MONTHS[monday.getMonth()] + ' – ' + days[5].getDate() + '. ' + MONTHS[days[5].getMonth()];
     var desk = mqDesk.matches;
     var cols = desk ? days : [focus];
-    if (!desk) main = longDate(focus);
-    setPeriod(main, sub);
-    /* Sonntag: erklären, warum die kommende Woche (bzw. der Montag) steht */
+    var mainHTML = null;
+    if (!desk) {
+      main = longDate(focus);
+      /* unter 600 px: „Do, 10. Dezember“ – der volle Wochentag bleibt fürs Vorlesen und im Druckkopf erhalten */
+      if (mqNarrow.matches) mainHTML = '<span aria-hidden="true">' + DAYS_SHORT[isoDow(focus) - 1] + '</span><span class="visually-hidden">' + dayName(focus) + '</span>, ' + esc(shortDate(focus));
+    }
+    setPeriod(main, sub, mainHTML);
+    /* Heute Sonntag: erklären, warum die kommende Woche (bzw. der Montag) steht – nur genau dort, nicht beim Weiterblättern */
     var sundayNote = '';
-    if (isoDow(state.date) === 7) sundayNote = sameDay(state.date, today) ? 'Heute ist Sonntag – das KaM·in ist geschlossen. ' + (desk ? 'Das ist die kommende Woche.' : 'Hier geht es mit Montag weiter.') : 'Sonntags ist das KaM·in geschlossen – gezeigt wird ' + (desk ? 'die Woche danach.' : 'der Montag danach.');
+    if (isoDow(today) === 7 && sameDay(desk ? monday : focus, addDays(today, 1))) sundayNote = 'Heute ist Sonntag – das KaM·in ist geschlossen. ' + (desk ? 'Das ist die kommende Woche.' : 'Hier geht es mit Montag weiter.');
     setNotice([sundayNote, rangeNotice(monday, days[5])].filter(Boolean).join(' '));
 
     /* Zeitraster: Desktop immer 14–22 Uhr (ruhig, Wochen gleich hoch); mobil endet es mit dem letzten Termin des Tages, mindestens 14–18 Uhr */
@@ -302,6 +312,8 @@
       gh = Math.min(8, Math.max(4, Math.ceil(maxEnd) - gs));
     }
     var allClosed = cols.every(function (dt) { return !!closedInfo(dt); });
+    /* Mobil: hat der Tag keinen festen Termin, steht eine Hinweiszeile statt eines leeren Rasters */
+    var showGrid = desk || eventsOn(focus).some(function (o) { return o.timed; });
     var h = '';
     if (!desk) {
       h += '<div class="day-strip" role="group" aria-label="Tag der Woche wählen">' + days.map(function (dt) {
@@ -319,24 +331,27 @@
       var c0 = closedInfo(cols[0]), cv = parseISO(c0.von || c0.datum), cb = parseISO(c0.bis || c0.datum);
       h += '<p class="closed-banner"><strong>Geschlossen ' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' – ' + shortDate(cb) + (cv.getFullYear() !== cb.getFullYear() ? ' ' + cb.getFullYear() : '')) + ':</strong> ' + esc(c0.grund) + '.</p>';
     }
-    h += '<div class="week-body"><div class="hours" aria-hidden="true">';
-    for (i = 0; i <= gh; i++) h += '<span class="hour" style="--h:' + i + '">' + (gs + i) + ':00</span>';
-    h += '</div>';
-    var now = new Date(), nowH = now.getHours() + now.getMinutes() / 60;
-    cols.forEach(function (dt) {
-      var evs = eventsOn(dt), closed = closedInfo(dt), isToday = sameDay(dt, today);
-      h += '<div class="day-col' + (isToday ? ' is-today' : '') + (closed ? ' is-closed' : '') + '" role="group" aria-label="' + esc(longDate(dt)) + '">';
-      if (closed && !allClosed) h += '<p class="closed-note"><strong>Geschlossen</strong>' + esc(closed.grund) + '</p>';
-      else if (!closed && !inRange(dt)) h += '<p class="closed-note"><strong>Noch kein Programm</strong></p>';
-      evs.forEach(function (o) { if (o.timed) h += evBlockHTML(o, gs, gh); });
-      if (isToday && nowH >= gs && nowH <= gs + gh) h += '<div class="now-line" style="--now:' + (nowH - gs).toFixed(3) + '" aria-hidden="true"></div>';
+    if (showGrid) {
+      h += '<div class="week-body"><div class="hours" aria-hidden="true">';
+      for (i = 0; i <= gh; i++) h += '<span class="hour" style="--h:' + i + '">' + (gs + i) + ':00</span>';
       h += '</div>';
-    });
-    h += '</div>';
-    /* Hinweiszeile unter den Spalten: Angebote „nach Vereinbarung“ */
+      var now = new Date(), nowH = now.getHours() + now.getMinutes() / 60;
+      cols.forEach(function (dt) {
+        var evs = eventsOn(dt), closed = closedInfo(dt), isToday = sameDay(dt, today);
+        h += '<div class="day-col' + (isToday ? ' is-today' : '') + (closed ? ' is-closed' : '') + '" role="group" aria-label="' + esc(longDate(dt)) + '">';
+        if (closed && !allClosed) h += '<p class="closed-note"><strong>Geschlossen</strong>' + esc(closed.grund) + '</p>';
+        else if (!closed && !inRange(dt)) h += '<p class="closed-note"><strong>Noch kein Programm</strong></p>';
+        evs.forEach(function (o) { if (o.timed) h += evBlockHTML(o, gs, gh); });
+        if (isToday && nowH >= gs && nowH <= gs + gh) h += '<div class="now-line" style="--now:' + (nowH - gs).toFixed(3) + '" aria-hidden="true"></div>';
+        h += '</div>';
+      });
+      h += '</div>';
+    } else if (!allClosed) h += '<p class="day-empty">' + esc(dayEmptyText(focus)) + '</p>';
+    /* Hinweiszeile unter den Spalten: Angebote „nach Vereinbarung“ (ohne Raster als einfache Zeile) */
     var notes = cols.map(function (dt) { return eventsOn(dt).filter(function (o) { return !o.timed; }); });
     if (notes.some(function (n) { return n.length; })) {
-      h += '<div class="week-notes"><div></div>' + notes.map(function (n) { return '<div class="day-note">' + n.map(noteChipHTML).join('') + '</div>'; }).join('') + '</div>';
+      if (showGrid) h += '<div class="week-notes"><div></div>' + notes.map(function (n) { return '<div class="day-note">' + n.map(noteChipHTML).join('') + '</div>'; }).join('') + '</div>';
+      else h += '<p class="list-note">' + notes[0].map(function (o) { return noteChipHTML(o); }).join('') + '</p>';
     }
     h += '</div>';
     /* Ohne festen Termin: Angebote „nach Ankündigung“ */
@@ -398,7 +413,7 @@
       h += '</span></a>';
     }
     h += '</div>';
-    h += '<p class="year-legend"><span><i class="key key-today"></i>Heute</span><span><i class="key key-sonder"></i>Sondertermin (Fest, Workshop)</span><span>Punkte: Angebote in ihrer Farbe · Monat antippen öffnet die Monatsansicht</span></p>';
+    h += '<p class="year-legend"><span><i class="key key-today"></i>Heute</span><span><i class="key key-sonder"></i>Sondertermin (Fest, Workshop)</span><span><i class="key key-closed" aria-hidden="true">24</i>geschlossen</span><span>Punkte: Angebote in ihrer Farbe · Monat antippen öffnet die Monatsansicht</span></p>';
     root.innerHTML = h;
   }
 
@@ -417,10 +432,13 @@
         h += '<section class="list-day"><h3 class="list-day-title"><span class="list-rel">Geschlossen</span><span class="list-date">' + esc(sameDay(cv, cb) ? longDate(cv) : shortDate(cv) + ' – ' + shortDate(cb)) + '</span></h3><p class="list-closed">' + esc(closed.grund) + '. Danach geht es weiter wie gewohnt.</p></section>';
       }
       var evs = eventsOn(dt), fixed = evs.filter(function (o) { return !isNV(o); }), nv = evs.filter(isNV);
-      if (!evs.length) continue;
+      /* „Heute“ steht immer – auch ohne festen Termin: „Ist heute was?“ ist die erste Frage (geschlossen: der Block oben sagt es schon) */
+      var todayEmpty = sameDay(dt, today) && !closed && !fixed.length;
+      if (!evs.length && !todayEmpty) continue;
       var rel = relDay(dt), dateLabel = rel ? longDate(dt) : shortDate(dt) + (dt.getFullYear() !== today.getFullYear() ? ' ' + dt.getFullYear() : '');
       /* „nach Vereinbarung“ (Musikwerkstatt): eine kompakte Hinweiszeile je Samstag statt eines Agenda-Eintrags */
       var nvLine = nv.length ? '<p class="list-note">' + nv.map(function (o) { return noteChipHTML(o, (rel || DAYS_SHORT[isoDow(dt) - 1]) + ', ' + shortDate(dt)); }).join('') + '</p>' : '';
+      if (todayEmpty) { any = true; h += '<section class="list-day is-today" aria-label="' + esc(longDate(dt)) + '"><h3 class="list-day-title"><span class="list-rel">Heute</span><span class="list-date">' + dateLabel + '</span></h3><p class="ag-empty">' + esc(dayEmptyText(dt)) + '</p>' + nvLine + '</section>'; continue; }
       if (!fixed.length) { h += '<section class="list-day list-day-note" aria-label="' + esc(longDate(dt)) + '">' + nvLine + '</section>'; continue; }
       any = true;
       h += '<section class="list-day' + (sameDay(dt, today) ? ' is-today' : '') + '" aria-label="' + esc(longDate(dt)) + '"><h3 class="list-day-title"><span class="list-rel">' + (rel || dayName(dt)) + '</span><span class="list-date">' + dateLabel + '</span></h3>' + agendaHTML(fixed, true) + nvLine + '</section>';
@@ -444,8 +462,15 @@
     var when, time = o.timed ? '<span class="nowrap">' + esc(o.von) + '–' + esc(o.bis) + '\u00a0Uhr</span>' : repLabel(o.rep);
     var dateText = o.date ? longDate(o.date, o.date.getFullYear() !== today.getFullYear()) : '';
     if (!o.date) when = '<strong>' + repLabel(o.rep) + '</strong> – Termine stehen im Aushang und auf der Startseite unter „Aktuelles“.';
-    else if (o.nextOf) when = '<strong>Nächster Termin' + (/Beispieltermin/.test(o.beschreibung) ? ' (Beispiel)' : '') + ':</strong> ' + dateText + ' · ' + time;
+    else if (o.viaOffer && isNV(o)) when = '<strong>' + dayName(o.date) + 's ' + repLabel(o.rep) + '</strong> · nächster ' + dayName(o.date) + ': ' + esc(shortDate(o.date)) + (o.date.getFullYear() !== today.getFullYear() ? ' ' + o.date.getFullYear() : '');
+    else if (o.nextOf || o.viaOffer) when = '<strong>Nächster Termin' + (/Beispieltermin/.test(o.beschreibung) ? ' (Beispiel)' : '') + ':</strong> ' + dateText + ' · ' + time;
     else when = '<strong>' + dateText + '</strong> · ' + time;
+    var skippedHint = '';
+    if (o.skipped && o.skipped.length) {
+      var ds = o.skipped.map(function (x) { return longDate(x.date, x.date.getFullYear() !== today.getFullYear()); }), reasons = [];
+      o.skipped.forEach(function (x) { if (reasons.indexOf(x.grund) < 0) reasons.push(x.grund); });
+      skippedHint = '<p class="dlg-hint">' + (ds.length === 1 ? 'Der Termin am ' + esc(ds[0]) + ' fällt aus' : 'Die Termine am ' + esc(ds.slice(0, -1).join(', ') + ' und ' + ds[ds.length - 1]) + ' fallen aus') + ': ' + esc(reasons.join('; ')) + '.</p>';
+    }
     var badges = ['<span class="badge">' + repLabel(o.nextOf ? o.nextOf.wiederholung.typ : o.rep) + '</span>'];
     if (!o.angebot || o.angebot.kostenlos !== false) badges.push('<span class="badge">kostenlos</span>');
     if (!o.angebot || o.angebot.anmeldung !== true) badges.push('<span class="badge">ohne Anmeldung</span>');
@@ -458,7 +483,7 @@
       '<p class="dlg-badges">' + badges.join('') + '</p>' +
       '<p class="dlg-desc">' + esc(o.beschreibung) + '</p>' +
       '<p class="dlg-place">' + esc(ort) + '</p>' +
-      (o.hinweis ? '<p class="dlg-hint">' + esc(o.hinweis) + '</p>' : '') +
+      (o.hinweis ? '<p class="dlg-hint">' + esc(o.hinweis) + '</p>' : '') + skippedHint +
       (o.nextOf ? '<p class="dlg-hint">Weitere Termine werden angekündigt – im Aushang und auf der Startseite unter „Aktuelles“.</p>' : '') +
       '<div class="dlg-actions">' + (o.timed && o.date ? '<button class="btn btn-ink" type="button" data-ics="' + esc(o.key) + '">In meinen Kalender</button>' : '') + '<button class="btn btn-soft" type="button" data-ics-all>Alle Termine (.ics)</button></div>' +
       (foot ? '<p class="dlg-foot">' + foot + '</p>' : '');
@@ -513,12 +538,22 @@
       if (e.target.closest('[data-close]')) dlg.close();
     });
   });
+  var closedByScroll = false;
   el.detail.addEventListener('close', function () {
-    var t = lastTrigger; lastTrigger = null;
-    if (t && document.contains(t)) t.focus(); else if (el['day-sheet'].open) { var x = el['day-sheet'].querySelector('.dlg-title'); if (x) x.focus(); }
+    var t = lastTrigger, quiet = closedByScroll; lastTrigger = null; closedByScroll = false;
+    if (t && document.contains(t)) t.focus({ preventScroll: quiet }); else if (el['day-sheet'].open) { var x = el['day-sheet'].querySelector('.dlg-title'); if (x) x.focus(); }
   });
   el['day-sheet'].addEventListener('close', function () { var t = lastDayTrigger; lastDayTrigger = null; if (t && document.contains(t)) t.focus(); });
   window.addEventListener('resize', function () { if (el.detail.open) positionDetail(el.detail, lastTrigger); });
+  /* Popover folgt beim Scrollen seinem Auslöser; verlässt der Auslöser den Bildschirm, schließt es sich (das Sheet mobil bleibt) */
+  window.addEventListener('scroll', function () {
+    if (!el.detail.open || !mqDesk.matches) return;
+    if (lastTrigger && document.contains(lastTrigger)) {
+      var r = lastTrigger.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) { closedByScroll = true; el.detail.close(); return; }
+    }
+    positionDetail(el.detail, lastTrigger);
+  }, { passive: true });
 
   /* ---------- Interaktion ---------- */
   document.addEventListener('click', function (e) {
@@ -574,6 +609,7 @@
   });
   mqDesk.addEventListener('change', function () { if (state.view) render(false); });
   mqWide.addEventListener('change', function () { if (state.view === 'monat') render(false); });
+  mqNarrow.addEventListener('change', function () { if (state.view === 'woche') render(false); });
   window.addEventListener('beforeprint', function () { el['print-page'].textContent = '@page { size: A4 ' + (state.view === 'woche' ? 'landscape' : 'portrait') + '; margin: 12mm; }'; });
 
   /* Minütlich: Jetzt-Linie nachführen, Tageswechsel erkennen */
@@ -637,7 +673,9 @@
   function vevent(o, asSeries) {
     var lines = ['BEGIN:VEVENT'];
     var series = asSeries && (o.rep === 'woechentlich' || o.rep === 'monatlich');
-    lines.push('UID:' + o.id + '-' + o.dateISO.replace(/-/g, '') + (series ? '-reihe' : '') + '@kamin.kappelrodeck');
+    /* UID stabil je Reihe (ohne Startdatum): wer zweimal importiert, bekommt die Reihe aktualisiert, nicht doppelt; Sondertermin-ids tragen ihr Datum schon */
+    var uid = series ? o.id + '-reihe' : (o.sonder ? o.id : o.id + '-' + o.dateISO.replace(/-/g, ''));
+    lines.push('UID:' + uid + '@kamin.kappelrodeck');
     lines.push('DTSTAMP:' + icsStamp());
     lines.push('DTSTART;TZID=Europe/Berlin:' + icsLocal(o.date, o.von));
     lines.push('DTEND;TZID=Europe/Berlin:' + icsLocal(o.date, o.bis));

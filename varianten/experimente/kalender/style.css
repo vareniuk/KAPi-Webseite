@@ -33,7 +33,7 @@
   --orange: var(--c-t);  --orange-pastel: #fce9d2; --orange-deep: #8a5311;
   --gelb: #f4b400;       --gelb-pastel: #fdf0cc;   --gelb-deep: #7d5c00;
   --rot: var(--c-br);    --rot-pastel: #f9d3d1;    --rot-deep: #a4231c;
-  --pink: var(--c-bl);   --pink-pastel: #f3d4e0;   --pink-deep: #96204d;
+  --pink: var(--c-bl);   --pink-pastel: #f3d4e0;   --pink-deep: #96204d;  --pink-tint: #e59eba; /* tint aus palette.json: Sondertermin-Kreis in der Jahresansicht */
   --sonder: #1d1d1b; --sonder-pastel: #1d1d1b; --sonder-deep: #ffffff; /* Sonderaktionen: Ink, Text weiß */
 
   --today: var(--ink); /* Heute-Kreis: neutral, damit er keiner Angebotsfarbe gleicht */
@@ -49,11 +49,12 @@
   --nav-h: 88px;
   --radius: 14px;
 
-  --hour-h: 56px;     /* Höhe einer Stunde im Zeitraster */
+  --hour-h: 56px;     /* Höhe einer Stunde im Zeitraster (Tag mobil 56, Tablet 64, Woche ab 900 px 52: 8 h = 416 px, so passt die Woche samt Hinweiszeile unter den Titel) */
   --grid-start: 14;   /* Zeitraster 14–22 Uhr */
   --grid-hours: 8;
 }
 @media (min-width: 720px) { :root { --gutter: 40px; --hour-h: 64px; } }
+@media (min-width: 900px) { :root { --hour-h: 52px; } }
 
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -140,7 +141,7 @@ svg { flex: none; }
 .lang-switch button { position: relative; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 999px; font-family: var(--font-head); font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--text-2); transition: color .2s var(--ease), background-color .25s var(--ease); }
 .lang-switch button:hover:not(:disabled) { color: var(--ink); }
 .lang-switch button[aria-pressed="true"] { color: #fff; background: var(--ink); }
-.lang-switch button:disabled { color: rgba(85, 85, 79, .55); }
+.lang-switch button:disabled { color: #7b7b76; } /* 3,8:1 auf der Pille – sichtbar inaktiv, aber lesbar */
 
 .nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; flex-direction: column; gap: 6px; border-radius: 999px; }
 .nav-toggle-bar { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .35s var(--ease); }
@@ -186,7 +187,7 @@ svg { flex: none; }
 @media (min-width: 1024px) { .cal { padding: 40px 0 120px; } }
 .page-head { margin-bottom: 24px; }
 @media (min-width: 1024px) { .page-head { margin-bottom: 32px; } }
-@media (max-width: 599.98px) { .kicker { margin-bottom: 10px; } .lead { font-size: 18px; } }
+@media (max-width: 599.98px) { .kicker { margin-bottom: 10px; } .lead { font-size: 18px; } .period-main { font-size: 28px; } .period-sub { font-size: 20px; } }
 .print-head { display: none; }
 
 /* ---------- Toolbar ---------- */
@@ -253,7 +254,7 @@ svg { flex: none; }
 .ev {
   position: absolute; left: 4px; right: 4px; top: calc(var(--start) * var(--hour-h) + 1px); height: calc(var(--dur) * var(--hour-h) - 3px);
   display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px;
-  padding: 8px 10px 8px 14px; border-radius: 10px; overflow: hidden; text-align: left;
+  padding: 7px 10px 7px 14px; border-radius: 10px; overflow: hidden; text-align: left;
   background: var(--bg); color: var(--deep); font-family: var(--font-head);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
@@ -304,7 +305,7 @@ svg { flex: none; }
 .day-col.is-closed { background-image: repeating-linear-gradient(to bottom, var(--hair-soft) 0 1px, transparent 1px var(--hour-h)); }
 .closed-note { position: absolute; left: 8px; right: 8px; top: 12px; margin: 0; font-size: 14px; line-height: 1.4; color: var(--text-2); }
 .closed-note strong { display: block; font-family: var(--font-head); color: var(--ink); font-size: 14px; }
-.closed-banner { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin: 0 0 14px; padding: 12px 16px; border-radius: var(--radius); background: var(--paper-grey); color: var(--text-2); font-size: 16px; line-height: 1.45; }
+.closed-banner, .day-empty { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin: 0 0 14px; padding: 12px 16px; border-radius: var(--radius); background: var(--paper-grey); color: var(--text-2); font-size: 16px; line-height: 1.45; }
 .closed-banner strong { font-family: var(--font-head); color: var(--ink); font-weight: 700; }
 .now-line { position: absolute; left: 0; right: 0; top: calc(var(--now) * var(--hour-h)); height: 0; border-top: 2px solid var(--ink); z-index: 4; pointer-events: none; }
 .now-line::before { content: ""; position: absolute; left: -5px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
@@ -345,7 +346,7 @@ svg { flex: none; }
 @media (min-width: 1100px) and (max-width: 1279.98px) { .chip { padding: 3px 6px; font-size: 12.5px; } .chip::before { display: none; } .day-panel { padding: 20px 18px 16px; } }
 .month-dows { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
 .month-dows span { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); padding-left: 8px; }
-.month-dows span:last-child { color: rgba(85, 85, 79, .6); }
+.month-dows span:last-child { color: rgba(85, 85, 79, .8); }
 .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(104px, auto); border-left: 1px solid var(--hair-soft); }
 .mday {
   position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0;
@@ -355,11 +356,14 @@ svg { flex: none; }
 .mday:hover { background: rgba(29, 29, 27, .035); }
 .mday[aria-pressed="true"] { background: rgba(29, 29, 27, .05); }
 .mday .dnum { font-size: 20px; min-width: 36px; height: 36px; margin: 0 0 0 -2px; align-self: flex-start; }
-.mday.is-other .dnum { color: rgba(85, 85, 79, .5); }
-.mday.is-other .chip { opacity: .45; }
+.mday.is-other .dnum { color: rgba(85, 85, 79, .7); }
+/* Tage anderer Monate: Termine nur als Punkte – blass, aber ohne kaum lesbaren Text (der Name steht im aria-label) */
+.mday.is-other .chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 0 4px; }
+.mday.is-other .chip { padding: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c); opacity: .75; }
+.mday.is-other .chip::before, .mday.is-other .chip-text { display: none; }
 .mday.is-sunday:not(.is-today) .dnum { color: var(--text-2); }
 .mday .chips { display: grid; gap: 3px; min-width: 0; }
-.mday .closed-tag { font-size: 12px; line-height: 1.3; color: var(--text-2); font-weight: 600; }
+.mday .closed-tag { font-size: 13px; line-height: 1.3; color: var(--text-2); font-weight: 600; }
 .closed-short { display: none; }
 .mday:focus-visible { outline-offset: -3px; z-index: 2; border-radius: 6px; }
 @media (max-width: 719.98px) {
@@ -370,7 +374,7 @@ svg { flex: none; }
   .mday .chip { padding: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
   .mday .chip::before, .mday .chip-text { display: none; }
   .mday .chip-more { font-size: 11px; padding: 0 2px; line-height: 1; align-self: center; }
-  .mday .closed-tag { font-size: 11px; }
+  .mday .closed-tag { font-size: 12px; }
   .closed-long { display: none; } .closed-short { display: inline; }
 }
 
@@ -396,15 +400,17 @@ svg { flex: none; }
 .md-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-family: var(--font-head); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 .md.is-sunday .md-num { color: rgba(85, 85, 79, .7); }
 .md.is-today .md-num { background: var(--today); color: #fff; font-weight: 800; }
-.md.is-sonder:not(.is-today) .md-num { box-shadow: inset 0 0 0 2px var(--ink); font-weight: 800; }
-.md.is-closed .md-num { color: rgba(85, 85, 79, .45); }
-.md-dots { display: flex; gap: 2px; height: 4px; }
-.md-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--c); }
+/* Sondertermin (Fest, Workshop): gefüllter Kreis in Pink-Tint mit Ziffer in Ink – deutlich, aber von „Heute“ (Ink, weiße Ziffer) unterscheidbar */
+.md.is-sonder:not(.is-today) .md-num { background: var(--pink-tint); color: var(--ink); font-weight: 800; }
+.md.is-closed:not(.is-today):not(.is-sonder) .md-num { color: rgba(85, 85, 79, .75); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: rgba(85, 85, 79, .55); }
+.md-dots { display: flex; gap: 2px; height: 5px; }
+.md-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
 .year-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 28px; font-size: 15px; color: var(--text-2); }
 .year-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .year-legend .key { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .year-legend .key-today { background: var(--today); }
-.year-legend .key-sonder { box-shadow: inset 0 0 0 2px var(--ink); }
+.year-legend .key-sonder { background: var(--pink-tint); }
+.year-legend .key-closed { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; border-radius: 0; font-family: var(--font-head); font-weight: 600; color: rgba(85, 85, 79, .75); text-decoration: line-through; text-decoration-thickness: 1px; }
 
 /* ---------- Liste ---------- */
 .list { display: grid; gap: 28px; }
@@ -484,7 +490,7 @@ html.js.js-failed .static-week { display: block; }
 .site-footer { background: var(--paper-warm); padding: 56px 0 32px; font-size: 16px; }
 .footer-grid { display: grid; gap: 40px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 48px; } }
-.footer-logo { display: inline-block; margin-bottom: 20px; border-radius: 12px; }
+.footer-logo { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 14px -4px; padding: 0 4px; border-radius: 12px; }
 .footer-logo .logo { height: 34px; }
 .footer-claim { color: var(--text-2); max-width: 44ch; line-height: 1.55; }
 .footer-claim strong { color: var(--ink); font-family: var(--font-head); font-weight: 700; }
@@ -513,38 +519,51 @@ html.js .view.is-in { animation: view-in .35s var(--ease) both; }
 }
 
 /* ==========================================================================
-   Druck: Woche quer, Monat hoch (@page setzt script.js), Kopf mit Logo, Farben als Flächen
+   Druck: Woche quer, Monat hoch (@page setzt script.js), Kopf mit Logo, Farben als Flächen, keine Controls.
+   Maße so gewählt, dass Woche (A4 quer, 186 mm nutzbar) und Monat (A4 hoch, 273 mm) auf je eine Seite passen –
+   geprüft mit page.pdf() + pdfinfo („Pages: 1“).
    ========================================================================== */
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html, body { background: #fff; }
   body { font-size: 11pt; }
-  .site-header, .site-footer, .skip-link, .toolbar, .legend, .notice, .cal-foot, .static-week, .day-panel, .day-strip, .dlg, .tools, .list-more, .week-extra .note-chip[data-print="no"] { display: none !important; }
+  .site-header, .site-footer, .skip-link, .cal-title, .segmented, .tools, .legend, .notice, .cal-foot, .static-week, .day-panel, .day-strip, .dlg, .list-more { display: none !important; }
   .cal { padding: 0; }
   .page-head { display: none; }
-  .print-head { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #1d1d1b; }
-  .print-head .logo { height: 40px; }
-  .print-title { margin: 0; font-family: var(--font-head); font-size: 18pt; font-weight: 700; letter-spacing: -0.02em; }
-  .print-sub { margin: 0; font-size: 10pt; color: #333; }
+  .print-head { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #1d1d1b; }
+  .print-head .logo { height: 34px; }
+  .print-title { margin: 0; font-family: var(--font-head); font-size: 16pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .print-sub { margin: 0; font-size: 9.5pt; color: #333; }
   .wrap { max-width: none; padding: 0; }
   .calendar { display: block !important; }
+  .cal-body { border-top: 0; margin-top: 0; padding-top: 0; }
   .view[hidden] { display: none !important; }
-  :root { --hour-h: 18mm; }
-  .week-head { grid-template-columns: 14mm repeat(var(--cols), minmax(0, 1fr)); }
+  /* Woche: 8 h × 14 mm = 112 mm + Kopf (≈ 30 mm) + Hinweiszeilen (≈ 20 mm) + ggf. Geschlossen-Banner */
+  :root { --hour-h: 14mm; }
+  .week-head { grid-template-columns: 14mm repeat(var(--cols), minmax(0, 1fr)); padding-bottom: 6px; }
+  .week-head .dnum { font-size: 20pt; min-width: 34px; height: 34px; }
   .week-body, .week-notes { grid-template-columns: 14mm repeat(var(--cols), minmax(0, 1fr)); }
-  .week-body { height: calc(var(--grid-hours) * var(--hour-h)); }
+  .week-body { height: calc(var(--grid-hours) * var(--hour-h)); margin-top: 8px; }
+  .week-notes { margin-top: 4px; }
+  .note-chip { min-height: 0; padding: 2px 6px 2px 4px; }
+  .week-extra { margin-top: 6px; padding-top: 4px; }
+  .closed-banner, .day-empty { margin-bottom: 8px; padding: 6px 10px; background: #f0f0f0; }
   .ev { box-shadow: none; break-inside: avoid; }
   .ev-title { font-size: 10pt; } .ev-time { font-size: 9pt; }
   .ev-title-short { display: none; } .ev-title-full { display: inline; }
-  .closed-banner { background: #f0f0f0; }
   .now-line { display: none; }
+  /* Monat: 6 × 34 mm = 204 mm + Kopf */
   .month-layout { display: block; }
-  .month-grid { grid-auto-rows: 36mm; border-left: 1px solid #999; }
+  .month-grid { grid-auto-rows: 34mm; border-left: 1px solid #999; }
   .mday { border-right: 1px solid #999; border-bottom: 1px solid #999; }
   .mday .dnum { font-size: 14pt; }
   .chip { font-size: 9pt; }
-  .year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10mm 12mm; }
+  /* Jahr: 3 × 4 Mini-Monate auf einer Seite */
+  .year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm 10mm; }
   .mini { break-inside: avoid; }
+  .mini-title { font-size: 12pt; padding-bottom: 4px; margin-bottom: 4px; }
+  .md { height: 24px; }
+  .year-legend { margin-top: 6mm; font-size: 9.5pt; }
   .list-day { break-inside: avoid; }
   a[href]::after { content: none; }
   .ev:hover { transform: none; }
