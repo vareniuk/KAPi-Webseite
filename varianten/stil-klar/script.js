@@ -80,10 +80,14 @@
     if (kopf) {
       label.textContent = kopf;
       list.textContent = '';
-      zeilen.forEach(function (z) {
-        var li = document.createElement('li'), b = document.createElement('strong');
-        var s = document.createElement('span'); s.className = 'today-time';
-        b.textContent = z[0]; s.textContent = z[1]; li.appendChild(b); li.appendChild(document.createTextNode(' · ')); li.appendChild(s);
+      /* Erste Veranstaltung groß; weitere am selben Tag mit „Später“ */
+      zeilen.forEach(function (z, k) {
+        var li = document.createElement('li');
+        var add = function (tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; x.textContent = txt; li.appendChild(x); };
+        if (k > 0) { add('span', 'today-later', 'Später'); li.appendChild(document.createTextNode(' ')); }
+        add('strong', '', z[0]);
+        add('span', 'today-sep', ' · ');
+        add('span', 'today-time', z[1]);
         list.appendChild(li);
       });
     }
