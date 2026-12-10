@@ -1,0 +1,142 @@
+/* KaM·in · Team-Seite (Stil D) – Steckbrief-Karten, Detail-Dialog, Bearbeiten */
+
+[hidden] { display: none !important; }
+/* ---------- Raster ---------- */
+.tm-grid { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+
+/* ---------- Karte ---------- */
+.tm { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 12px 12px 22px; border-radius: 30px; background: rgba(255,255,255,.82); border: 1px solid rgba(29,29,27,.06); box-shadow: 0 24px 48px -36px rgba(29,29,27,.4); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.tm:hover { transform: translateY(-4px); box-shadow: 0 34px 60px -38px rgba(29,29,27,.45); }
+.tm:focus-within { box-shadow: 0 0 0 3px var(--c), 0 34px 60px -38px rgba(29,29,27,.45); }
+
+.tm-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 21px; overflow: hidden; background: var(--c-soft); }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.tm:hover .tm-photo img { transform: scale(1.035); }
+/* Platzhalter: Figur in der Personenfarbe */
+.tm-photo.is-empty::before,
+.tm-dlg-photo.is-empty::before,
+.tm-drop-prev.is-empty::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 36%, var(--c) 0 15%, transparent 15.5%), radial-gradient(ellipse 44% 32% at 50% 100%, var(--c) 0 99%, transparent 100%); opacity: .32; }
+.tm-photo.is-empty::after { content: 'Foto folgt'; position: absolute; top: 14px; left: 16px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-deep); opacity: .7; }
+
+/* Satz in Handschrift, wie ein Zettel aufs Foto geklebt */
+.tm-quote { position: absolute; left: 12px; bottom: 14px; max-width: calc(100% - 24px); padding: 6px 14px 8px; border-radius: 12px; background: #fff; box-shadow: 0 10px 22px -12px rgba(29,29,27,.45); font: 400 clamp(20px, 1.9vw, 24px)/1.1 var(--hand); color: var(--c-deep); transform: rotate(-2.5deg); transform-origin: left bottom; transition: transform .45s var(--ease); }
+.tm:nth-child(even) .tm-quote { transform: rotate(1.8deg); }
+.tm:hover .tm-quote { transform: rotate(0deg) translateY(-2px); }
+
+.tm-role { margin: 18px 10px 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-deep); }
+.tm-name { margin: 4px 10px 0; font: 600 25px/1.2 var(--sans); letter-spacing: -.02em; color: var(--head); }
+.tm-open { all: unset; cursor: pointer; text-decoration: none; color: inherit; }
+.tm-open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.tm-open:focus-visible { outline: none; }
+
+.tm-lang { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 10px 0; padding: 0; }
+.tm-lang li { padding: 3px 10px 4px; border-radius: 99px; font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--c-deep); background: var(--c-soft); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
+
+.tm-more { margin: auto 10px 0; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--c-deep); }
+.tm-more::after { content: ' →'; display: inline-block; transition: transform .3s var(--ease); }
+.tm:hover .tm-more::after { transform: translateX(4px); }
+
+/* „Und du?“ */
+.tm-you { background: transparent; border: 2px dashed color-mix(in srgb, var(--c) 45%, transparent); box-shadow: none; }
+.tm-you .tm-photo { display: grid; place-items: center; background: var(--c-soft); }
+.tm-you-mark { font: 400 clamp(64px, 7vw, 88px)/1 var(--hand); color: var(--c); transform: rotate(-4deg); }
+.tm-you-text { margin: 10px 10px 0; font-size: 15px; color: var(--ink-2); }
+
+/* ---------- Bearbeiten ---------- */
+.tm-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 40px; padding: 14px 14px 14px 22px; border-radius: 22px; background: rgba(241,246,242,.92); border: 1px solid color-mix(in srgb, var(--salbei) 30%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tm-bar-text { font-size: 14px; color: var(--ink-2); min-width: 0; }
+.tm-bar-text strong { color: var(--salbei-deep); margin-right: 6px; }
+.tm-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tm-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid transparent; background: var(--salbei-deep); color: #fff; font: 600 14px/1 var(--sans); cursor: pointer; transition: background .25s, transform .25s var(--ease); }
+.tm-btn:hover { transform: translateY(-1px); }
+.tm-btn:disabled { opacity: .6; cursor: progress; }
+.tm-btn-ghost { background: #fff; color: var(--head); border-color: var(--line); }
+.tm-linkbtn { all: unset; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--salbei-deep); text-decoration: underline; text-underline-offset: 3px; }
+.tm-linkbtn:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; border-radius: 4px; }
+.tm-danger { color: var(--terracotta-deep); }
+
+.tm-grid.is-editing .tm { border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); }
+.tm-grid.is-editing .tm:hover { transform: none; }
+.tm.is-drop { box-shadow: 0 0 0 3px var(--c); }
+.tm.is-busy .tm-photo { opacity: .45; }
+.tm-tools { position: absolute; top: 22px; right: 22px; z-index: 2; display: flex; gap: 6px; }
+.tm-tool { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 99px; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 6px 16px -8px rgba(29,29,27,.4); font: 600 13px/1 var(--sans); color: var(--head); cursor: pointer; }
+.tm-tool:hover { background: #fff; color: var(--c-deep); }
+.tm-tool input, .tm-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tm-tool:focus-within, .tm-file:focus-within { outline: 3px solid var(--petrol); outline-offset: 2px; }
+.tm-flash { position: relative; z-index: 2; margin: 10px 10px 0; font-size: 13px; color: var(--salbei-deep); }
+.tm-flash.is-bad { color: var(--terracotta-deep); }
+
+.tm-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 32px; }
+.tm-foot .team-note { margin: 0; }
+.tm-edit-link { all: unset; cursor: pointer; font-size: 14px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.tm-edit-link:hover { color: var(--salbei-deep); }
+
+/* ---------- Dialoge ---------- */
+html.tm-lock { overflow: hidden; }
+.tm-dlg { width: min(900px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 32px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(29,29,27,.5); overflow: auto; overscroll-behavior: contain; }
+.tm-dlg::backdrop { background: rgba(29,29,27,.42); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.tm-dlg[open] { animation: tm-in .45s var(--ease); }
+@keyframes tm-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.tm-x { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); box-shadow: 0 6px 16px -8px rgba(29,29,27,.4); font: 400 26px/1 var(--sans); color: var(--head); cursor: pointer; }
+.tm-x:hover { color: var(--c-deep, var(--salbei-deep)); }
+
+.tm-dlg-in { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.tm-dlg-photo { position: relative; min-height: 520px; background: var(--c-soft); overflow: hidden; }
+.tm-dlg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tm-dlg-body { padding: clamp(32px, 4vw, 52px) clamp(24px, 4vw, 48px); min-width: 0; }
+.tm-dlg .tm-role { margin: 0; }
+.tm-dlg-name { margin: 6px 0 0; font: 600 clamp(30px, 3.6vw, 42px)/1.1 var(--sans); letter-spacing: -.025em; color: var(--head); }
+.tm-dlg-quote { margin: 16px 0 0; font: 400 clamp(26px, 2.6vw, 32px)/1.15 var(--hand); color: var(--c); transform: rotate(-1.5deg); transform-origin: left center; }
+.tm-dlg .tm-lang { margin: 18px 0 0; }
+.tm-qa { margin: 26px 0 0; }
+.tm-qa div { padding: 14px 0; border-top: 1px solid var(--line); }
+.tm-qa dt { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-deep); }
+.tm-qa dd { margin: 4px 0 0; font-size: 16px; color: var(--ink-2); }
+
+/* Formular */
+.tm-form { position: relative; padding: clamp(28px, 4vw, 44px); }
+.tm-form h2 { margin: 0 56px 22px 0; font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--sans); letter-spacing: -.02em; color: var(--head); }
+.tm-drop { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px; border-radius: 22px; border: 2px dashed var(--line); background: #fff; transition: border-color .2s, background .2s; }
+.tm-drop.is-drop { border-color: var(--salbei); background: var(--salbei-soft); }
+.tm-drop-prev { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--c-soft); }
+.tm-drop-prev img { width: 100%; height: 100%; object-fit: cover; }
+.tm-drop-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--ink-2); min-width: 0; }
+.tm-file { position: relative; }
+.tm-hint { font-size: 13px; color: var(--mut); }
+
+.tm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 22px; }
+.tm-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--head); min-width: 0; }
+.tm-fields small { font-weight: 400; color: var(--mut); }
+.tm-fields input:not([type=radio]), .tm-fields textarea { width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 12px; border: 1px solid #d9d5cd; background: #fff; font: 400 16px/1.4 var(--sans); color: var(--ink); resize: vertical; }
+.tm-fields input:focus, .tm-fields textarea:focus { outline: 3px solid color-mix(in srgb, var(--salbei) 40%, transparent); outline-offset: 0; border-color: var(--salbei); }
+.tm-wide { grid-column: 1 / -1; }
+.tm-colors { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+.tm-colors legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--head); }
+.tm-colors label { position: relative; flex-direction: row; cursor: pointer; }
+.tm-colors input { position: absolute; opacity: 0; }
+.tm-colors span { display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--c); font-size: 0; }
+.tm-colors input:checked + span { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+.tm-colors input:focus-visible + span { outline: 3px solid var(--petrol); outline-offset: 2px; }
+.tm-err { margin-top: 16px; padding: 10px 14px; border-radius: 12px; background: var(--terracotta-soft); color: var(--terracotta-deep); font-size: 14px; }
+.tm-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.tm-del { margin-right: auto; font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 680px) {
+  .tm-grid { grid-template-columns: 1fr; }
+  .tm-photo { aspect-ratio: 5 / 4; }
+  .tm-photo img { object-position: 50% 30%; }
+  .tm-dlg { width: 100vw; max-width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .tm-dlg-in { grid-template-columns: 1fr; }
+  .tm-dlg-photo { aspect-ratio: 5 / 4; min-height: 0; }
+  .tm-dlg-photo img { object-position: 50% 30%; }
+  .tm-dlg-body { padding: 26px 22px calc(30px + env(safe-area-inset-bottom, 0px)); }
+  .tm-fields { grid-template-columns: 1fr; }
+  .tm-drop { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .tm-form { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .tm-bar { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm, .tm-photo img, .tm-quote, .tm-dlg[open] { transition: none; animation: none; }
+}

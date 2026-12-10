@@ -20,6 +20,7 @@
   <meta name="description" content="Das Team des Bürgertreffs KaM·in in Kappelrodeck: die Menschen, die den Tisch am Marktplatz decken.">
   <link rel="icon" href="../../branding/anordnung/01-oben-petrolblau-ruhe/ring-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="team.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="team">
@@ -61,49 +62,103 @@
       <header class="news-head">
         <p class="team-back"><a href="index.html#ueber-uns">← Über uns</a></p>
         <h1 class="news-title">Die Menschen hinter dem Tisch.</h1>
-        <p class="body-l">Das KaM·in lebt von Menschen, die Tee kochen, zuhören, erklären und einfach da sind - aus Kappelrodeck und aus der ganzen Welt. Hier stellen sie sich vor.</p>
+        <p class="body-l">Das KaM·in lebt von Menschen, die Tee kochen, zuhören, erklären und einfach da sind - aus Kappelrodeck und aus der ganzen Welt. Tipp auf eine Karte, dann erzählt jede und jeder ein bisschen mehr.</p>
       </header>
 
-      <!--
-        NEUE PERSON: ein <li class="member"> kopieren, Name, Aufgabe und Satz ändern.
-        Foto (quadratisch) statt des Platzhalters:
-        <img class="member-photo" src="fotos/vorname.jpg" alt="Porträt von Vorname" width="400" height="400">
-      -->
-      <ul class="team">
-        <li class="member" style="--c:var(--salbei);--c-deep:var(--salbei-deep);--c-soft:var(--salbei-soft)">
-          <div class="member-photo member-ph" aria-hidden="true"></div>
-          <p class="member-role">Ansprechpartnerin im KaM·in</p>
-          <h2>Name folgt</h2>
-          <p>Ein Satz über sie - was sie im KaM·in macht und warum.</p>
-        </li>
-        <li class="member" style="--c:var(--petrol);--c-deep:var(--petrol-deep);--c-soft:var(--petrol-soft)">
-          <div class="member-photo member-ph" aria-hidden="true"></div>
-          <p class="member-role">Ansprechperson KAPi</p>
-          <h2>Name folgt</h2>
-          <p>Ein Satz über die Person - was sie bei KAPi macht und warum.</p>
-        </li>
-        <li class="member" style="--c:var(--safran);--c-deep:var(--safran-deep);--c-soft:var(--safran-soft)">
-          <div class="member-photo member-ph" aria-hidden="true"></div>
-          <p class="member-role">Steuerungsgruppe</p>
-          <h2>Namen folgen</h2>
-          <p>Menschen aus den Gemeinschaften im Ort, die gemeinsam entscheiden, was im KaM·in passiert.</p>
-        </li>
-        <li class="member" style="--c:var(--terracotta);--c-deep:var(--terracotta-deep);--c-soft:var(--terracotta-soft)">
-          <div class="member-photo member-ph" aria-hidden="true"></div>
-          <p class="member-role">Ehrenamtliche am Tisch</p>
-          <h2>Namen folgen</h2>
-          <p>Sprachpaten, Hausaufgabenhilfe, Spieletreff, Werkstatt - ohne sie gäbe es kein Programm.</p>
-        </li>
-        <li class="member member-you" style="--c:var(--beere);--c-deep:var(--beere-deep);--c-soft:var(--beere-soft)">
-          <div class="member-photo member-ph member-ph-you" aria-hidden="true">Du?</div>
-          <p class="member-role">Bald dabei</p>
-          <h2>Und du?</h2>
-          <p>Eine Stunde Zeit reicht schon. <a href="index.html#kontakt">So machst du mit</a></p>
-        </li>
-      </ul>
-      <p class="post-note team-note">Platzhalter - Fotos, Namen und Sätze folgen.</p>
+      <!-- Bearbeiten: Seite mit #bearbeiten am Ende der Adresse öffnen (team.html#bearbeiten).
+           Ohne Server bleiben Änderungen nur in diesem Browser - zum Übernehmen „Daten kopieren“ nutzen
+           und den Text in team-data unten einsetzen. -->
+      <div class="tm-bar" id="tm-bar" hidden>
+        <p class="tm-bar-text"><strong>Bearbeiten</strong> <span id="tm-store">Änderungen bleiben in diesem Browser.</span></p>
+        <div class="tm-bar-actions">
+          <button type="button" class="tm-btn" id="tm-add">+ Person hinzufügen</button>
+          <button type="button" class="tm-btn tm-btn-ghost" id="tm-copy" hidden>Daten kopieren</button>
+          <button type="button" class="tm-btn tm-btn-ghost" id="tm-done">Fertig</button>
+        </div>
+      </div>
+
+      <ul class="tm-grid" id="tm-grid" aria-label="Team"></ul>
+      <noscript><p class="post-note">Die Steckbriefe brauchen JavaScript.</p></noscript>
+
+      <div class="tm-foot">
+        <p class="post-note team-note">Die Texte sind Beispiele - Fotos, Namen und echte Steckbriefe folgen.</p>
+        <button type="button" class="tm-edit-link" id="tm-edit" hidden>Team bearbeiten</button>
+      </div>
     </div>
+
+    <dialog class="tm-dlg" id="tm-dlg" aria-labelledby="tm-dlg-name">
+      <div class="tm-dlg-in">
+        <button type="button" class="tm-x" data-close aria-label="Schließen">×</button>
+        <div class="tm-dlg-photo" id="tm-dlg-photo"></div>
+        <div class="tm-dlg-body">
+          <p class="tm-role" id="tm-dlg-role"></p>
+          <h2 class="tm-dlg-name" id="tm-dlg-name"></h2>
+          <p class="tm-dlg-quote" id="tm-dlg-quote"></p>
+          <ul class="tm-lang" id="tm-dlg-lang"></ul>
+          <dl class="tm-qa" id="tm-dlg-qa"></dl>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="tm-dlg tm-form-dlg" id="tm-form-dlg" aria-labelledby="tm-form-title">
+      <form class="tm-form" id="tm-form" method="dialog" novalidate>
+        <button type="button" class="tm-x" data-close aria-label="Schließen">×</button>
+        <h2 id="tm-form-title">Steckbrief bearbeiten</h2>
+        <div class="tm-drop" id="tm-drop">
+          <div class="tm-drop-prev" id="tm-drop-prev"></div>
+          <div class="tm-drop-text">
+            <p><strong>Foto</strong> hierher ziehen oder</p>
+            <label class="tm-btn tm-file">Foto wählen<input type="file" id="tm-file" accept="image/*"></label>
+            <button type="button" class="tm-linkbtn" id="tm-photo-rm" hidden>Foto entfernen</button>
+            <p class="tm-hint" id="tm-photo-hint">Hochformat wirkt am schönsten. Wird automatisch zugeschnitten.</p>
+          </div>
+        </div>
+        <div class="tm-fields">
+          <label>Name<input name="name" maxlength="40" autocomplete="off" placeholder="z. B. Olena"></label>
+          <label>Aufgabe<input name="rolle" maxlength="40" autocomplete="off" placeholder="z. B. Sprachpatin"></label>
+          <fieldset class="tm-colors"><legend>Farbe</legend>
+            <label style="--c:var(--salbei)"><input type="radio" name="farbe" value="salbei"><span>Salbei</span></label>
+            <label style="--c:var(--petrol)"><input type="radio" name="farbe" value="petrol"><span>Petrol</span></label>
+            <label style="--c:var(--safran)"><input type="radio" name="farbe" value="safran"><span>Safran</span></label>
+            <label style="--c:var(--terracotta)"><input type="radio" name="farbe" value="terracotta"><span>Terracotta</span></label>
+            <label style="--c:var(--beere)"><input type="radio" name="farbe" value="beere"><span>Beere</span></label>
+          </fieldset>
+          <label class="tm-wide">Mein Satz <small>(erscheint in Handschrift auf dem Foto)</small><input name="satz" maxlength="60" autocomplete="off" placeholder="z. B. Bei mir ist der Tee immer schon warm."></label>
+          <label class="tm-wide">Sprachen <small>(mit Komma getrennt)</small><input name="sprachen" maxlength="80" autocomplete="off" placeholder="Deutsch, Ukrainisch, Englisch"></label>
+          <label class="tm-wide">Am Tisch findest du mich …<textarea name="amTisch" maxlength="160" rows="2"></textarea></label>
+          <label class="tm-wide">Das bringe ich mit<textarea name="mitbringen" maxlength="160" rows="2"></textarea></label>
+          <label class="tm-wide">Mein Lieblingsort in Kappelrodeck<textarea name="lieblingsort" maxlength="160" rows="2"></textarea></label>
+          <label class="tm-wide">Warum KaM·in?<textarea name="warum" maxlength="160" rows="2"></textarea></label>
+        </div>
+        <p class="tm-err" id="tm-err" role="alert" hidden></p>
+        <div class="tm-form-foot">
+          <div class="tm-del" id="tm-del">
+            <button type="button" class="tm-linkbtn tm-danger" id="tm-del-ask">Person entfernen</button>
+            <span class="tm-del-confirm" hidden>Wirklich entfernen? <button type="button" class="tm-linkbtn tm-danger" id="tm-del-yes">Ja, entfernen</button> <button type="button" class="tm-linkbtn" id="tm-del-no">Nein</button></span>
+          </div>
+          <button type="button" class="tm-btn tm-btn-ghost" data-close>Abbrechen</button>
+          <button type="submit" class="tm-btn" id="tm-save">Speichern</button>
+        </div>
+      </form>
+    </dialog>
   </main>
+
+  <!-- Team-Daten. Fotos: "foto": "fotos/vorname.jpg" (Hochformat 4:5). Farben: salbei, petrol, safran, terracotta, beere. -->
+  <script type="application/json" id="team-data">
+[
+  {"id":"gastgeberin","name":"Vorname folgt","rolle":"Gastgeberin im KaM·in","farbe":"salbei","foto":"","satz":"Bei mir ist der Tee immer schon warm.","sprachen":["Deutsch","Englisch"],
+   "amTisch":"Fast jeden Nachmittag - meistens neben der Teekanne.","mitbringen":"Zeit, Geduld und ein Gedächtnis für Namen.","lieblingsort":"Die Bank am Marktplatz, wenn die Sonne drauf scheint.","warum":"Weil hier aus Fremden Nachbarn werden - manchmal schon beim zweiten Tee."},
+  {"id":"kapi","name":"Vorname folgt","rolle":"Ansprechperson KAPi","farbe":"petrol","foto":"","satz":"Erzähl mir deine Idee!","sprachen":["Deutsch","Französisch"],
+   "amTisch":"Bei den Treffen der Steuerungsgruppe und immer, wenn etwas Neues entsteht.","mitbringen":"Kontakte in die Gemeinde und Lust auf Ideen.","lieblingsort":"Die Streuobstwiesen im Herbst.","warum":"Weil Vielfalt im Alltag passiert - nicht im Prospekt."},
+  {"id":"sprachpatin","name":"Vorname folgt","rolle":"Sprachpatin","farbe":"safran","foto":"","satz":"Fehler machen ist erlaubt.","sprachen":["Ukrainisch","Russisch","Deutsch"],
+   "amTisch":"Dienstags beim Sprachcafé.","mitbringen":"Ich weiß, wie es ist, eine neue Sprache zu lernen.","lieblingsort":"Der Weg hoch zum Schloss Rodeck.","warum":"Hier habe ich selbst meine ersten deutschen Sätze gesprochen."},
+  {"id":"werkstatt","name":"Vorname folgt","rolle":"Repair Café","farbe":"terracotta","foto":"","satz":"Das kriegen wir wieder hin.","sprachen":["Deutsch","Alemannisch"],
+   "amTisch":"Einmal im Monat mit Werkzeugkiste.","mitbringen":"Vierzig Jahre Bastelkeller.","lieblingsort":"Meine Werkbank - und jetzt auch der Marktplatz.","warum":"Reparieren verbindet. Danach trinkt man zusammen Kaffee."},
+  {"id":"spiele","name":"Vorname folgt","rolle":"Spielenachmittag","farbe":"beere","foto":"","satz":"Noch eine Runde?","sprachen":["Arabisch","Deutsch","Englisch"],
+   "amTisch":"Freitags, mit einem Stapel Brettspiele.","mitbringen":"Spiele aus drei Ländern und viel Lachen.","lieblingsort":"Der Spielplatz an der Acher, mit meinen Kindern.","warum":"Beim Spielen ist egal, woher du kommst - nur, wer gewinnt."}
+]
+  </script>
+  <script src="team.js"></script>
 
   <!-- ============ FUSS ============ -->
   <footer class="site-footer">

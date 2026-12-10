@@ -357,25 +357,11 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
 .team-back { margin: 0 0 18px; font-size: 14px; }
 .team-back a { color: var(--c-deep); text-decoration: none; }
 .team-back a:hover { text-decoration: underline; }
-.team { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.member { padding: 22px 22px 26px; border-radius: 28px; background: rgba(255,255,255,.75); border: 1px solid rgba(29,29,27,.06); }
-.member-photo { display: block; width: 100%; aspect-ratio: 1; max-width: 100%; border-radius: 20px; object-fit: cover; }
-.member-ph { background: radial-gradient(circle at 50% 38%, var(--c) 0 17%, transparent 17.5%), radial-gradient(ellipse 46% 36% at 50% 100%, var(--c) 0 99%, transparent 100%), var(--c-soft); opacity: .55; }
-.member-ph-you { display: grid; place-items: center; background: var(--c-soft); opacity: 1; font: 400 64px/1 var(--hand); color: var(--c); }
-.member-role { margin: 18px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-deep); }
-.member h2 { margin: 6px 0 0; font: 600 24px/1.2 var(--sans); letter-spacing: -.015em; color: var(--head); }
-.member p:last-child { margin: 10px 0 0; color: var(--ink-2); font-size: 15px; }
-.member a { color: var(--c-deep); text-underline-offset: 3px; font-weight: 600; }
 .team-note { margin-top: 32px; }
 @media (max-width: 900px) {
   .team-teaser { margin: 0 var(--gutter) 72px; }
 }
 @media (max-width: 600px) {
-  .team { margin-top: 40px; }
-  .member { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 16px; }
-  .member-photo { grid-row: 1 / span 3; border-radius: 16px; }
-  .member-role { margin-top: 2px; }
-  .member-ph-you { font-size: 34px; }
 }
 
 /* ---------- Programm: Überschrift klein unter dem Schriftzug, ab dem „g“ ---------- */
@@ -413,3 +399,4 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
   box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 34px -18px rgba(25,106,137,.55);
   -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
 .btn-glass:hover { background: linear-gradient(135deg, rgba(210,233,244,.95), rgba(183,220,237,.75)); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -18px rgba(25,106,137,.65); }
+.kamin-more { margin-top: 18px; color: var(--ink-2); max-width: 560px; }
