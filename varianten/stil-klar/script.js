@@ -59,9 +59,10 @@
     var jetzt = now.getHours() * 60 + now.getMinutes();
     var heute = amTag(now).filter(function (e) { return min(e.bis) > jetzt; });
     /* Kopfzeile, darunter je Veranstaltung eine Zeile: [Titel (fett), Zeit] */
-    var kopf = '', zeilen = [];
+    var kopf = '', zeilen = [], markiert = [], badge = '', laeuft = false;
     if (heute.length) {
-      var laeuft = min(heute[0].von) <= jetzt;
+      laeuft = min(heute[0].von) <= jetzt;
+      markiert = heute; badge = laeuft ? 'Gerade jetzt' : 'Heute';
       if (laeuft) box.classList.add('is-live');
       kopf = laeuft ? 'Gerade jetzt' : 'Heute im KaM·in';
       heute.forEach(function (e, k) {
@@ -73,6 +74,7 @@
         var l = amTag(d);
         if (l.length) {
           kopf = 'Nächster Termin · ' + (i === 1 ? 'morgen' : tage[d.getDay()]);
+          markiert = l; badge = i === 1 ? 'Morgen' : 'Nächster Termin';
           l.forEach(function (e) { zeilen.push([e.titel, e.von + ' - ' + e.bis + ' Uhr']); });
         }
       }
@@ -91,12 +93,25 @@
         list.appendChild(li);
       });
     }
-    /* Heutige Zeilen im Wochenprogramm markieren */
+    /* Wochenprogramm passend zur Karte oben markieren:
+       dieselben Termine, dieselben Worte (Gerade jetzt / Heute / Morgen / Nächster Termin, danach „Später“).
+       Heute schon vorbei = leicht ausgegraut. */
     var wd = now.getDay() || 7;
+    var titelVon = function (li) { var h3 = li.querySelector('h3'); return h3 ? h3.firstChild.nodeValue.trim() : ''; };
+    var titel = markiert.map(function (e) { return e.titel; });
+    var vorbei = amTag(now).filter(function (e) { return min(e.bis) <= jetzt; }).map(function (e) { return e.titel; });
     document.querySelectorAll('.week li').forEach(function (li) {
-      if (+li.getAttribute('data-tag') !== wd) return;
-      if (li.hasAttribute('data-monatlich') && now.getDate() > 7) return;
+      var t = titelVon(li), k = titel.indexOf(t);
+      if (+li.getAttribute('data-tag') === wd && vorbei.indexOf(t) > -1) li.classList.add('is-past');
+      if (k < 0) return;
       li.classList.add('is-today');
+      var b = document.createElement('span');
+      var live = k === 0 && laeuft;
+      b.className = 'w-badge' + (k > 0 ? ' is-later' : '') + (live ? ' is-live' : '');
+      if (live) { var dot = document.createElement('span'); dot.className = 'w-dot'; b.appendChild(dot); }
+      b.appendChild(document.createTextNode(k === 0 ? badge : 'Später'));
+      var main = li.querySelector('.w-main');
+      main.insertBefore(b, main.firstChild);
     });
   }
 
