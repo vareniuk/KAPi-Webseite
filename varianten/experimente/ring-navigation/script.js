@@ -72,7 +72,31 @@
     window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
-  /* ---------- Sanftes Scrollen zu Ankern (auch für die SVG-Links im Ring) ---------- */
+  /* ---------- Sanftes Scrollen zu Ankern (auch für die SVG-Links im Ring) ----------
+     Eigene, gedeckelte Animation (400–800 ms, ease-in-out) statt natives smooth: das brauchte zu weiten Zielen bis zu
+     2,4 s – eher Warten als sanft. Ziel: Abschnittskopf genau unter der Pille (scroll-padding-top). Reduced Motion springt
+     sofort; Rad, Touch oder eine Taste des Nutzers brechen die Animation ab. */
+  var scrollAnim = null;
+  function stopScrollAnim() { if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = null; } }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopScrollAnim, { passive: true }); });
+  function scrollToSection(target) {
+    var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+    var start = window.scrollY;
+    var maxY = Math.max(0, html.scrollHeight - window.innerHeight);
+    var end = Math.min(maxY, Math.max(0, Math.round(target.getBoundingClientRect().top + start - pad)));
+    var dist = Math.abs(end - start);
+    stopScrollAnim();
+    if (reduceMotion || dist < 2) { window.scrollTo(0, end); return; }
+    var duration = Math.max(400, Math.min(800, 300 + dist * 0.12)), t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / duration);
+      var eased = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, start + (end - start) * eased);
+      scrollAnim = p < 1 ? requestAnimationFrame(step) : null;
+    }
+    scrollAnim = requestAnimationFrame(step);
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a || a.classList.contains('skip-link')) return;
@@ -80,7 +104,7 @@
     var target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    scrollToSection(target);
     if (history.pushState) history.pushState(null, '', '#' + id);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
@@ -89,25 +113,27 @@
   /* ---------- Mechanik 1 & 3: Ring-Navigation – Hover/Fokus-Zustand, Beschriftungen tippbar ---------- */
   document.querySelectorAll('.ring-nav').forEach(function (ring) {
     var links = Array.prototype.slice.call(ring.querySelectorAll('.fig-link'));
+    var labels = Array.prototype.slice.call(ring.querySelectorAll('.ring-label'));
     function activate(fig) {
       links.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('data-fig') === fig); });
       if (fig) ring.setAttribute('data-active', fig); else ring.removeAttribute('data-active');
     }
+    // Ein Zustand, eine Regel: sichtbarer Tastaturfokus gewinnt gegen die Maus, die Maus gegen nichts.
+    // Nur :focus-visible zählt – programmatischer Fokus beim Öffnen des Menüs hebt keine Figur.
+    function figOf(el) { return el ? el.getAttribute('data-fig') : null; }
+    function focusedFig() { return figOf(links.filter(function (l) { return l.matches(':focus-visible'); })[0]); }
+    function hoveredFig() { return figOf(links.concat(labels).filter(function (el) { return el.matches(':hover'); })[0]); }
+    function sync() { activate(focusedFig() || hoveredFig()); }
     links.forEach(function (l) {
-      var fig = l.getAttribute('data-fig');
-      l.addEventListener('mouseenter', function () { activate(fig); });
-      // nur sichtbarer (Tastatur-)Fokus zeigt den Zustand – programmatischer Fokus beim Öffnen des Menüs nicht
-      l.addEventListener('focus', function () { if (l.matches(':focus-visible')) activate(fig); });
-      l.addEventListener('blur', function () { if (ring.getAttribute('data-active') === fig && !l.matches(':hover')) activate(null); });
+      l.addEventListener('mouseenter', sync);
+      l.addEventListener('focus', sync);
+      l.addEventListener('blur', sync); // beim Blur zählt der Fokus nicht mehr – bleibt die Maus auf einer Figur, übernimmt sie
     });
-    ring.addEventListener('mouseleave', function () {
-      var focused = links.filter(function (l) { return l === document.activeElement; })[0];
-      activate(focused ? focused.getAttribute('data-fig') : null);
-    });
+    ring.addEventListener('mouseleave', sync);
     // Beschriftung tippen = Figur tippen (die Beschriftung ist aria-hidden, der Link trägt den Namen)
-    ring.querySelectorAll('.ring-label').forEach(function (label) {
+    labels.forEach(function (label) {
       var fig = label.getAttribute('data-fig');
-      label.addEventListener('mouseenter', function () { activate(fig); });
+      label.addEventListener('mouseenter', sync);
       label.addEventListener('click', function () {
         var link = links.filter(function (l) { return l.getAttribute('data-fig') === fig; })[0];
         if (link) link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
@@ -129,8 +155,8 @@
   var brandLogo = document.querySelector('.brand-logo');
   var locRing = brandLogo ? brandLogo.querySelector('.loc-ring') : null;
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
-  // Abschnitt → Figur. Abschnitte ohne eigene Figur (fig: null) „kleben“ an der zuletzt aktiven Figur – das Logo
-  // wechselt so nur fünfmal pro Seite, jeder Wechsel bedeutet „neuer Bereich“ (Entscheidung, siehe Erklärkasten).
+  // Abschnitt → Figur. Abschnitte ohne eigene Figur (fig: null) „kleben“ an der zuletzt aktiven Figur, die Fußzeile an der
+  // letzten – das Logo wechselt so genau fünfmal pro Seite (Einstieg: volle Farbe), jeder Wechsel bedeutet „neuer Bereich“.
   var lastFig = null;
   var SECTIONS = [
     { id: 'kamin', fig: 'bl' }, { id: 'programm', fig: 'l' }, { id: 'highlights', fig: null }, { id: 'angebote', fig: 't' },
@@ -144,8 +170,8 @@
     var probe = window.innerHeight * 0.38; // Linie im oberen Drittel: ein Abschnitt „gilt“, sobald sein Kopf darüber liegt
     var active = null;
     for (var i = 0; i < SECTIONS.length; i++) {
-      var r = SECTIONS[i].el.getBoundingClientRect();
-      if (r.top <= probe && r.bottom > probe) { active = SECTIONS[i]; break; }
+      // der letzte Abschnitt, dessen Kopf über der Linie liegt – so bleibt am Seitenende (Fußzeile) die letzte Figur stehen
+      if (SECTIONS[i].el.getBoundingClientRect().top <= probe) active = SECTIONS[i]; else break;
     }
     var id = active ? active.id : null, fig = active ? active.fig : null;
     if (id !== currentId) {
@@ -200,6 +226,8 @@
     var today = now.getDay();
     var dayTitle = function (it) { return it.querySelector('.tl-day').firstChild.textContent.trim(); };
     var itemTitle = function (it) { return it.querySelector('.tl-title').firstChild.textContent.trim(); };
+    var timeText = function (it) { return it.querySelector('.tl-time').textContent.trim(); };
+    var isFixed = function (it) { return !it.querySelector('.tl-time-text'); }; // „nach Vereinbarung/Ankündigung“ ist kein fester Termin
     var messages = [];
     // Monatlicher Termin am heutigen Wochentag, aber nicht heute: sagen, wann er stattfindet
     items.forEach(function (it) {
@@ -209,7 +237,13 @@
         messages.push('Heute kein ' + itemTitle(it) + ' – der nächste ist am Mittwoch, ' + d.getDate() + '. ' + MONTHS[d.getMonth()] + ' (Annahme: erster Mittwoch im Monat).');
       }
     });
-    var todays = items.filter(function (it) { return today !== 0 && Number(it.getAttribute('data-day')) === today && isMonthlyToday(it, now); });
+    // Angebot „nach Vereinbarung“ am heutigen Wochentag: nennen, aber nicht als HEUTE markieren (sonst wirkt es wie „heute offen“)
+    items.forEach(function (it) {
+      if (today !== 0 && Number(it.getAttribute('data-day')) === today && !isFixed(it)) {
+        messages.push('Heute (' + dayTitle(it) + '): ' + itemTitle(it) + ' ' + timeText(it) + ' – kein fester Termin.');
+      }
+    });
+    var todays = items.filter(function (it) { return today !== 0 && Number(it.getAttribute('data-day')) === today && isMonthlyToday(it, now) && isFixed(it); });
     if (todays.length) {
       todays.forEach(function (it) { it.classList.add('is-today'); });
       var label = document.createElement('span');
@@ -222,9 +256,9 @@
       for (var i = 1; i <= 7 && !next; i++) {
         var d = (today + i) % 7;
         if (d === 0) continue;
-        next = items.filter(function (it) { return Number(it.getAttribute('data-day')) === d && !it.hasAttribute('data-monthly'); })[0] || null;
+        next = items.filter(function (it) { return Number(it.getAttribute('data-day')) === d && !it.hasAttribute('data-monthly') && isFixed(it); })[0] || null;
       }
-      if (next) messages.push('Nächster Termin: ' + dayTitle(next) + ', ' + next.querySelector('.tl-time').textContent.trim() + ' – ' + itemTitle(next));
+      if (next) messages.push('Nächster Termin: ' + dayTitle(next) + ', ' + timeText(next) + ' – ' + itemTitle(next));
     }
     if (note) { note.textContent = messages.join(' '); note.hidden = !messages.length; }
   }

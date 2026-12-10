@@ -150,7 +150,7 @@
   /* Nächstes Vorkommen eines Angebots ab heute (Legende/Angebots-Chip). viaOffer: das Detail sagt „Nächster Termin“;
      skipped: Termine davor, die wegen geschlossener Tage ausfallen – so ist der Sprung (z. B. in den Februar) erklärt. */
   function nextOcc(a) {
-    var t = todayDate(), skipped = [];
+    var t = today, skipped = [];
     for (var i = 0; i < 400; i++) {
       var dt = addDays(t, i), hits = eventsOn(dt).filter(function (o) { return o.id === a.id || o.offerId === a.id; });
       if (hits.length) { var o = hits[0]; if (o.sonder) o.nextOf = a; o.viaOffer = true; o.skipped = skipped; return o; }
@@ -573,8 +573,14 @@
     }
     if ((b = e.target.closest('.strip-day'))) { state.date = parseISO(b.getAttribute('data-date')); writeHash(); render(false); var sel = document.querySelector('.strip-day[aria-pressed="true"]'); if (sel) sel.focus(); return; }
     if (e.target.closest('#btn-more')) { state.listEnd = addDays(state.listEnd, 14); render(false); var mb = document.getElementById('btn-more'); if (mb) mb.focus(); return; }
-    if ((b = e.target.closest('.seg[role="tab"]'))) { setView(b.getAttribute('data-view'), null, { resetList: true, resetSel: true }); return; }
+    if ((b = e.target.closest('.seg[role="tab"]'))) { switchView(b.getAttribute('data-view')); return; }
   });
+  /* Tabwechsel: am Sonntag zeigt die Woche den Montag danach – Monat/Jahr/Liste starten dann wieder bei heute */
+  function switchView(view) {
+    var d = null;
+    if (state.view === 'woche' && isoDow(today) === 7 && sameDay(state.date, addDays(today, 1))) d = today;
+    setView(view, d, { resetList: true, resetSel: true });
+  }
   el['btn-today'].addEventListener('click', function () { today = todayDate(); setView(state.view, today, { resetList: true, resetSel: true }); });
   function step(dir) {
     var d = state.date;
@@ -599,7 +605,7 @@
     if (next === null) return;
     e.preventDefault();
     tabs[next].focus();
-    setView(tabs[next].getAttribute('data-view'), null, { resetList: true, resetSel: true });
+    switchView(tabs[next].getAttribute('data-view'));
   });
 
   window.addEventListener('hashchange', function () {
@@ -607,9 +613,12 @@
     if (p.view === state.view && sameDay(p.date, state.date)) return;
     setView(p.view, p.date, { fromHash: true, resetList: true, resetSel: true });
   });
-  mqDesk.addEventListener('change', function () { if (state.view) render(false); });
-  mqWide.addEventListener('change', function () { if (state.view === 'monat') render(false); });
-  mqNarrow.addEventListener('change', function () { if (state.view === 'woche') render(false); });
+  /* Breitenwechsel rendert neu – aber nicht im Druck: dort legt Chromium kurz auf Papierbreite um, und die
+     Bildschirmansicht (z. B. die Sechs-Spalten-Woche) soll so gedruckt werden, wie sie steht. */
+  function printing() { return window.matchMedia('print').matches; }
+  mqDesk.addEventListener('change', function () { if (state.view && !printing()) render(false); });
+  mqWide.addEventListener('change', function () { if (state.view === 'monat' && !printing()) render(false); });
+  mqNarrow.addEventListener('change', function () { if (state.view === 'woche' && !printing()) render(false); });
   window.addEventListener('beforeprint', function () { el['print-page'].textContent = '@page { size: A4 ' + (state.view === 'woche' ? 'landscape' : 'portrait') + '; margin: 12mm; }'; });
 
   /* Minütlich: Jetzt-Linie nachführen, Tageswechsel erkennen */

@@ -157,7 +157,7 @@
           <p class="ring-hint">Fünf Figuren, fünf Wege. Jede führt zu einem Bereich der Seite.</p>
         </nav>
 
-        <!-- Fakten nach dem Ring: mobil stehen sie unter dem Wegweiser, am Rechner per Grid wieder unter dem Text -->
+        <!-- Fakten nach dem Ring: mobil (per CSS order) unter den Buttons, am Rechner per Grid unter dem Text -->
         <ul class="facts" aria-label="Das Wichtigste">
           <li class="fact" style="--bg:var(--gruen-pastel);--c:var(--green)"><span class="dot"></span>Alles kostenlos.</li>
           <li class="fact" style="--bg:var(--blau-pastel);--c:var(--blue)"><span class="dot"></span>Ohne Anmeldung.</li>
@@ -193,7 +193,7 @@
             <li class="exp-item">
               <span class="exp-num" aria-hidden="true">2</span>
               <h3 class="h3">Standortanzeige im Header</h3>
-              <p class="text-2">Das kleine Logo oben zeigt, wo du bist: Die Figur des aktuellen Abschnitts bleibt kräftig, die anderen werden leiser. Dazu dreht sich der Ring ganz leicht mit dem Scrollen – oben steht er aufrecht, am Ende der Seite höchstens zwölf Grad gedreht. Abschnitte ohne eigene Figur gehören zur zuletzt genannten: Was bleibt zum Programm, Aktuelles, Haltung und Über uns zu den Angeboten, das Monatsprogramm zum Kontakt. So wechselt das Logo auf der ganzen Seite nur fünfmal, und jeder Wechsel heißt: ein neuer Bereich beginnt.</p>
+              <p class="text-2">Das kleine Logo oben zeigt, wo du bist: Die Figur des aktuellen Abschnitts bleibt kräftig, die anderen werden leiser. Dazu dreht sich der Ring ganz leicht mit dem Scrollen – oben steht er aufrecht, am Ende der Seite höchstens zwölf Grad gedreht. Abschnitte ohne eigene Figur gehören zur zuletzt genannten: Was bleibt zum Programm, Aktuelles, Haltung und Über uns zu den Angeboten, das Monatsprogramm und die Fußzeile zum Kontakt. Hier oben – im Einstieg und in diesem Kasten – leuchtet der Ring noch ganz; ab KaM·in wechselt das Logo auf der ganzen Seite fünfmal, und jeder Wechsel heißt: ein neuer Bereich beginnt.</p>
             </li>
             <li class="exp-item">
               <span class="exp-num" aria-hidden="true">3</span>
@@ -365,8 +365,9 @@
               <span class="tl-time tl-time-text">nach Vereinbarung</span>
             </div>
           </li>
-          <li class="tl-item" data-day="0" style="--c:var(--orange);--bg:var(--orange-pastel)">
-            <span class="tl-dot tl-dot-gradient" aria-hidden="true"></span>
+          <!-- Sonderaktion: Ink statt Angebotsfarbe (Briefing, Abschnitt 6) -->
+          <li class="tl-item" data-day="0" style="--c:var(--ink);--bg:rgba(29, 29, 27, .07)">
+            <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-body reveal">
               <p class="tl-day kicker">Sondertermin</p>
               <h3 class="tl-title">Afrikanisches Trommeln</h3>
@@ -487,7 +488,7 @@
             <span class="pb-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </li>
-        <li class="pebble pb-7 reveal reveal-pop" style="--bg:linear-gradient(135deg, var(--gelb-pastel), var(--orange-pastel));--deep:var(--orange-deep)">
+        <li class="pebble pb-7 pb-ink reveal reveal-pop" style="--bg:var(--ink);--deep:#fff">
           <a href="#aktuelles">
             <span class="pb-when">nach Ankündigung · kostenlos</span>
             <span class="pb-title">Afrikanisches Trommeln</span>

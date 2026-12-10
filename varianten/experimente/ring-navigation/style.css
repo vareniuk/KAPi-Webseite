@@ -148,7 +148,8 @@ svg { flex: none; }
 
 /* Mechanik 2 – Standortanzeige: data-loc nennt die Figur des aktuellen Abschnitts; die anderen werden leise.
    Nicht die Palette-Tints (Orange/Gelb wären auf Weiß fast unsichtbar), sondern 62 % der Figurfarbe – so bleiben
-   alle fünf Figuren erkennbar. Ohne data-loc (nur im Hero) steht das Logo in voller Farbe. */
+   alle fünf Figuren erkennbar. Ohne data-loc (im Einstieg: Hero und Erklärkasten) steht das Logo in voller Farbe;
+   ab dem ersten Bereich bis zur Fußzeile zeigt es die Position. */
 .brand-logo[data-loc] .fig { color: var(--tint); }
 .brand-logo[data-loc] .fig-bl { --tint: color-mix(in oklab, var(--c-bl) 62%, white); } .brand-logo[data-loc] .fig-l { --tint: color-mix(in oklab, var(--c-l) 62%, white); }
 .brand-logo[data-loc] .fig-t { --tint: color-mix(in oklab, var(--c-t) 62%, white); } .brand-logo[data-loc] .fig-r { --tint: color-mix(in oklab, var(--c-r) 62%, white); }
@@ -294,7 +295,6 @@ svg { flex: none; }
 .hero { position: relative; overflow: clip; padding: 28px 0 56px; background: var(--paper); }
 .hero-grid { display: grid; gap: 36px; align-items: center; }
 .hero-copy { position: relative; z-index: 2; }
-/* Mobil folgt der Ring direkt auf die Buttons, die Fakten stehen darunter – so ist der Wegweiser auf der ersten Bildschirmseite */
 .hero-kicker { margin-bottom: 20px; }
 .hero-title { font-size: clamp(60px, 10vw, 132px); font-weight: 700; letter-spacing: -0.04em; line-height: .96; margin-bottom: 24px; }
 .hero-word { display: block; }
@@ -311,6 +311,23 @@ svg { flex: none; }
 .hero-disc { position: absolute; left: -9%; top: 50%; width: 118%; aspect-ratio: 1; margin-top: -60%; border-radius: 50%; background: var(--gelb-soft); z-index: 0; }
 .ring-nav-hero { position: relative; z-index: 1; width: 100%; }
 .ring-hint { margin: 10px 0 0; text-align: center; font-size: 17px; color: var(--text-2); }
+/* Handy (< 720 px): Kicker → Titel → Ring → Lead → Buttons → Fakten. Dafür wird der Textblock aufgelöst (display: contents)
+   und die Reihenfolge per order gesetzt – so stehen Ring und die drei oberen Namen bei 844 px Höhe im ersten Bild
+   (gemessen: Ring ab ≈ 290 px, Namen bis ≈ 560 px – auch bei 660 px sichtbarer Höhe). Die Tab-Reihenfolge folgt weiter dem DOM (Buttons vor Ring): am Rechner, wo Tastaturen häufig sind,
+   entspricht das der Leserichtung; auf dem Handy mit Tastatur ist es eine kleine, unschädliche Abweichung. */
+@media (max-width: 719.98px) {
+  .hero { padding-top: 20px; }
+  .hero-grid { gap: 0; }
+  .hero-copy { display: contents; }
+  .hero-kicker { order: 1; margin-bottom: 14px; }
+  .hero-title { order: 2; font-size: clamp(50px, 13.5vw, 60px); margin-bottom: 18px; }
+  .hero-nav { order: 3; max-width: 256px; margin-bottom: 30px; }
+  .hero-stage { padding: 18px 0 14px; }
+  .ring-hint { margin: 8px -48px 0; } /* darf breiter sein als der Ring: zwei Zeilen statt drei */
+  .hero-lead { order: 4; margin-bottom: 24px; }
+  .hero-actions { order: 5; margin-bottom: 32px; }
+  .facts { order: 6; }
+}
 @media (min-width: 720px) { .hero { padding-top: 40px; } .hero-grid { gap: 44px; } .hero-nav { max-width: 420px; } .hero-stage { padding: 34px 0 30px; } }
 @media (min-width: 1024px) {
   .hero { padding: 56px 0 72px; min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; }
@@ -324,7 +341,9 @@ svg { flex: none; }
   .hero-lead { margin-bottom: 32px; }
   .facts { gap: 10px; margin-top: 40px; }
   .fact { min-height: 46px; padding: 8px 20px 8px 14px; }
-  .hero-nav { max-width: 520px; justify-self: end; }
+  /* Breite = Spalte / 1,09: die Scheibe ragt 9 % über den Ring hinaus und endet so genau an der Spaltenkante –
+     rechts bleibt bei jeder Fensterbreite der Seitenrand (Gutter) frei, auch bei 1024–1366 px */
+  .hero-nav { max-width: 520px; width: calc(100% / 1.09); justify-self: start; }
   .hero-stage { padding: 40px 0 36px; }
 }
 @media (min-width: 1280px) { .hero-grid { column-gap: 80px; } }
@@ -338,34 +357,43 @@ svg { flex: none; }
    sitzen (innerhalb des Quadrats, nur oben und unten ragen sie etwas hinaus). Farbe der Beschriftung = deep-Ton der Figur. */
 .ring-nav { position: relative; aspect-ratio: 1; container-type: inline-size; }
 .ring-svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.fig-link { cursor: pointer; outline: none; transform-box: view-box; transition: transform .45s var(--ease-pop), opacity .35s var(--ease); }
+.fig-link { cursor: pointer; outline: none; transform-box: view-box; transition: transform .4s var(--ease), opacity .35s var(--ease); }
 .fig-hit { fill: transparent; }
 .fig-focus { fill: none; stroke: transparent; stroke-width: 1.6; transition: stroke .2s var(--ease); }
 .fig-link:focus-visible .fig-focus { stroke: var(--ink); }
-/* Hover/Fokus: Figur hebt sich nach außen (3 Einheiten ≈ 7 % des Kopf-Radius 45), die anderen treten zurück */
-.fig-link-bl:hover, .fig-link-bl:focus-visible, .ring-nav[data-active="bl"] .fig-link-bl { transform: translate(-2.6px, 1.5px); }
-.fig-link-l:hover, .fig-link-l:focus-visible, .ring-nav[data-active="l"] .fig-link-l { transform: translate(-2.6px, -1.5px); }
-.fig-link-t:hover, .fig-link-t:focus-visible, .ring-nav[data-active="t"] .fig-link-t { transform: translate(0, -3px); }
-.fig-link-r:hover, .fig-link-r:focus-visible, .ring-nav[data-active="r"] .fig-link-r { transform: translate(2.6px, -1.5px); }
-.fig-link-br:hover, .fig-link-br:focus-visible, .ring-nav[data-active="br"] .fig-link-br { transform: translate(2.6px, 1.5px); }
+/* Hover/Fokus: Figur hebt sich nach außen (3 Einheiten ≈ 7 % des Kopf-Radius 45), die anderen treten zurück.
+   Mit JS ist data-active (vom Skript gesetzt) die einzige Quelle für den Zeige-Zustand – so gewinnt ein sichtbarer
+   Tastaturfokus immer gegen eine ruhende Maus. Ohne JS hebt :hover die Figur direkt. Weich (--ease), kein Hüpfer. */
+.fig-link-bl:focus-visible, html:not(.js) .fig-link-bl:hover, .ring-nav[data-active="bl"] .fig-link-bl { transform: translate(-2.6px, 1.5px); }
+.fig-link-l:focus-visible, html:not(.js) .fig-link-l:hover, .ring-nav[data-active="l"] .fig-link-l { transform: translate(-2.6px, -1.5px); }
+.fig-link-t:focus-visible, html:not(.js) .fig-link-t:hover, .ring-nav[data-active="t"] .fig-link-t { transform: translate(0, -3px); }
+.fig-link-r:focus-visible, html:not(.js) .fig-link-r:hover, .ring-nav[data-active="r"] .fig-link-r { transform: translate(2.6px, -1.5px); }
+.fig-link-br:focus-visible, html:not(.js) .fig-link-br:hover, .ring-nav[data-active="br"] .fig-link-br { transform: translate(2.6px, 1.5px); }
 .ring-nav[data-active] .fig-link:not(.is-active) { opacity: .55; }
-.ring-nav[data-active] .fig-link:not(.is-active) .fig-focus { stroke: transparent; }
+/* ein sichtbarer Fokusring verschwindet nie – auch nicht, wenn die Maus gerade eine andere Figur berührt */
+.ring-nav[data-active] .fig-link:not(.is-active):not(:focus-visible) .fig-focus { stroke: transparent; }
 
 .ring-label {
   position: absolute; z-index: 2; cursor: pointer; white-space: nowrap;
   font-family: var(--font-head); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
-  transition: opacity .3s var(--ease), transform .45s var(--ease-pop);
+  transition: opacity .3s var(--ease), transform .4s var(--ease);
 }
 .ring-label-bl { color: var(--c-bl-deep); left: 0; top: calc(94% + 8px); }
 .ring-label-l  { color: var(--c-l-deep);  left: 0; bottom: calc(70.1% + 8px); }
 .ring-label-t  { color: var(--c-t-deep);  left: 50%; bottom: calc(94.6% + 8px); transform: translateX(-50%); }
 .ring-label-r  { color: var(--c-r-deep);  right: 0; bottom: calc(70.1% + 8px); text-align: right; }
 .ring-label-br { color: var(--c-br-deep); right: 0; top: calc(94% + 8px); text-align: right; }
-/* die Beschriftung wandert mit der gehobenen Figur nach außen (8 % der Ringbreite: Hub der Figur plus Fokusring; cqw mit px-Fallback) */
-.ring-nav[data-active="bl"] .ring-label-bl, .ring-nav[data-active="br"] .ring-label-br { transform: translateY(24px); transform: translateY(8cqw); }
-.ring-nav[data-active="l"] .ring-label-l, .ring-nav[data-active="r"] .ring-label-r { transform: translateY(-24px); transform: translateY(-8cqw); }
-.ring-nav[data-active="t"] .ring-label-t { transform: translate(-50%, -24px); transform: translate(-50%, -8cqw); }
-.ring-nav[data-active] .ring-label { opacity: .4; }
+/* die Beschriftung rückt mit der gehobenen Figur ein kleines Stück nach außen (4 % der Ringbreite ≈ Hub der Figur plus 4 px; cqw mit px-Fallback) */
+.ring-nav[data-active="bl"] .ring-label-bl, .ring-nav[data-active="br"] .ring-label-br { transform: translateY(12px); transform: translateY(4cqw); }
+.ring-nav[data-active="l"] .ring-label-l, .ring-nav[data-active="r"] .ring-label-r { transform: translateY(-12px); transform: translateY(-4cqw); }
+.ring-nav[data-active="t"] .ring-label-t { transform: translate(-50%, -12px); transform: translate(-50%, -4cqw); }
+/* bei sichtbarem Tastaturfokus weiter hinaus (8 %): Platz für den Fokusring um den Kopf. Eigene Regeln, damit ein Browser
+   ohne :has() nur diese verwirft; sie gelten auch ohne JS. */
+.ring-nav:has(.fig-link-bl:focus-visible) .ring-label-bl, .ring-nav:has(.fig-link-br:focus-visible) .ring-label-br { transform: translateY(24px); transform: translateY(8cqw); }
+.ring-nav:has(.fig-link-l:focus-visible) .ring-label-l, .ring-nav:has(.fig-link-r:focus-visible) .ring-label-r { transform: translateY(-24px); transform: translateY(-8cqw); }
+.ring-nav:has(.fig-link-t:focus-visible) .ring-label-t { transform: translate(-50%, -24px); transform: translate(-50%, -8cqw); }
+/* die anderen Namen treten zurück, bleiben aber lesbar (Grau auf der Scheibe ≈ 3,1:1) */
+.ring-nav[data-active] .ring-label { opacity: .65; }
 .ring-nav[data-active="bl"] .ring-label-bl, .ring-nav[data-active="l"] .ring-label-l, .ring-nav[data-active="t"] .ring-label-t,
 .ring-nav[data-active="r"] .ring-label-r, .ring-nav[data-active="br"] .ring-label-br { opacity: 1; }
 @media (min-width: 720px) { .ring-label { font-size: 17px; } }
@@ -373,8 +401,9 @@ svg { flex: none; }
    und farbig, die anderen treten zurück. Auf Touch-Geräten und ohne JS stehen sie immer in Farbe.
    Zum Vergleich lassen sie sich im Erklärkasten ausblenden (.labels-hidden) – dann erscheinen sie nur beim Zeigen. */
 @media (hover: hover) and (pointer: fine) {
-  html.js .ring-nav-hero .ring-label { color: var(--text-2); font-size: 15px; opacity: .8; transition: opacity .3s var(--ease), transform .45s var(--ease-pop), color .3s var(--ease); }
-  html.js .ring-nav-hero[data-active] .ring-label { opacity: .45; }
+  /* Deckkraft .9: Grau auf der Scheibe ≈ 5,5:1 (AA); zurücktretende Namen .65 ≈ 3,1:1 */
+  html.js .ring-nav-hero .ring-label { color: var(--text-2); font-size: 15px; opacity: .9; transition: opacity .3s var(--ease), transform .4s var(--ease), color .3s var(--ease); }
+  html.js .ring-nav-hero[data-active] .ring-label { opacity: .65; }
   html.js .ring-nav-hero.labels-hidden .ring-label { opacity: 0; }
   html.js .ring-nav-hero[data-active="bl"] .ring-label-bl { color: var(--c-bl-deep); } html.js .ring-nav-hero[data-active="l"] .ring-label-l { color: var(--c-l-deep); }
   html.js .ring-nav-hero[data-active="t"] .ring-label-t { color: var(--c-t-deep); } html.js .ring-nav-hero[data-active="r"] .ring-label-r { color: var(--c-r-deep); }
@@ -383,7 +412,7 @@ svg { flex: none; }
   html.js .ring-nav-hero[data-active="r"] .ring-label-r, html.js .ring-nav-hero[data-active="br"] .ring-label-br { opacity: 1; font-size: 17px; }
 }
 /* der Vergleichsschalter ist nur dort sinnvoll, wo Namen beim Zeigen erscheinen können */
-.exp-toggle { margin-top: 14px; min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.exp-toggle { margin-top: 14px; min-height: 44px; height: auto; max-width: 100%; padding: 10px 18px; font-size: 15px; white-space: normal; text-align: left; line-height: 1.3; }
 @media (hover: none), (pointer: coarse) { .exp-toggle { display: none; } }
 /* ruhiges Atmen des großen Rings (nur mit JS und ohne reduced-motion), Hover pausiert nicht – die Figur hebt sich zusätzlich */
 html.js .ring-nav-hero .ring-svg { animation: ring-breathe 12s ease-in-out 1.6s infinite; transform-origin: 50% 54%; }
@@ -392,7 +421,7 @@ html.js .ring-nav-hero .ring-svg { animation: ring-breathe 12s ease-in-out 1.6s 
 .ring-nav-menu .ring-label { font-size: 17px; }
 /* fill-mode backwards: nach der Einstiegsanimation gilt wieder das normale transform (Hub bei Hover/Fokus) */
 .site-header.is-open .ring-nav-menu .fig-link { transform-origin: 50px 50px; animation: fig-in .55s var(--ease-pop) backwards; animation-delay: calc(var(--i) * 60ms + 60ms); }
-.site-header.is-open .ring-nav-menu .ring-label { animation: label-in .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 180ms); }
+.site-header.is-open .ring-nav-menu .ring-label { animation: label-in .4s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms + 180ms); } /* backwards: danach gilt wieder die normale Deckkraft (Rücktritt beim Zeigen) */
 .ring-nav-menu .ring-label-bl { --i: 0; } .ring-nav-menu .ring-label-l { --i: 1; } .ring-nav-menu .ring-label-t { --i: 2; } .ring-nav-menu .ring-label-r { --i: 3; } .ring-nav-menu .ring-label-br { --i: 4; }
 
 /* ---------- Erklärkasten (Abschnitt, kein Overlay) ---------- */
@@ -406,6 +435,7 @@ html.js .ring-nav-hero .ring-svg { animation: ring-breathe 12s ease-in-out 1.6s 
 .exp-head .lead { margin-bottom: 0; }
 .exp-list { display: grid; gap: 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(29, 29, 27, .1); }
 @media (min-width: 900px) { .exp-list { grid-template-columns: repeat(3, 1fr); column-gap: 40px; } }
+.exp-item { min-width: 0; } /* der Vergleichsknopf darf die Spalte nicht weiten – er bricht um */
 .exp-item p { margin: 0; }
 .exp-item .h3 { margin-bottom: 10px; }
 .exp-num { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-head); font-size: 17px; font-weight: 800; }
@@ -495,7 +525,6 @@ html.js .timeline.has-curve::before { display: none; }
 .tl-item:nth-child(odd) .tl-dot { margin-left: 2px; }
 .tl-item:nth-child(even) .tl-dot { margin-left: 36px; }
 html:not(.js) .tl-item .tl-dot { margin-left: 19px; }
-.tl-dot-gradient { background: linear-gradient(135deg, var(--yellow), var(--orange)); }
 .tl-body { position: relative; }
 .tl-day { font-family: var(--font-head); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 /* zweiter Montag: Wiederholung typografisch, nicht über Deckkraft (Kontrast bleibt AA) */
@@ -581,6 +610,11 @@ html:not(.js) .tl-item .tl-dot { margin-left: 19px; }
 .pb-when { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-head); font-size: 15px; font-weight: 700; letter-spacing: .02em; color: var(--deep); font-variant-numeric: tabular-nums; margin-bottom: 10px; }
 .pb-title { display: block; font-family: var(--font-head); font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 10px; }
 .pb-desc { display: block; color: var(--text-2); line-height: 1.5; max-width: 38ch; }
+/* Sonderaktion (Trommeln) in Ink – laut Briefing keine Angebotsfarbe; Text hell */
+.pb-ink .pb-title { color: #fff; }
+.pb-ink .pb-desc { color: rgba(255, 255, 255, .82); }
+/* mehr Polster oben/links: die erste Zeile muss innerhalb der großen runden Ecke liegen (weißer Text auf Weiß wäre unsichtbar) */
+.pebble.pb-ink a { padding-top: 58px; padding-left: 62px; padding-right: 44px; }
 /* Pfeil im Fluss (nie über Text), rechts unten */
 .pb-arrow { position: static; flex: none; align-self: flex-end; margin-top: 22px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .7); color: var(--ink); transition: transform .4s var(--ease); }
 .pebble a:hover .pb-arrow { transform: translateX(4px); }
@@ -891,6 +925,9 @@ html.js .tl-curve path { transition: stroke-dashoffset 2.6s var(--ease); }
   .tl-time { background: none; padding: 0; }
   .kicker, .tl-day, .tl-desc, .text-2 { color: #000; }
   html.js .reveal { opacity: 1; transform: none; }
+  /* kein Einblenden im Druck: Engines, die den Startwert einfrieren, druckten sonst leere Einträge */
+  html.js .reveal, html.js .reveal-pop, html.js .tl-curve path { transition: none !important; }
+  .tl-body { transform: none !important; }
   /* der Ausdruck hängt mehrere Tage: kein „Heute“ */
   .today-label { display: none; }
   .tl-item.is-today .tl-day { color: inherit; }
