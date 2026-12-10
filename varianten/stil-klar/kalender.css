@@ -48,7 +48,7 @@ html.is-locked body { padding-right: var(--sbw, 0px); }
   background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--c-soft) 70%, transparent) 40px, var(--c-soft) 110px, color-mix(in srgb, var(--c-soft) 58%, transparent) 40%, color-mix(in srgb, var(--c-soft) 14%, transparent) 78%, transparent 100%); }
 .cal-page > .mark { left: max(var(--gutter), calc((100vw - var(--max)) / 2 + 20px)); }
 .cal { padding-top: calc(var(--mark-top) + var(--mark-size) * .7); }
-.page-head h1 { margin: calc(var(--mark-size) * .08) 0 0 calc(var(--mark-size) * 1.6); font: 400 calc(var(--mark-size) * .3)/1 var(--hand); white-space: nowrap; color: var(--c); opacity: .14; transform: rotate(-3deg); transform-origin: left center; }
+.page-head h1 { margin: calc(var(--mark-size) * .08) 0 0 calc(var(--mark-size) * 1.44); font: 400 calc(var(--mark-size) * .3)/1 var(--hand); white-space: nowrap; color: var(--c); opacity: .14; transform: rotate(-3deg); transform-origin: left center; }
 .page-head { margin-bottom: clamp(28px, 4vw, 48px); }
 @media (max-width: 760px) { .cal-page { --mark-top: 92px; --mark-size: 25vw; } .cal { padding-top: calc(var(--mark-top) + var(--mark-size) * .8); } }
 @media (max-width: 599.98px) { .period-main { font-size: 28px; } .period-sub { font-size: 24px; } }
