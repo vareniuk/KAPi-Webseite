@@ -1,0 +1,63 @@
+{
+ "Pflaume": {
+  "base": "#974391",
+  "pastel": "#ead9e9",
+  "pastel_soft": "#f6eef5",
+  "tint": "#d0aace",
+  "deep": "#974391",
+  "deep_on_pastel": "#91408b"
+ },
+ "Türkis": {
+  "base": "#31b4ab",
+  "pastel": "#d6f0ee",
+  "pastel_soft": "#ecf8f7",
+  "tint": "#a2ddd9",
+  "deep": "#23827b",
+  "deep_on_pastel": "#1f736d"
+ },
+ "Safran": {
+  "base": "#efb11f",
+  "pastel": "#fcefd2",
+  "pastel_soft": "#fef8eb",
+  "tint": "#f8dc9a",
+  "deep": "#926c13",
+  "deep_on_pastel": "#876412"
+ },
+ "Blau": {
+  "base": "#3178c8",
+  "pastel": "#d6e4f4",
+  "pastel_soft": "#ecf3fa",
+  "tint": "#a2c2e6",
+  "deep": "#3178c8",
+  "deep_on_pastel": "#2a66aa"
+ },
+ "Terracotta": {
+  "base": "#cc5a33",
+  "pastel": "#f5ded6",
+  "pastel_soft": "#faf0ed",
+  "tint": "#e8b5a3",
+  "deep": "#bc532f",
+  "deep_on_pastel": "#a04628"
+ },
+ "Grün": {
+  "base": "#6aa12f",
+  "pastel": "#e1ecd5",
+  "pastel_soft": "#f2f7ec",
+  "tint": "#bcd5a1",
+  "deep": "#537e25",
+  "deep_on_pastel": "#496f21"
+ },
+ "_ring": {
+  "BL": "#974391",
+  "L": "#31b4ab",
+  "T": "#efb11f",
+  "R": "#3178c8",
+  "BR": "#cc5a33"
+ },
+ "_neutral": {
+  "ink": "#1d1d1b",
+  "paper": "#ffffff",
+  "paper_warm": "#fbf9f6",
+  "grey": "#f5f5f7"
+ }
+}

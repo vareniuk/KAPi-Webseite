@@ -1,0 +1,32 @@
+# Farbvarianten für das Logo „Ring“
+
+Zehn Paletten für den Ring, sortiert nach dem Schnitt einer Jury aus drei Blickwinkeln (Markenstratege, Gestaltung, Praxis & Barrierefreiheit). Aufgabe: die zwei Rottöne unten (Pink `#c52866` und Rot `#e2231a`) auflösen und das Orange `#ef8f1e` oben ersetzen. Übersicht als Seite: `index.html` (im Browser öffnen, keine Abhängigkeiten außer `../../assets/fonts/fonts.css`).
+
+Jeder Ordner `NN-slug/` enthält alle Ring-SVGs in der Palette (`ring-mark.svg`, `ring-primary.svg`, `ring-kamin.svg`, `ring-primary-invers.svg`, `ring-kamin-invers.svg`, `ring-stacked.svg`) sowie `palette.json` mit den abgeleiteten Website-Farben je Rolle: `base`, `pastel` (80 % Weiß), `pastel_soft` (91 %), `tint` (55 %), `deep` (≥ 4,5:1 auf Weiß), `deep_on_pastel` (≥ 4,5:1 auf dem Pastell). Reihenfolge im Ring: BL unten links, L links, T oben, R rechts, BR unten rechts; die sechste Farbe ist nur für das Angebots-/Kalendersystem.
+
+Prüfwerte: ΔE = kleinster ΔE2000-Abstand zweier Ringfarben (Schwelle 18), Farbton = kleinster Farbtonabstand (Schwelle 25°), Deut./Prot. = kleinster ΔE bei simulierter Deuteranopie/Protanopie (Original 6,3 / 7,7; unter 5 gilt als praktisch identisch). Alle zehn bestehen das Prüfskript.
+
+Kategorien (Eyebrow je Variante): 4 × nah am Original, 2 × Orange-Alternative, 4 × mutige Neuordnung. i-Punkt-Regel: Der Punkt der Wortmarke „KAPi“ und der Mittelpunkt in „KaM·in“ tragen die Farbe der Figur unten rechts; liegt diese auf Weiß unter 3:1, nehmen sie die Farbe oben (Varianten 08 und 10). Variante 10 „Koralle oben“ ist nachnominiert (ersetzt „Petrol und Honig“, das sich von Variante 02 nur in Nuancen unterschied); ihre sechste Farbe wurde gegenüber dem Designer-Vorschlag von Petrol auf das heutige Pink getauscht (Protanopie über sechs Farben 8,6 statt 3,3).
+
+| Rang | Name (Ordner) | Ring BL · L · T · R · BR | Sechste | Kurzbegründung | Jury-Schnitt | Prüfwerte |
+|---|---|---|---|---|---|---|
+| 1 | **Beere, Amber, warmes Rot** (`01-beere-amber`) | `#9a4696` `#6aa12f` `#e0a100` `#0a93d6` `#d93a2b` | `#1a9e8f` (Petrol) | Pink wird zu einer klaren Beere, das Rot eine Spur wärmer und weniger Signal – die Tür hat jetzt zwei deutlich verschiedene Flanken. | 7,8 | ΔE 30,9, Farbton 38°, Deut./Prot. 6,1/7,8 (wie Original), min. Kontrast Weiß 2,3:1 |
+| 2 | **Terracotta und Salbei** (`02-terracotta-und-salbei`) | `#7b4a9c` `#5f9f6c` `#e3ab1e` `#1f82a8` `#c9552e` | `#b3397a` (Beere) | Mediterrane Marktplatz-Palette: Terracotta, Salbei, Honig und ein tieferes Petrolblau, dazu Pflaume unten links. | 7,5 | ΔE 32,1, Farbton 28°, Deut./Prot. 9,2/8,4 (teils besser als Original), min. Kontrast Weiß 2,1:1 |
+| 3 | **Türkis und Safran** (`03-tuerkis-safran`) | `#974391` `#31b4ab` `#efb11f` `#3178c8` `#cc5a33` | `#6aa12f` (Grün) | Mediterran-frisch: Türkis und Blau nebeneinander wie Meer und Himmel, Safran oben als Sonne, Terracotta als einzige rote Erde, Pflaume statt Pink. | 7,5 | ΔE 32,7, Farbton 27°, Deut./Prot. 11,0/12,8 (deutlich besser als Original), min. Kontrast Weiß 1,9:1, ohne Warnung |
+| 4 | **Pink bleibt, Petrol statt Rot** (`04-pink-safran-petrol`) | `#c52866` `#6aa12f` `#e8a51c` `#0a93d6` `#1a9e8f` | `#7a4fb0` (Violett) | Das vertraute Pink bleibt, dafür weicht das Rot einem ruhigen Petrol – kein zweites Rot mehr, die rechte Seite wird kühl und gelassen. | 7,0 | ΔE 24,4, Farbton 26°, Deut./Prot. 10,4/8,0 (teils besser als Original), min. Kontrast Weiß 2,1:1 |
+| 5 | **Pink bleibt, Violett statt Rot** (`05-pink-amber-violett`) | `#c52866` `#6aa12f` `#e0a100` `#0a93d6` `#7a4fb0` | `#1a9e8f` (Petrol) | Das Pink bleibt als Erkennungsfarbe, das Rot wird zu Violett – die Tür wird von Pink und Violett gerahmt, zwei Farben derselben Temperatur, aber klar verschieden. | 7,0 | ΔE 24,3, Farbton 46°, Deut./Prot. 11,5/8,0 (teils besser als Original), min. Kontrast Weiß 2,3:1 |
+| 6 | **Gleichmäßiges Spektrum** (`06-spektrum`) | `#8e6ac7` `#419547` `#e0af3b` `#008cba` `#c5586a` | `#1aa5a0` (Türkis) | Im OKLCH-Farbraum konstruiert: alle fünf mit derselben Sättigung, vier Töne gleich hell, nur das Gold oben heller. | 7,0 | ΔE 26,6, Farbton 52°, Deut./Prot. 10,7/12,7 (deutlich besser als Original), min. Kontrast Weiß 2,0:1, ohne Warnung |
+| 7 | **Nordisch klar** (`07-nordisch-klar`) | `#c3466f` `#4e9a72` `#e8b43a` `#3f7fc0` `#7a5fb5` | `#c9602f` (Terracotta) | Leicht gedämpfte, klare Töne wie skandinavisches Holzspielzeug: Himbeer bleibt das einzige Rot, Lavendel ersetzt den zweiten Rotton unten rechts, Honig das Orange. | 6,8 | ΔE 20,1, Farbton 49°, Deut./Prot. 9,6/6,7 (Deuteranopie besser, Protanopie etwas schwächer als Original), min. Kontrast Weiß 1,9:1 |
+| 8 | **Beere oben** (`08-beere-oben`) | `#1b8a8a` `#6aa12f` `#9a3c94` `#2a73c9` `#e2a51d` | `#c9552e` (Terracotta) | Mutige Neuordnung: Die Beere wandert als Hauptfarbe nach oben, unten flankieren Petrol und Amber die Tür. | 6,7 | ΔE 27,2, Farbton 32°, Deut./Prot. 9,3/11,2 (besser als Original), min. Kontrast Weiß 2,2:1 |
+| 9 | **Petrol, Apricot, Rot** (`09-petrol-apricot`) | `#1a9e8f` `#6aa12f` `#f1a94f` `#0a93d6` `#e2231a` | `#9a4696` (Beere) | Pink wird zu Petrol, das Rot bleibt unverändert – die beiden Türflanken sind maximal verschieden. | 6,3 | ΔE 24,4, Farbton 26°, Deut./Prot. 9,3/10,9 (besser als Original), min. Kontrast Weiß 2,0:1 |
+| 10 | **Koralle oben** (`10-koralle-oben`) | `#6f4aa8` `#5fa133` `#d94f33` `#0a93d6` `#f2c233` | `#c52866` (Pink) | Koralle ersetzt Orange und Rot in einem Zug und wandert nach oben; unten flankieren Pflaume und Honiggelb die Tür – zwei deutlich verschiedene, warme Nachbarn statt zweier Roter. | 6,2 | ΔE 31,0, Farbton 35°, Deut./Prot. 10,3/8,6 (teils besser als Original), min. Kontrast Weiß 1,7:1 |
+
+## Empfehlung der Jury
+
+1. **Beere, Amber, warmes Rot** (7,8) – kleinster Eingriff, größte Wiedererkennung; Farbfehlsichtigkeit wie im Original.
+2. **Terracotta und Salbei** (7,5) – die ruhigste, erwachsenste Richtung; druckt sauber.
+3. **Türkis und Safran** (7,5) – beste Prüfwerte ohne Warnung; Türkis neben Blau ist Geschmacksfrage.
+
+Favoriten je Blickwinkel: Markenstratege – Beere/Amber, Pink bleibt/Petrol statt Rot (und die nicht finalisierte Schwester „Nordisch warm“ von Terracotta und Salbei); Gestaltung – Beere/Amber, Gleichmäßiges Spektrum, Terracotta und Salbei; Praxis – Türkis und Safran, Beere oben, Petrol/Apricot/Rot.
+
+Nach der Wahl: fünf Ringfarben plus sechste Farbe in `branding/palette.json` und die CSS-Variablen der Website eintragen; Pastelle und Textfarben folgen aus `palette.json` der gewählten Variante.

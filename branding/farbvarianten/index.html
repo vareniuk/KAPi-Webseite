@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farbvarianten für den Ring</title>
+<meta name="description" content="Zehn Farbpaletten für das KAPi-Logo „Ring“: zwei Rottöne auflösen, das Orange ersetzen. Mit Mini-Website-Streifen, Prüfwerten und Jury-Bewertung.">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #ffffff; --paper-warm: #fbf9f6; --ink: #1d1d1b; --ink-soft: #4a4a47; --muted: #6b6a64;
+    --hair: rgba(29,29,27,.12); --hair-strong: rgba(29,29,27,.22);
+    --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-head: Manrope, Inter, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --gutter: clamp(16px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .93em; letter-spacing: .02em; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; margin: 0; }
+  .eyebrow { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .wrap { padding-left: var(--gutter); padding-right: var(--gutter); max-width: 1440px; margin: 0 auto; }
+
+  /* Kopf */
+  .top { padding: clamp(40px, 7vw, 96px) 0 clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--hair); }
+  .top-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .top h1 { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 14ch; }
+  .top h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .top .lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--ink-soft); max-width: 58ch; margin: 24px 0 0; }
+  .top .lead strong { font-weight: 600; color: var(--ink); }
+  .top .lead-2 { font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 66ch; margin: 18px 0 0; }
+  .top .lead-2 strong { font-weight: 600; color: var(--ink); }
+  .original figure { margin: 0; }
+  .original img { width: min(100%, 360px); }
+  .original figcaption { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+  .original .dots { display: flex; gap: 6px; margin-top: 10px; }
+  .original .dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+
+  /* Schnellvergleich */
+  .quick { padding: clamp(32px, 5vw, 64px) 0; border-bottom: 1px solid var(--hair); }
+  .quick ul { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); margin-top: 20px; }
+  .quick li, .quick a { min-width: 0; }
+  .quick a { text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; text-align: center; }
+  .quick img { width: 100%; max-width: 110px; transition: transform .25s ease; }
+  .quick a:hover img { transform: translateY(-3px); }
+  .q-num { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+  .q-name { font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); text-wrap: balance; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: anywhere; }
+
+  /* Variante */
+  .variant { padding: clamp(40px, 6vw, 88px) 0; border-bottom: 1px solid var(--hair); }
+  .v-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(24px, 4vw, 48px); }
+  .v-num { font-family: var(--font-head); font-weight: 800; font-size: clamp(3.6rem, 9vw, 8rem); line-height: .85; letter-spacing: -.05em; color: var(--ink); white-space: nowrap; }
+  .v-num::after { content: ""; display: inline-block; width: .15em; height: .15em; margin-left: .06em; border-radius: 50%; background: var(--v-accent); }
+  .v-title h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+  .v-score { margin: 0; text-align: right; }
+  .v-score b { display: block; font-family: var(--font-head); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.03em; }
+  .v-score span { display: block; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+  .v-logos { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); }
+  .v-logos figure { margin: 0; display: grid; align-content: center; justify-items: center; gap: 18px; border: 1px solid var(--hair); border-radius: 6px; padding: clamp(24px, 4vw, 56px) clamp(20px, 3vw, 48px); min-height: 220px; }
+  .v-logos figcaption { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+  .on-white img { width: min(100%, 640px); }
+  .v-side { display: grid; grid-template-rows: 1fr 1fr; gap: inherit; }
+  .on-paper { background: var(--paper-warm); }
+  .on-paper img { width: 96px; }
+  .on-ink { background: var(--ink); border-color: var(--ink) !important; }
+  .on-ink img { width: min(100%, 260px); }
+  .on-ink figcaption { color: rgba(255,255,255,.6); }
+
+  .v-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(24px, 3vw, 40px); }
+  .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .swatches li { display: grid; gap: 4px; font-size: 13px; line-height: 1.3; min-width: 0; }
+  .swatches i { display: block; height: 64px; border-radius: 4px; margin-bottom: 6px; }
+  .swatches b { font-weight: 600; }
+  .swatches span { color: var(--muted); }
+  .swatches code { color: var(--ink-soft); }
+  .pastels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-radius: 4px; overflow: hidden; }
+  .pastels li { padding: 14px 10px; font-size: 13px; line-height: 1.3; display: grid; gap: 2px; min-width: 0; }
+  .pastels b { font-weight: 600; }
+
+  /* Mini-Website */
+  .mini { margin: 22px 0 0; border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; background: #fff; font-size: 13px; }
+  .mini-stage { background: var(--m-hero); padding: 10px 10px 0; }
+  .mini-nav { display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 14px; border-radius: 999px; background: rgba(255,255,255,.84); box-shadow: 0 0 0 1px var(--hair); }
+  .mini-brand img { height: 24px; width: auto; }
+  .mini-links { display: flex; gap: 14px; margin-left: auto; color: var(--ink-soft); font-weight: 500; }
+  .mini-cta { background: var(--m-cta); color: var(--m-cta-ink); font-weight: 600; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+  .mini-hero { padding: clamp(22px, 3vw, 36px) 14px clamp(22px, 3vw, 34px); color: var(--ink); }
+  .mini-kicker { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--m-hero-ink); }
+  .mini-h1 { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.03em; line-height: 1; }
+  .mini-h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--m-hero-ink); }
+  .mini-lead { margin: 12px 0 0; max-width: 42ch; color: var(--ink-soft); font-size: 13.5px; }
+  .mini-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px 16px; }
+  .mini-chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--chip-bg); color: var(--chip-ink); padding: 7px 12px 7px 9px; border-radius: 999px; font-size: 12.5px; }
+  .mini-chips i { width: 9px; height: 9px; border-radius: 50%; background: var(--chip-dot); flex: none; }
+  .mini-chips b { font-weight: 600; }
+  .mini-chips span::before { content: "·"; margin-right: 6px; }
+
+  .v-text .rationale { margin: 0; font-size: clamp(1rem, 1.3vw, 1.15rem); color: var(--ink-soft); }
+  .v-text .hinweis { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+  .v-text .pruef { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--ink-soft); }
+  .jury { margin-top: 16px; font-size: 13.5px; color: var(--ink-soft); }
+  .jury summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .jury summary::-webkit-details-marker { display: none; }
+  .jury summary::before { content: "+"; font-family: var(--font-head); width: 18px; height: 18px; border: 1px solid var(--hair-strong); border-radius: 50%; display: inline-grid; place-items: center; font-size: 13px; line-height: 1; }
+  .jury[open] summary::before { content: "–"; }
+  .jury ul { margin-top: 12px; display: grid; gap: 10px; }
+  .jury li { padding-left: 14px; border-left: 2px solid var(--hair); }
+  .files { margin: 20px 0 0; font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .files a { color: var(--ink-soft); text-decoration-color: var(--hair-strong); }
+
+  /* Abschluss */
+  .outro { padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 7vw, 104px); }
+  .outro h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); max-width: 20ch; }
+  .outro h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .top3 { display: grid; gap: 0; margin-top: clamp(24px, 4vw, 48px); border-top: 1px solid var(--hair); }
+  .top3 li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: start; padding: 28px 0; border-bottom: 1px solid var(--hair); }
+  .top3 img { width: 92px; }
+  .top3 h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .top3 h3 a { text-decoration: none; }
+  .top3 h3 a:hover { text-decoration: underline; text-decoration-color: var(--hair-strong); }
+  .top3 p { margin: 0; color: var(--ink-soft); max-width: 70ch; }
+  .outro .note { margin-top: 32px; max-width: 70ch; color: var(--ink-soft); }
+  .outro .note + .note { margin-top: 12px; }
+  footer { padding: 24px 0 48px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 1000px) {
+    .quick ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 12px; }
+    .v-body { grid-template-columns: 1fr; }
+    .v-logos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .top-grid { grid-template-columns: 1fr; align-items: start; }
+    .quick ul { gap: 16px 8px; }
+    .q-name { font-size: 12px; }
+    .v-head { grid-template-columns: auto minmax(0, 1fr); }
+    .v-score { grid-column: 2; text-align: left; }
+    .v-logos { grid-template-columns: 1fr; }
+    .v-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+    .v-logos figure { min-height: 150px; }
+    .on-paper img { width: 72px; }
+    .swatches, .pastels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mini-links { display: none; }
+    .mini-cta { margin-left: auto; }
+    .top3 li { grid-template-columns: 64px minmax(0, 1fr); }
+    .top3 img { width: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .quick img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-grid">
+    <div>
+      <p class="eyebrow">KAPi · Logo „Ring“ · Dezember 2026</p>
+      <h1>Farbvarianten <em>für den Ring</em></h1>
+      <p class="lead">Zwei Dinge sollen sich ändern: Die <strong>zwei Rottöne</strong> unten (Pink und Rot flankieren die Tür) werden zu zwei klar verschiedenen Farben, und das <strong>Orange</strong> oben weicht einer ruhigeren Farbe. Grün und Blau bleiben, wo immer es geht. Zehn Richtungen, sortiert nach dem Schnitt einer Jury aus drei Blickwinkeln – Marke, Gestaltung, Praxis.</p>
+      <p class="lead-2">Vier Finalisten bleiben <strong>nah am Original</strong> (Grün und Blau unverändert), zwei setzen den Schwerpunkt auf die <strong>Orange-Alternative</strong>, vier ordnen den Ring <strong>mutig neu</strong>. Oben steht meist Amber, Safran oder Honig: Ein warmes Gelb war in der Jury die klarste Antwort auf das grelle Orange – 08 (Beere), 09 (Apricot) und 10 (Koralle) zeigen bewusst andere Köpfe. Der i-Punkt der Wortmarke übernimmt die Farbe der Figur unten rechts; ist sie auf Weiß zu hell für den Punkt (unter 3:1), nimmt er die Farbe oben (08 und 10).</p>
+    </div>
+    <div class="original">
+      <figure>
+        <img src="../../assets/logo/ring-primary.svg" alt="Heutiges KAPi-Logo mit Pink, Grün, Orange, Blau und Rot" width="263" height="82">
+        <figcaption>Original zum Vergleich: Pink <code>#c52866</code>, Grün <code>#6aa12f</code>, Orange <code>#ef8f1e</code>, Blau <code>#0a93d6</code>, Rot <code>#e2231a</code></figcaption>
+        <div class="dots" aria-hidden="true"><i style="background:#c52866"></i><i style="background:#6aa12f"></i><i style="background:#ef8f1e"></i><i style="background:#0a93d6"></i><i style="background:#e2231a"></i></div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="quick">
+  <div class="wrap">
+    <p class="eyebrow">Schnellvergleich · Reihenfolge nach Jury-Schnitt</p>
+    <ul><li><a href="#v01"><img src="01-beere-amber/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">01</span><span class="q-name">Beere, Amber, warmes Rot</span></a></li><li><a href="#v02"><img src="02-terracotta-und-salbei/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">02</span><span class="q-name">Terra&shy;cotta und Salbei</span></a></li><li><a href="#v03"><img src="03-tuerkis-safran/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">03</span><span class="q-name">Türkis und Safran</span></a></li><li><a href="#v04"><img src="04-pink-safran-petrol/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">04</span><span class="q-name">Pink bleibt, Petrol statt Rot</span></a></li><li><a href="#v05"><img src="05-pink-amber-violett/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">05</span><span class="q-name">Pink bleibt, Violett statt Rot</span></a></li><li><a href="#v06"><img src="06-spektrum/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">06</span><span class="q-name">Gleich&shy;mäßiges Spektrum</span></a></li><li><a href="#v07"><img src="07-nordisch-klar/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">07</span><span class="q-name">Nordisch klar</span></a></li><li><a href="#v08"><img src="08-beere-oben/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">08</span><span class="q-name">Beere oben</span></a></li><li><a href="#v09"><img src="09-petrol-apricot/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">09</span><span class="q-name">Petrol, Apricot, Rot</span></a></li><li><a href="#v10"><img src="10-koralle-oben/ring-mark.svg" alt="" width="92" height="92"><span class="q-num">10</span><span class="q-name">Koralle oben</span></a></li></ul>
+  </div>
+</section>
+
+<main class="wrap">
+
+<section class="variant" id="v01" style="--v-accent:#e0a100">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">01</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 1 · nah am Original</p>
+      <h2>Beere, Amber, warmes Rot</h2>
+    </div>
+    <p class="v-score"><b>7,8</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="01-beere-amber/ring-primary.svg" alt="KAPi-Logo in der Variante Beere, Amber, warmes Rot" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="01-beere-amber/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="01-beere-amber/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#9a4696"></i><b>Beere</b><span>unten links</span><code>#9a4696</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>links</span><code>#6aa12f</code></li>
+<li><i style="background:#e0a100"></i><b>Amber</b><span>oben</span><code>#e0a100</code></li>
+<li><i style="background:#0a93d6"></i><b>Blau</b><span>rechts</span><code>#0a93d6</code></li>
+<li><i style="background:#d93a2b"></i><b>Rot</b><span>unten rechts</span><code>#d93a2b</code></li>
+<li><i style="background:#1a9e8f"></i><b>Petrol</b><span>sechste Farbe</span><code>#1a9e8f</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#ebdaea;color:#944390"><b>Beere</b><code>#ebdaea</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li>
+<li style="background:#f9eccc;color:#896300"><b>Amber</b><code>#f9eccc</code></li>
+<li style="background:#cee9f7;color:#076a9a"><b>Blau</b><code>#cee9f7</code></li>
+<li style="background:#f7d8d5;color:#b12f23"><b>Rot</b><code>#f7d8d5</code></li>
+<li style="background:#d1ece9;color:#137267"><b>Petrol</b><code>#d1ece9</code></li></ul>
+      <figure class="mini" style="--m-hero:#f9eccc;--m-hero-soft:#fcf7e8;--m-hero-ink:#896300;--m-cta:#087db6;--m-cta-ink:#ffffff;--m-accent:#e0a100" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="01-beere-amber/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#ebdaea;--chip-ink:#944390;--chip-dot:#9a4696"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f7d8d5;--chip-ink:#b12f23;--chip-dot:#d93a2b"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Pink wird zu einer klaren Beere, das Rot eine Spur wärmer und weniger Signal – die Tür hat jetzt zwei deutlich verschiedene Flanken. Oben steht statt Orange ein goldenes Amber, das wie Lampenlicht wirkt. Grün und Blau bleiben, der Verein erkennt sich sofort wieder. Schwäche: Amber und Rot bleiben für Rot-Grün-Fehlsichtige so schwach unterscheidbar wie im Original.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 30,9, Farbton ≥ 38°) · Farbfehlsichtigkeit: wie Original (ΔE 6,1 / 7,8) · hellste Farbe auf Weiß 2,3:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Kleinster Eingriff, größte Wiedererkennung: Beere und warmes Rot sind klar zwei Farben, Amber ersetzt das Warn-Orange glaubwürdig. Bleibt durch das Rot etwas signalhaft, wenig Zugewinn an Hochwertigkeit.</li><li>Gestaltung: Kleinster Eingriff mit großer Wirkung: Tür jetzt Beere/Rot, Amber-Kopf leuchtet wie Lampenlicht. Links/rechts ausgewogen, invers sauber. Einzige Schwäche: das Rot bleibt die lauteste Figur.</li><li>Praxis &amp; Barrierefreiheit: Ring 6,1/7,8 wie Original (Amber–Rot), Pastelle 7,4 gut, minimaler Kontrast auf Weiß 2,27, Druck unkritisch. Sechste Petrol passt.</li></ul></details>
+      <p class="files">Dateien: <a href="01-beere-amber/ring-primary.svg">ring-primary.svg</a> · <a href="01-beere-amber/ring-mark.svg">ring-mark.svg</a> · <a href="01-beere-amber/ring-kamin.svg">ring-kamin.svg</a> · <a href="01-beere-amber/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="01-beere-amber/ring-stacked.svg">ring-stacked.svg</a> · <a href="01-beere-amber/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v02" style="--v-accent:#e3ab1e">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">02</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 2 · Orange-Alternative</p>
+      <h2>Terracotta und Salbei</h2>
+    </div>
+    <p class="v-score"><b>7,5</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="02-terracotta-und-salbei/ring-primary.svg" alt="KAPi-Logo in der Variante Terracotta und Salbei" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="02-terracotta-und-salbei/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="02-terracotta-und-salbei/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#7b4a9c"></i><b>Pflaume</b><span>unten links</span><code>#7b4a9c</code></li>
+<li><i style="background:#5f9f6c"></i><b>Salbei</b><span>links</span><code>#5f9f6c</code></li>
+<li><i style="background:#e3ab1e"></i><b>Honig</b><span>oben</span><code>#e3ab1e</code></li>
+<li><i style="background:#1f82a8"></i><b>Petrolblau</b><span>rechts</span><code>#1f82a8</code></li>
+<li><i style="background:#c9552e"></i><b>Terracotta</b><span>unten rechts</span><code>#c9552e</code></li>
+<li><i style="background:#b3397a"></i><b>Beere</b><span>sechste Farbe</span><code>#b3397a</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#e5dbeb;color:#7b4a9c"><b>Pflaume</b><code>#e5dbeb</code></li>
+<li style="background:#dfece2;color:#45734e"><b>Salbei</b><code>#dfece2</code></li>
+<li style="background:#f9eed2;color:#866512"><b>Honig</b><code>#f9eed2</code></li>
+<li style="background:#d2e6ee;color:#196a89"><b>Petrolblau</b><code>#d2e6ee</code></li>
+<li style="background:#f4ddd5;color:#a44526"><b>Terracotta</b><code>#f4ddd5</code></li>
+<li style="background:#f0d7e4;color:#a53570"><b>Beere</b><code>#f0d7e4</code></li></ul>
+      <figure class="mini" style="--m-hero:#f9eed2;--m-hero-soft:#fcf7eb;--m-hero-ink:#866512;--m-cta:#1e7da1;--m-cta-ink:#ffffff;--m-accent:#e3ab1e" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="02-terracotta-und-salbei/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#dfece2;--chip-ink:#45734e;--chip-dot:#5f9f6c"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f0d7e4;--chip-ink:#a53570;--chip-dot:#b3397a"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f4ddd5;--chip-ink:#a44526;--chip-dot:#c9552e"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Mediterrane Marktplatz-Palette: Terracotta, Salbei, Honig und ein tieferes Petrolblau, dazu Pflaume unten links. Weniger Signal, mehr Dorfplatz im Spätsommer – warm, erdig und trotzdem klar, weil keine Farbe ins Beige kippt. Grün und Blau sind noch da, aber gedämpft; passt zu einem Treff, der Ruhe und Qualität ausstrahlen will.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 32,1, Farbton ≥ 28°) · Farbfehlsichtigkeit: teils besser als Original (ΔE 9,2 / 8,4) · hellste Farbe auf Weiß 2,1:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Mediterran, sehr erwachsen, ruhig – gleiche Idee wie „Nordisch warm“, nur gedämpfter (Petrolblau, Pflaume). Verliert dadurch Lebendigkeit und das klare KAPi-Blau.</li><li>Gestaltung: Konsequenteste Familie der erdigen Richtung: eine Sättigungsklasse, Tür Pflaume/Terracotta klar, Honig-Kopf warm. Unten etwas schwer, Pastelle sauber. Invers mit Terracotta-i-Punkt elegant.</li><li>Praxis &amp; Barrierefreiheit: 9,2/8,4 besser als Original, Erdtöne drucken sauber in CMYK. Sechste Beere nur ΔE 16 zur Pflaume, Pastelle 5,3 knapp.</li></ul></details>
+      <p class="files">Dateien: <a href="02-terracotta-und-salbei/ring-primary.svg">ring-primary.svg</a> · <a href="02-terracotta-und-salbei/ring-mark.svg">ring-mark.svg</a> · <a href="02-terracotta-und-salbei/ring-kamin.svg">ring-kamin.svg</a> · <a href="02-terracotta-und-salbei/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="02-terracotta-und-salbei/ring-stacked.svg">ring-stacked.svg</a> · <a href="02-terracotta-und-salbei/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v03" style="--v-accent:#efb11f">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">03</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 3 · mutige Neuordnung</p>
+      <h2>Türkis und Safran</h2>
+    </div>
+    <p class="v-score"><b>7,5</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="03-tuerkis-safran/ring-primary.svg" alt="KAPi-Logo in der Variante Türkis und Safran" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="03-tuerkis-safran/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="03-tuerkis-safran/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#974391"></i><b>Pflaume</b><span>unten links</span><code>#974391</code></li>
+<li><i style="background:#31b4ab"></i><b>Türkis</b><span>links</span><code>#31b4ab</code></li>
+<li><i style="background:#efb11f"></i><b>Safran</b><span>oben</span><code>#efb11f</code></li>
+<li><i style="background:#3178c8"></i><b>Blau</b><span>rechts</span><code>#3178c8</code></li>
+<li><i style="background:#cc5a33"></i><b>Terracotta</b><span>unten rechts</span><code>#cc5a33</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>sechste Farbe</span><code>#6aa12f</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#ead9e9;color:#91408b"><b>Pflaume</b><code>#ead9e9</code></li>
+<li style="background:#d6f0ee;color:#1f736d"><b>Türkis</b><code>#d6f0ee</code></li>
+<li style="background:#fcefd2;color:#876412"><b>Safran</b><code>#fcefd2</code></li>
+<li style="background:#d6e4f4;color:#2a66aa"><b>Blau</b><code>#d6e4f4</code></li>
+<li style="background:#f5ded6;color:#a04628"><b>Terracotta</b><code>#f5ded6</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li></ul>
+      <figure class="mini" style="--m-hero:#fcefd2;--m-hero-soft:#fef8eb;--m-hero-ink:#876412;--m-cta:#3178c8;--m-cta-ink:#ffffff;--m-accent:#efb11f" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="03-tuerkis-safran/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#ead9e9;--chip-ink:#91408b;--chip-dot:#974391"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f5ded6;--chip-ink:#a04628;--chip-dot:#cc5a33"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Mediterran-frisch: Türkis und Blau nebeneinander wie Meer und Himmel, Safran oben als Sonne, Terracotta als einzige rote Erde, Pflaume statt Pink. Trotz zweier kühler Töne warm, weil drei warme dagegenstehen. Beste Prüfwerte des Feldes ohne jede Warnung. Das heutige Grün wandert als sechste Farbe ins Angebotssystem.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 32,7, Farbton ≥ 27°) · Farbfehlsichtigkeit: deutlich besser als Original (ΔE 11,0 / 12,8) · hellste Farbe auf Weiß 1,9:1 · ohne Warnung</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Türkis neben Blau wirkt wie Reisebüro oder Strandbar – frisch, aber ortsfremd für Kappelrodeck. Das KAPi-Grün verschwindet aus dem Ring. Beste Prüfwerte, mittlere Markenpassung.</li><li>Gestaltung: Frisch und mediterran, Tür Pflaume/Terracotta ausgewogen, enge Sättigungsfamilie. Helles Türkis neben hellem Safran macht die linke obere Ecke leuchtender als den Rest. Wortmarke elegant.</li><li>Praxis &amp; Barrierefreiheit: Bestwerte: Ring 11,0/12,8 ohne Warnung, sechs Farben 9,7/12,8, Pastelle 9,5. Einzige Einschränkung: Safran 1,91 nur als Fläche; Türkis druckt leicht stumpfer.</li></ul></details>
+      <p class="files">Dateien: <a href="03-tuerkis-safran/ring-primary.svg">ring-primary.svg</a> · <a href="03-tuerkis-safran/ring-mark.svg">ring-mark.svg</a> · <a href="03-tuerkis-safran/ring-kamin.svg">ring-kamin.svg</a> · <a href="03-tuerkis-safran/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="03-tuerkis-safran/ring-stacked.svg">ring-stacked.svg</a> · <a href="03-tuerkis-safran/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v04" style="--v-accent:#e8a51c">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">04</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 4 · nah am Original</p>
+      <h2>Pink bleibt, Petrol statt Rot</h2>
+    </div>
+    <p class="v-score"><b>7,0</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="04-pink-safran-petrol/ring-primary.svg" alt="KAPi-Logo in der Variante Pink bleibt, Petrol statt Rot" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="04-pink-safran-petrol/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="04-pink-safran-petrol/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#c52866"></i><b>Pink</b><span>unten links</span><code>#c52866</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>links</span><code>#6aa12f</code></li>
+<li><i style="background:#e8a51c"></i><b>Safran</b><span>oben</span><code>#e8a51c</code></li>
+<li><i style="background:#0a93d6"></i><b>Blau</b><span>rechts</span><code>#0a93d6</code></li>
+<li><i style="background:#1a9e8f"></i><b>Petrol</b><span>unten rechts</span><code>#1a9e8f</code></li>
+<li><i style="background:#7a4fb0"></i><b>Violett</b><span>sechste Farbe</span><code>#7a4fb0</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#f3d4e0;color:#b6255e"><b>Pink</b><code>#f3d4e0</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li>
+<li style="background:#faedd2;color:#8e6511"><b>Safran</b><code>#faedd2</code></li>
+<li style="background:#cee9f7;color:#076a9a"><b>Blau</b><code>#cee9f7</code></li>
+<li style="background:#d1ece9;color:#137267"><b>Petrol</b><code>#d1ece9</code></li>
+<li style="background:#e4dcef;color:#754ca9"><b>Violett</b><code>#e4dcef</code></li></ul>
+      <figure class="mini" style="--m-hero:#faedd2;--m-hero-soft:#fdf7eb;--m-hero-ink:#8e6511;--m-cta:#087db6;--m-cta-ink:#ffffff;--m-accent:#e8a51c" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="04-pink-safran-petrol/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f3d4e0;--chip-ink:#b6255e;--chip-dot:#c52866"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#d1ece9;--chip-ink:#137267;--chip-dot:#1a9e8f"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Das vertraute Pink bleibt, dafür weicht das Rot einem ruhigen Petrol – kein zweites Rot mehr, die rechte Seite wird kühl und gelassen. Oben ersetzt ein weiches Safran das Orange. Wirkt erwachsen und etwas skandinavisch, ohne die KAPi-Herkunft zu verlieren; Farbfehlsichtigkeit deutlich besser als im Original.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 24,4, Farbton ≥ 26°) · Farbfehlsichtigkeit: teils besser als Original (ΔE 10,4 / 8,0) · hellste Farbe auf Weiß 2,1:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Pink bleibt als Erkennungsfarbe, Petrol löst das Rot-Problem eindeutig, Safran ist warm statt grell. Rechte Seite Blau–Petrol wirkt kühl, i-Punkt verliert Wärme. Solide, erwachsen, skandinavisch.</li><li>Gestaltung: Pink links laut, Petrol rechts leise – die Tür kippt im Gewicht. Safran-Kopf und obere Hälfte stimmig, invers angenehm; der Petrol-i-Punkt wirkt weniger prägnant als Rot.</li><li>Praxis &amp; Barrierefreiheit: Ring stark (10,4/8,0), aber sechste Violett kollidiert mit Petrol bei Protanopie (ΔE 4,5) – Kalenderfarben dann nicht unterscheidbar. Sechste tauschen, dann deutlich besser.</li></ul></details>
+      <p class="files">Dateien: <a href="04-pink-safran-petrol/ring-primary.svg">ring-primary.svg</a> · <a href="04-pink-safran-petrol/ring-mark.svg">ring-mark.svg</a> · <a href="04-pink-safran-petrol/ring-kamin.svg">ring-kamin.svg</a> · <a href="04-pink-safran-petrol/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="04-pink-safran-petrol/ring-stacked.svg">ring-stacked.svg</a> · <a href="04-pink-safran-petrol/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v05" style="--v-accent:#e0a100">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">05</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 5 · nah am Original</p>
+      <h2>Pink bleibt, Violett statt Rot</h2>
+    </div>
+    <p class="v-score"><b>7,0</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="05-pink-amber-violett/ring-primary.svg" alt="KAPi-Logo in der Variante Pink bleibt, Violett statt Rot" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="05-pink-amber-violett/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="05-pink-amber-violett/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#c52866"></i><b>Pink</b><span>unten links</span><code>#c52866</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>links</span><code>#6aa12f</code></li>
+<li><i style="background:#e0a100"></i><b>Amber</b><span>oben</span><code>#e0a100</code></li>
+<li><i style="background:#0a93d6"></i><b>Blau</b><span>rechts</span><code>#0a93d6</code></li>
+<li><i style="background:#7a4fb0"></i><b>Violett</b><span>unten rechts</span><code>#7a4fb0</code></li>
+<li><i style="background:#1a9e8f"></i><b>Petrol</b><span>sechste Farbe</span><code>#1a9e8f</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#f3d4e0;color:#b6255e"><b>Pink</b><code>#f3d4e0</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li>
+<li style="background:#f9eccc;color:#896300"><b>Amber</b><code>#f9eccc</code></li>
+<li style="background:#cee9f7;color:#076a9a"><b>Blau</b><code>#cee9f7</code></li>
+<li style="background:#e4dcef;color:#754ca9"><b>Violett</b><code>#e4dcef</code></li>
+<li style="background:#d1ece9;color:#137267"><b>Petrol</b><code>#d1ece9</code></li></ul>
+      <figure class="mini" style="--m-hero:#f9eccc;--m-hero-soft:#fcf7e8;--m-hero-ink:#896300;--m-cta:#087db6;--m-cta-ink:#ffffff;--m-accent:#e0a100" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="05-pink-amber-violett/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f3d4e0;--chip-ink:#b6255e;--chip-dot:#c52866"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#e4dcef;--chip-ink:#754ca9;--chip-dot:#7a4fb0"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Das Pink bleibt als Erkennungsfarbe, das Rot wird zu Violett – die Tür wird von Pink und Violett gerahmt, zwei Farben derselben Temperatur, aber klar verschieden. Oben goldenes Amber statt Orange. Lebendig, etwas abendlicher, sehr stimmig; die beste Palette dieser Gruppe für Deuteranopie.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 24,3, Farbton ≥ 46°) · Farbfehlsichtigkeit: teils besser als Original (ΔE 11,5 / 8,0) · hellste Farbe auf Weiß 2,3:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Lebendig und nah am Original, aber Pink und Violett rahmen die Tür in derselben Farbfamilie – der Auftraggeber könnte „zwei Pinktöne“ sehen. Untere Hälfte beerig-schwer, obere frisch.</li><li>Gestaltung: Pink und Violett rahmen die Tür gleichgewichtig, klar zwei Farben. Untere Hälfte wird sehr purpurn, obere kühl-golden – leichte Zweiteilung, aber harmonisch und auf Ink sehr schön.</li><li>Praxis &amp; Barrierefreiheit: Beste Deuteranopie der Gruppe (11,5), Pastelle 7,4, minimaler Kontrast auf Weiß 2,27. Petrol als sechste vs. Violett bei Protanopie ΔE 4,5. Violett druckt in CMYK etwas stumpfer.</li></ul></details>
+      <p class="files">Dateien: <a href="05-pink-amber-violett/ring-primary.svg">ring-primary.svg</a> · <a href="05-pink-amber-violett/ring-mark.svg">ring-mark.svg</a> · <a href="05-pink-amber-violett/ring-kamin.svg">ring-kamin.svg</a> · <a href="05-pink-amber-violett/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="05-pink-amber-violett/ring-stacked.svg">ring-stacked.svg</a> · <a href="05-pink-amber-violett/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v06" style="--v-accent:#e0af3b">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">06</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 6 · mutige Neuordnung</p>
+      <h2>Gleichmäßiges Spektrum</h2>
+    </div>
+    <p class="v-score"><b>7,0</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="06-spektrum/ring-primary.svg" alt="KAPi-Logo in der Variante Gleichmäßiges Spektrum" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="06-spektrum/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="06-spektrum/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#8e6ac7"></i><b>Violett</b><span>unten links</span><code>#8e6ac7</code></li>
+<li><i style="background:#419547"></i><b>Grün</b><span>links</span><code>#419547</code></li>
+<li><i style="background:#e0af3b"></i><b>Gold</b><span>oben</span><code>#e0af3b</code></li>
+<li><i style="background:#008cba"></i><b>Blau</b><span>rechts</span><code>#008cba</code></li>
+<li><i style="background:#c5586a"></i><b>Rosé</b><span>unten rechts</span><code>#c5586a</code></li>
+<li><i style="background:#1aa5a0"></i><b>Türkis</b><span>sechste Farbe</span><code>#1aa5a0</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#e8e1f4;color:#7456a2"><b>Violett</b><code>#e8e1f4</code></li>
+<li style="background:#d9eada;color:#317035"><b>Grün</b><code>#d9eada</code></li>
+<li style="background:#f9efd8;color:#846723"><b>Gold</b><code>#f9efd8</code></li>
+<li style="background:#cce8f1;color:#006e92"><b>Blau</b><code>#cce8f1</code></li>
+<li style="background:#f3dee1;color:#a14856"><b>Rosé</b><code>#f3dee1</code></li>
+<li style="background:#d1edec;color:#12726f"><b>Türkis</b><code>#d1edec</code></li></ul>
+      <figure class="mini" style="--m-hero:#f9efd8;--m-hero-soft:#fcf8ed;--m-hero-ink:#846723;--m-cta:#007ca5;--m-cta-ink:#ffffff;--m-accent:#e0af3b" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="06-spektrum/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#d9eada;--chip-ink:#317035;--chip-dot:#419547"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f3dee1;--chip-ink:#a14856;--chip-dot:#c5586a"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#e8e1f4;--chip-ink:#7456a2;--chip-dot:#8e6ac7"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Im OKLCH-Farbraum konstruiert: alle fünf mit derselben Sättigung, vier Töne gleich hell, nur das Gold oben heller. Dadurch wirkt keine Figur lauter als die andere – ein ruhiger, gleichberechtigter Ring, so wie ein Verein sein soll. Rosé ist das einzige Rot, es gibt kein Orange.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 26,6, Farbton ≥ 52°) · Farbfehlsichtigkeit: deutlich besser als Original (ΔE 10,7 / 12,7) · hellste Farbe auf Weiß 2,0:1 · ohne Warnung</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Mathematisch ausgewogen, aber ohne Herzschlag: Lavendel und Rosé sind gedämpft, der Ring wirkt wie eine Software-Palette. Ruhig ja, warm und nachbarschaftlich eher nicht.</li><li>Gestaltung: Formal die harmonischste Familie: gleiche Sättigung, vier gleich helle Töne, Tür Violett/Rosé perfekt ebenbürtig, Gold-Kopf als Sonne. Auf warmem Papier leicht staubig, Rosé-i-Punkt sanft.</li><li>Praxis &amp; Barrierefreiheit: Ring ohne Warnung (10,7/12,7), Ink-Kontrast 4,0 bester invers. Sechste Türkis zu nah am Blau: Pastelle 4,8, Protanopie 5,5. Violett am CMYK-Rand.</li></ul></details>
+      <p class="files">Dateien: <a href="06-spektrum/ring-primary.svg">ring-primary.svg</a> · <a href="06-spektrum/ring-mark.svg">ring-mark.svg</a> · <a href="06-spektrum/ring-kamin.svg">ring-kamin.svg</a> · <a href="06-spektrum/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="06-spektrum/ring-stacked.svg">ring-stacked.svg</a> · <a href="06-spektrum/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v07" style="--v-accent:#e8b43a">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">07</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 7 · mutige Neuordnung</p>
+      <h2>Nordisch klar</h2>
+    </div>
+    <p class="v-score"><b>6,8</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="07-nordisch-klar/ring-primary.svg" alt="KAPi-Logo in der Variante Nordisch klar" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="07-nordisch-klar/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="07-nordisch-klar/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#c3466f"></i><b>Himbeer</b><span>unten links</span><code>#c3466f</code></li>
+<li><i style="background:#4e9a72"></i><b>Tanne</b><span>links</span><code>#4e9a72</code></li>
+<li><i style="background:#e8b43a"></i><b>Honig</b><span>oben</span><code>#e8b43a</code></li>
+<li><i style="background:#3f7fc0"></i><b>Stahlblau</b><span>rechts</span><code>#3f7fc0</code></li>
+<li><i style="background:#7a5fb5"></i><b>Lavendel</b><span>unten rechts</span><code>#7a5fb5</code></li>
+<li><i style="background:#c9602f"></i><b>Terracotta</b><span>sechste Farbe</span><code>#c9602f</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#f3dae2;color:#a63b5e"><b>Himbeer</b><code>#f3dae2</code></li>
+<li style="background:#dcebe3;color:#386f52"><b>Tanne</b><code>#dcebe3</code></li>
+<li style="background:#faf0d8;color:#836621"><b>Honig</b><code>#faf0d8</code></li>
+<li style="background:#d9e5f2;color:#33689d"><b>Stahlblau</b><code>#d9e5f2</code></li>
+<li style="background:#e4dff0;color:#6c54a0"><b>Lavendel</b><code>#e4dff0</code></li>
+<li style="background:#f4dfd5;color:#9d4b25"><b>Terracotta</b><code>#f4dfd5</code></li></ul>
+      <figure class="mini" style="--m-hero:#faf0d8;--m-hero-soft:#fdf8ed;--m-hero-ink:#836621;--m-cta:#3a75b1;--m-cta-ink:#ffffff;--m-accent:#e8b43a" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="07-nordisch-klar/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#dcebe3;--chip-ink:#386f52;--chip-dot:#4e9a72"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f3dae2;--chip-ink:#a63b5e;--chip-dot:#c3466f"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f4dfd5;--chip-ink:#9d4b25;--chip-dot:#c9602f"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Leicht gedämpfte, klare Töne wie skandinavisches Holzspielzeug: Himbeer bleibt das einzige Rot, Lavendel ersetzt den zweiten Rotton unten rechts, Honig das Orange. Alle fünf liegen in derselben Helligkeitsklasse, deshalb wirkt der Ring ruhig und verlässlich und trotzdem bunt. Das Honig hat auf Weiß wenig Kontrast – als Figur gut, als Text nur in der dunklen Ableitung.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 20,1, Farbton ≥ 49°) · Farbfehlsichtigkeit: Deuteranopie besser, Protanopie etwas schwächer als Original (ΔE 9,6 / 6,7) · hellste Farbe auf Weiß 1,9:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Ruhig, verlässlich, gleichmäßig wie Holzspielzeug – hochwertig, aber leicht staubig; Lebendigkeit und Wärme nehmen ab. Tanne und Lavendel entfernen sich spürbar vom KAPi-Grün-Blau. Gute zweite Reihe.</li><li>Gestaltung: Holzspielzeug-Ruhe, Tür Himbeer/Lavendel gleichgewichtig und klar. Honig-Kopf sehr hell, Tanne grünlich-grau – obere Hälfte leuchtet, linke verblasst leicht. Pastell der Tanne wird grau.</li><li>Praxis &amp; Barrierefreiheit: Protanopie 6,7 unter Original: Stahlblau/Lavendel sind Nachbarn am Ring. Über sechs Farben 6,9/6,7, Pastelle 7,8, Honig 1,91. Gedämpfte Töne drucken gut.</li></ul></details>
+      <p class="files">Dateien: <a href="07-nordisch-klar/ring-primary.svg">ring-primary.svg</a> · <a href="07-nordisch-klar/ring-mark.svg">ring-mark.svg</a> · <a href="07-nordisch-klar/ring-kamin.svg">ring-kamin.svg</a> · <a href="07-nordisch-klar/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="07-nordisch-klar/ring-stacked.svg">ring-stacked.svg</a> · <a href="07-nordisch-klar/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v08" style="--v-accent:#9a3c94">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">08</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 8 · mutige Neuordnung</p>
+      <h2>Beere oben</h2>
+    </div>
+    <p class="v-score"><b>6,7</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="08-beere-oben/ring-primary.svg" alt="KAPi-Logo in der Variante Beere oben" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="08-beere-oben/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="08-beere-oben/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#1b8a8a"></i><b>Petrol</b><span>unten links</span><code>#1b8a8a</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>links</span><code>#6aa12f</code></li>
+<li><i style="background:#9a3c94"></i><b>Beere</b><span>oben</span><code>#9a3c94</code></li>
+<li><i style="background:#2a73c9"></i><b>Blau</b><span>rechts</span><code>#2a73c9</code></li>
+<li><i style="background:#e2a51d"></i><b>Amber</b><span>unten rechts</span><code>#e2a51d</code></li>
+<li><i style="background:#c9552e"></i><b>Terracotta</b><span>sechste Farbe</span><code>#c9552e</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#d1e8e8;color:#167171"><b>Petrol</b><code>#d1e8e8</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li>
+<li style="background:#ebd8ea;color:#9a3c94"><b>Beere</b><code>#ebd8ea</code></li>
+<li style="background:#d4e3f4;color:#2462ab"><b>Blau</b><code>#d4e3f4</code></li>
+<li style="background:#f9edd2;color:#8a6512"><b>Amber</b><code>#f9edd2</code></li>
+<li style="background:#f4ddd5;color:#a44526"><b>Terracotta</b><code>#f4ddd5</code></li></ul>
+      <figure class="mini" style="--m-hero:#ebd8ea;--m-hero-soft:#f6edf5;--m-hero-ink:#9a3c94;--m-cta:#2a73c9;--m-cta-ink:#ffffff;--m-accent:#9a3c94" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="08-beere-oben/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#ebd8ea;--chip-ink:#9a3c94;--chip-dot:#9a3c94"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f4ddd5;--chip-ink:#a44526;--chip-dot:#c9552e"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Mutige Neuordnung: Die Beere wandert als Hauptfarbe nach oben, unten flankieren Petrol und Amber die Tür. Kein Rot und kein Orange im Ring, trotzdem viel Wärme durch Amber und Beere; Grün und Blau bleiben links und rechts. Das Logo bekommt dadurch eine eigene Handschrift – weniger Regenbogen, mehr Marke.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 27,2, Farbton ≥ 32°) · Farbfehlsichtigkeit: besser als Original (ΔE 9,3 / 11,2) · hellste Farbe auf Weiß 2,2:1 · i-Punkt in der Farbe oben (Beere), weil Amber auf Weiß nur 2,2:1 erreicht</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Mutige Markenidee, aber der Kopf oben verliert in Beere die Wärme; Petrol und Grün links lesen sich als zwei Grüne. Weniger Regenbogen, auch weniger herzlich. Interessant, nicht nachbarschaftlich.</li><li>Gestaltung: Dunkler Beere-Kopf macht den Ring kopflastig, helles Amber unten rechts gegen stumpfes Petrol links kippt die Tür. Eigenständig, aber die Sonne-oben-Logik geht verloren.</li><li>Praxis &amp; Barrierefreiheit: Über alle sechs Farben 27,2 / 9,0 / 10,7, Pastelle 9,2 – zweitbeste Trennung im Feld. Terracotta als sechste passt in Helligkeit und Sättigung. Druck unkritisch.</li></ul></details>
+      <p class="files">Dateien: <a href="08-beere-oben/ring-primary.svg">ring-primary.svg</a> · <a href="08-beere-oben/ring-mark.svg">ring-mark.svg</a> · <a href="08-beere-oben/ring-kamin.svg">ring-kamin.svg</a> · <a href="08-beere-oben/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="08-beere-oben/ring-stacked.svg">ring-stacked.svg</a> · <a href="08-beere-oben/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v09" style="--v-accent:#f1a94f">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">09</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 9 · nah am Original</p>
+      <h2>Petrol, Apricot, Rot</h2>
+    </div>
+    <p class="v-score"><b>6,3</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="09-petrol-apricot/ring-primary.svg" alt="KAPi-Logo in der Variante Petrol, Apricot, Rot" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="09-petrol-apricot/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="09-petrol-apricot/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#1a9e8f"></i><b>Petrol</b><span>unten links</span><code>#1a9e8f</code></li>
+<li><i style="background:#6aa12f"></i><b>Grün</b><span>links</span><code>#6aa12f</code></li>
+<li><i style="background:#f1a94f"></i><b>Apricot</b><span>oben</span><code>#f1a94f</code></li>
+<li><i style="background:#0a93d6"></i><b>Blau</b><span>rechts</span><code>#0a93d6</code></li>
+<li><i style="background:#e2231a"></i><b>Rot</b><span>unten rechts</span><code>#e2231a</code></li>
+<li><i style="background:#9a4696"></i><b>Beere</b><span>sechste Farbe</span><code>#9a4696</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#d1ece9;color:#137267"><b>Petrol</b><code>#d1ece9</code></li>
+<li style="background:#e1ecd5;color:#496f21"><b>Grün</b><code>#e1ecd5</code></li>
+<li style="background:#fceedc;color:#8e632e"><b>Apricot</b><code>#fceedc</code></li>
+<li style="background:#cee9f7;color:#076a9a"><b>Blau</b><code>#cee9f7</code></li>
+<li style="background:#f9d3d1;color:#b81d15"><b>Rot</b><code>#f9d3d1</code></li>
+<li style="background:#ebdaea;color:#944390"><b>Beere</b><code>#ebdaea</code></li></ul>
+      <figure class="mini" style="--m-hero:#fceedc;--m-hero-soft:#fef7ef;--m-hero-ink:#8e632e;--m-cta:#087db6;--m-cta-ink:#ffffff;--m-accent:#f1a94f" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="09-petrol-apricot/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#e1ecd5;--chip-ink:#496f21;--chip-dot:#6aa12f"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#ebdaea;--chip-ink:#944390;--chip-dot:#9a4696"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#f9d3d1;--chip-ink:#b81d15;--chip-dot:#e2231a"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Pink wird zu Petrol, das Rot bleibt unverändert – die beiden Türflanken sind maximal verschieden. Oben ein helles Apricot statt des grellen Orange: milder, sonniger, weniger Warnfarbe. Links wird die Palette kühl-grün, rechts warm; Beere kommt als sechste Farbe für das Programm. Apricot ist die hellste Farbe und braucht auf Weiß etwas Fläche.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 24,4, Farbton ≥ 26°) · Farbfehlsichtigkeit: besser als Original (ΔE 9,3 / 10,9) · hellste Farbe auf Weiß 2,0:1</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Apricot ist nur ein helleres Orange und bleibt auf Weiß blass; das Signalrot bleibt unverändert. Links stehen Petrol und Grün wie zwei Grüne. Kritik nur halb gelöst.</li><li>Gestaltung: Apricot-Kopf zu blass neben dem lauten Originalrot; Petrol links tritt zurück. Sättigungsspanne zu groß, die fünf wirken nicht wie eine Familie. Auf warmem Papier verschwimmt das Apricot.</li><li>Praxis &amp; Barrierefreiheit: Deutlich besser als Original (9,3/10,9), auch über alle sechs Farben; Beere als sechste klar getrennt (ΔE 34,7). Apricot nur 1,99 auf Weiß, Rot bleibt Signalrot.</li></ul></details>
+      <p class="files">Dateien: <a href="09-petrol-apricot/ring-primary.svg">ring-primary.svg</a> · <a href="09-petrol-apricot/ring-mark.svg">ring-mark.svg</a> · <a href="09-petrol-apricot/ring-kamin.svg">ring-kamin.svg</a> · <a href="09-petrol-apricot/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="09-petrol-apricot/ring-stacked.svg">ring-stacked.svg</a> · <a href="09-petrol-apricot/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+<section class="variant" id="v10" style="--v-accent:#d94f33">
+  <header class="v-head">
+    <span class="v-num" aria-hidden="true">10</span>
+    <div class="v-title">
+      <p class="eyebrow">Variante 10 · Orange-Alternative</p>
+      <h2>Koralle oben</h2>
+    </div>
+    <p class="v-score"><b>6,2</b><span>Jury-Schnitt von 10</span></p>
+  </header>
+  <div class="v-logos">
+    <figure class="on-white"><img src="10-koralle-oben/ring-primary.svg" alt="KAPi-Logo in der Variante Koralle oben" width="263" height="82"><figcaption>Primärlogo auf Weiß</figcaption></figure>
+    <div class="v-side">
+      <figure class="on-paper"><img src="10-koralle-oben/ring-mark.svg" alt="" width="92" height="92"><figcaption>Bildmarke auf warmem Papier</figcaption></figure>
+      <figure class="on-ink"><img src="10-koralle-oben/ring-primary-invers.svg" alt="" width="263" height="82"><figcaption>Invers auf Ink</figcaption></figure>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-colors">
+      <ul class="swatches"><li><i style="background:#6f4aa8"></i><b>Pflaume</b><span>unten links</span><code>#6f4aa8</code></li>
+<li><i style="background:#5fa133"></i><b>Grün</b><span>links</span><code>#5fa133</code></li>
+<li><i style="background:#d94f33"></i><b>Koralle</b><span>oben</span><code>#d94f33</code></li>
+<li><i style="background:#0a93d6"></i><b>Blau</b><span>rechts</span><code>#0a93d6</code></li>
+<li><i style="background:#f2c233"></i><b>Honiggelb</b><span>unten rechts</span><code>#f2c233</code></li>
+<li><i style="background:#c52866"></i><b>Pink</b><span>sechste Farbe</span><code>#c52866</code></li></ul>
+      <ul class="pastels" aria-label="Pastellreihe (80 % Weiß) mit dunkler Textfarbe"><li style="background:#e2dbee;color:#6f4aa8"><b>Pflaume</b><code>#e2dbee</code></li>
+<li style="background:#dfecd6;color:#457425"><b>Grün</b><code>#dfecd6</code></li>
+<li style="background:#f7dcd6;color:#aa3e28"><b>Koralle</b><code>#f7dcd6</code></li>
+<li style="background:#cee9f7;color:#076a9a"><b>Blau</b><code>#cee9f7</code></li>
+<li style="background:#fcf3d6;color:#83691c"><b>Honiggelb</b><code>#fcf3d6</code></li>
+<li style="background:#f3d4e0;color:#b6255e"><b>Pink</b><code>#f3d4e0</code></li></ul>
+      <figure class="mini" style="--m-hero:#f7dcd6;--m-hero-soft:#fcefed;--m-hero-ink:#aa3e28;--m-cta:#087db6;--m-cta-ink:#ffffff;--m-accent:#d94f33" role="group" aria-label="Mini-Website in dieser Palette (Vorschau, nicht klickbar)">
+  <div class="mini-stage">
+    <div class="mini-nav"><span class="mini-brand"><img src="10-koralle-oben/ring-primary.svg" alt="" width="97" height="30"></span><span class="mini-links"><span>Programm</span><span>KaM·in</span><span>Über uns</span><span>Kontakt</span></span><span class="mini-cta">Komm vorbei</span></div>
+    <div class="mini-hero"><p class="mini-kicker">Bürgertreff KaM·in · Marktplatz 108</p><p class="mini-h1">Komm <em>herein.</em></p><p class="mini-lead">Ein Ort für alle in Kappelrodeck – zum Reden, Lernen, Spielen und Ankommen.</p></div>
+  </div>
+  <ul class="mini-chips"><li style="--chip-bg:#dfecd6;--chip-ink:#457425;--chip-dot:#5fa133"><i></i><b>Wir sprechen Deutsch</b><span>Mo 15:00</span></li><li style="--chip-bg:#f3d4e0;--chip-ink:#b6255e;--chip-dot:#c52866"><i></i><b>Nadelspielereien</b><span>Do 15:00</span></li><li style="--chip-bg:#e2dbee;--chip-ink:#6f4aa8;--chip-dot:#6f4aa8"><i></i><b>Feierabendtreff</b><span>Mi 18:00</span></li></ul>
+</figure>
+    </div>
+    <div class="v-text">
+      <p class="rationale">Koralle ersetzt Orange und Rot in einem Zug und wandert nach oben; unten flankieren Pflaume und Honiggelb die Tür – zwei deutlich verschiedene, warme Nachbarn statt zweier Roter. Grün und Blau bleiben als Anker, das Logo wirkt sommerlich-herzlich. Das Honiggelb ist bewusst hell gehalten, damit es sich für Farbfehlsichtige von der Koralle trennt; das heutige Pink wandert als sechste Farbe ins Angebotssystem.</p><p class="hinweis">Nachnominiert durch die Art Direction: ersetzt „Petrol und Honig“, das sich von Variante 02 nur in Nuancen unterschied. Bewertung nach denselben drei Linsen (Marke 6, Gestaltung 6, Praxis 6,5); sechste Farbe gegenüber dem Designer-Vorschlag von Petrol auf Pink getauscht.</p>
+      <p class="pruef">Farbabstand ✓ (ΔE min 31,0, Farbton ≥ 35°) · Farbfehlsichtigkeit: teils besser als Original (ΔE 10,3 / 8,6) · hellste Farbe auf Weiß 1,7:1 · i-Punkt in der Farbe oben (Koralle), weil Honiggelb auf Weiß nur 1,7:1 erreicht</p>
+      <details class="jury"><summary>Jury-Stimmen</summary><ul><li>Markenstratege: Grün und Blau bleiben, die Tür hat mit Pflaume und Honiggelb zwei klar verschiedene Flanken. Die Koralle oben ist warm und herzlich, bleibt aber ein rot-oranges Signal – wer das Orange grundsätzlich nicht mag, wird hier zögern. Sommerlich und nahbar, mittlere Hochwertigkeit.</li><li>Gestaltung: Einziger Finalist mit roter Sonne oben – eigenständig und kräftig, auf Ink schön. Unten kippt die Tür: dunkle Pflaume links gegen leuchtendes Honiggelb rechts; auf warmem Papier verschwimmt das Gelb leicht. Der i-Punkt muss die Koralle nehmen, in Honiggelb wäre er unsichtbar.</li><li>Praxis &amp; Barrierefreiheit: Ring 10,3/8,6, nur eine Protanopie-Warnung (Pflaume–Blau). Honiggelb 1,67 auf Weiß – als Figur gut, als Text nur in der dunklen Ableitung. Mit Pink als sechster Farbe über alle sechs 23,1 / 8,3 / 8,6, Pastelle 7,8 – deutlich besser als mit dem ursprünglich vorgeschlagenen Petrol (Protanopie 3,3 zu Pflaume).</li></ul></details>
+      <p class="files">Dateien: <a href="10-koralle-oben/ring-primary.svg">ring-primary.svg</a> · <a href="10-koralle-oben/ring-mark.svg">ring-mark.svg</a> · <a href="10-koralle-oben/ring-kamin.svg">ring-kamin.svg</a> · <a href="10-koralle-oben/ring-primary-invers.svg">ring-primary-invers.svg</a> · <a href="10-koralle-oben/ring-stacked.svg">ring-stacked.svg</a> · <a href="10-koralle-oben/palette.json">palette.json</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="outro">
+  <div class="wrap">
+    <p class="eyebrow">Empfehlung der Jury</p>
+    <h2>Drei Richtungen, <em>eine Entscheidung.</em></h2>
+    <ul class="top3"><li><img src="01-beere-amber/ring-mark.svg" alt="" width="92" height="92"><div><p class="eyebrow">Platz 1 · Jury-Schnitt 7,8</p><h3><a href="#v01">Beere, Amber, warmes Rot</a></h3><p>Der kleinste Eingriff mit der größten Wirkung: Beere und warmes Rot sind klar zwei Farben, das Amber ersetzt das Warn-Orange, Grün und Blau bleiben – der Verein erkennt sich sofort wieder.</p></div></li><li><img src="02-terracotta-und-salbei/ring-mark.svg" alt="" width="92" height="92"><div><p class="eyebrow">Platz 2 · Jury-Schnitt 7,5</p><h3><a href="#v02">Terracotta und Salbei</a></h3><p>Die ruhigste, erwachsenste Richtung: eine Sättigungsklasse, Dorfplatz im Spätsommer, druckt sauber – wer das Signalhafte ganz loswerden will, nimmt diese.</p></div></li><li><img src="03-tuerkis-safran/ring-mark.svg" alt="" width="92" height="92"><div><p class="eyebrow">Platz 3 · Jury-Schnitt 7,5</p><h3><a href="#v03">Türkis und Safran</a></h3><p>Die besten Prüfwerte des Feldes ohne jede Warnung und eine frische, mediterrane Stimmung – mit der offenen Frage, ob Türkis neben Blau für Kappelrodeck ortsfremd wirkt.</p></div></li></ul>
+    <p class="note">Die drei Jury-Blickwinkel waren sich nicht einig: Der Markenstratege setzt auf Nähe zum Original (Beere, Amber, warmes Rot; Pink bleibt, Petrol statt Rot), die Gestaltung auf Harmonie der Familie (Beere, Amber, warmes Rot; Gleichmäßiges Spektrum; Terracotta und Salbei), die Praxis auf Prüfwerte (Türkis und Safran; Beere oben; Petrol, Apricot, Rot). Die Reihenfolge oben ist der Schnitt aus allen drei.</p>
+    <p class="note">Die Website-Pastelle, die sehr hellen Flächen und die dunklen Textfarben werden automatisch aus der gewählten Palette abgeleitet (<code>palette.json</code> im jeweiligen Ordner, AA-geprüft auf Weiß und auf dem Pastell). Wird eine Variante gewählt, tauschen wir die fünf Ringfarben plus die sechste Angebotsfarbe – alles andere folgt.</p>
+  </div>
+</section>
+<footer><div class="wrap">Branding KAPi · Farbvarianten für den Ring · Alle Logos als SVG in den Ordnern 01–10 · Vergleichsbasis: <code>assets/logo/ring-primary.svg</code></div></footer>
+</body>
+</html>

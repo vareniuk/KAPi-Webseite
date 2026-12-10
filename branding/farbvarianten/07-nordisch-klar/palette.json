@@ -1,0 +1,63 @@
+{
+ "Himbeer": {
+  "base": "#c3466f",
+  "pastel": "#f3dae2",
+  "pastel_soft": "#faeef2",
+  "tint": "#e4acbe",
+  "deep": "#c3466f",
+  "deep_on_pastel": "#a63b5e"
+ },
+ "Tanne": {
+  "base": "#4e9a72",
+  "pastel": "#dcebe3",
+  "pastel_soft": "#eff6f2",
+  "tint": "#afd2c0",
+  "deep": "#428361",
+  "deep_on_pastel": "#386f52"
+ },
+ "Honig": {
+  "base": "#e8b43a",
+  "pastel": "#faf0d8",
+  "pastel_soft": "#fdf8ed",
+  "tint": "#f5dda6",
+  "deep": "#8e6e24",
+  "deep_on_pastel": "#836621"
+ },
+ "Stahlblau": {
+  "base": "#3f7fc0",
+  "pastel": "#d9e5f2",
+  "pastel_soft": "#eef3f9",
+  "tint": "#a9c5e3",
+  "deep": "#3a75b1",
+  "deep_on_pastel": "#33689d"
+ },
+ "Lavendel": {
+  "base": "#7a5fb5",
+  "pastel": "#e4dff0",
+  "pastel_soft": "#f3f1f8",
+  "tint": "#c3b7de",
+  "deep": "#7a5fb5",
+  "deep_on_pastel": "#6c54a0"
+ },
+ "Terracotta": {
+  "base": "#c9602f",
+  "pastel": "#f4dfd5",
+  "pastel_soft": "#faf1ec",
+  "tint": "#e7b7a1",
+  "deep": "#b9582b",
+  "deep_on_pastel": "#9d4b25"
+ },
+ "_ring": {
+  "BL": "#c3466f",
+  "L": "#4e9a72",
+  "T": "#e8b43a",
+  "R": "#3f7fc0",
+  "BR": "#7a5fb5"
+ },
+ "_neutral": {
+  "ink": "#1d1d1b",
+  "paper": "#ffffff",
+  "paper_warm": "#fbf9f6",
+  "grey": "#f5f5f7"
+ }
+}

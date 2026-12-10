@@ -1,0 +1,177 @@
+{
+  "_hinweis": [
+    "Programm KaM·in – Datenquelle für den Kalender (varianten/experimente/kalender/).",
+    "So änderst du einen Termin: Unter 'angebote' den Eintrag suchen und 'von'/'bis' (Uhrzeit, 24 h) oder 'wochentag' (1 = Montag … 6 = Samstag, 7 = Sonntag) ändern.",
+    "Wiederholung: 'woechentlich' = jede Woche am 'wochentag'; 'monatlich' = am n-ten 'wochentag' im Monat ('nthWochentag', z. B. 1 = erster Mittwoch); 'vereinbarung' und 'ankuendigung' = kein fester Termin, erscheint als Hinweis.",
+    "Ein neues Angebot: Eintrag kopieren, 'id' eindeutig vergeben (nur Kleinbuchstaben, keine Leerzeichen), 'farbe' aus: gruen, blau, pink, orange, gelb, rot, sonder (Ink für Sonderaktionen).",
+    "Einzelne Termine (Fest, Workshop): unter 'sondertermine' mit 'datum' (JJJJ-MM-TT), 'von', 'bis'. Geschlossene Tage: unter 'ausnahmen' als Tag oder Zeitraum – dort fallen alle Termine weg.",
+    "'zeitraum' sagt, für welche Zeit das Programm gilt; davor und danach zeigt der Kalender einen Hinweis.",
+    "Hinweis für die Technik: Beim Öffnen per Doppelklick (file://) kann der Browser diese Datei nicht laden; dann greift die eingebettete Kopie in index.html (script id=\"programm-data\"). Auf dem Server gilt diese Datei. Beide sollten gleich sein.",
+    "Alle mit 'Annahme' oder 'Beispieltermin' gekennzeichneten Angaben bitte mit dem Team prüfen."
+  ],
+  "zeitraum": {
+    "von": "2026-09-01",
+    "bis": "2027-12-31",
+    "hinweis": "Annahme: Gültigkeit des Wochenprogramms – bitte bestätigen."
+  },
+  "ort": {
+    "name": "KaM·in",
+    "adresse": "Marktplatz 108, 77876 Kappelrodeck",
+    "oeffnung": "Mo–Sa am Nachmittag"
+  },
+  "angebote": [
+    {
+      "id": "deutsch",
+      "titel": "Wir sprechen Deutsch",
+      "kurz": "Deutsch",
+      "farbe": "gruen",
+      "beschreibung": "Deutsch üben am Tisch, nicht an der Tafel. Du sagst so viel, wie du willst – und jemand hört zu. Alle Niveaus.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "woechentlich",
+        "wochentag": 1,
+        "von": "15:00",
+        "bis": "16:30"
+      }
+    },
+    {
+      "id": "abc",
+      "titel": "Hausaufgabenhilfe / ABC",
+      "kurz": "ABC",
+      "farbe": "blau",
+      "beschreibung": "Für Kinder mit Hausaufgaben und für Erwachsene, die Lesen und Schreiben neu lernen. Geduld ist da, Stifte auch.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "woechentlich",
+        "wochentag": 1,
+        "von": "16:30",
+        "bis": "18:00"
+      }
+    },
+    {
+      "id": "feierabend",
+      "titel": "Feierabendtreff",
+      "kurz": "Feierabend",
+      "farbe": "rot",
+      "beschreibung": "Ein Abend für alle, die schon lange hier leben, und für alle, die gerade angekommen sind. Reden, lachen, sitzen bleiben.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "hinweis": "Annahme: erster Mittwoch im Monat – bitte bestätigen.",
+      "wiederholung": {
+        "typ": "monatlich",
+        "wochentag": 3,
+        "nthWochentag": 1,
+        "von": "18:00",
+        "bis": "22:00"
+      }
+    },
+    {
+      "id": "nadel",
+      "titel": "Nadelspielereien",
+      "kurz": "Nadel",
+      "farbe": "pink",
+      "beschreibung": "Nähen, Stricken, Häkeln – Wolle und Stoff sind da. Und Leute, die es dir zeigen, wenn du magst.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "woechentlich",
+        "wochentag": 4,
+        "von": "15:00",
+        "bis": "17:00"
+      }
+    },
+    {
+      "id": "spiele",
+      "titel": "Spieletreff",
+      "kurz": "Spiele",
+      "farbe": "orange",
+      "beschreibung": "Karten und Brettspiele für alle Altersstufen. Spielen versteht man in jeder Sprache.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "woechentlich",
+        "wochentag": 5,
+        "von": "15:00",
+        "bis": "17:00"
+      }
+    },
+    {
+      "id": "musik",
+      "titel": "Offene Musikwerkstatt",
+      "kurz": "Musik",
+      "farbe": "gelb",
+      "beschreibung": "Instrumente stehen bereit, Noten sind nicht nötig. Wer einen Rhythmus hat, ist Musiker. Samstags nach Vereinbarung.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "vereinbarung",
+        "wochentag": 6
+      }
+    },
+    {
+      "id": "trommeln",
+      "titel": "Afrikanisches Trommeln",
+      "kurz": "Trommeln",
+      "farbe": "sonder",
+      "beschreibung": "Ein Nachmittag, an dem der Marktplatz schneller schlägt. Für Kinder und Erwachsene, kein Vorwissen nötig. Termine werden angekündigt.",
+      "ort": "KaM·in, Marktplatz 108",
+      "kostenlos": true,
+      "anmeldung": false,
+      "wiederholung": {
+        "typ": "ankuendigung"
+      }
+    }
+  ],
+  "sondertermine": [
+    {
+      "id": "trommeln-2026-12-12",
+      "angebot": "trommeln",
+      "datum": "2026-12-12",
+      "titel": "Afrikanisches Trommeln",
+      "kurz": "Trommeln",
+      "von": "15:00",
+      "bis": "17:00",
+      "farbe": "sonder",
+      "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+      "ort": "KaM·in, Marktplatz 108"
+    },
+    {
+      "id": "trommeln-2027-03-13",
+      "angebot": "trommeln",
+      "datum": "2027-03-13",
+      "titel": "Afrikanisches Trommeln",
+      "kurz": "Trommeln",
+      "von": "15:00",
+      "bis": "17:00",
+      "farbe": "sonder",
+      "beschreibung": "Beispieltermin – der echte Termin wird angekündigt. Workshop für Kinder und Erwachsene, kein Vorwissen nötig.",
+      "ort": "KaM·in, Marktplatz 108"
+    },
+    {
+      "id": "sommerfest-2027",
+      "datum": "2027-07-10",
+      "titel": "Sommerfest am Marktplatz",
+      "kurz": "Sommerfest",
+      "von": "14:00",
+      "bis": "20:00",
+      "farbe": "sonder",
+      "beschreibung": "Beispieltermin – das Datum steht noch nicht fest. Einmal im Jahr: Musik, Essen aus aller Welt, Kinderspiele.",
+      "ort": "Marktplatz, Kappelrodeck"
+    }
+  ],
+  "ausnahmen": [
+    {
+      "von": "2026-12-24",
+      "bis": "2027-01-06",
+      "grund": "Weihnachtsferien – Beispiel, bitte bestätigen"
+    }
+  ]
+}

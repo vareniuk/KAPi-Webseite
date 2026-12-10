@@ -1,0 +1,63 @@
+{
+ "Pflaume": {
+  "base": "#7b4a9c",
+  "pastel": "#e5dbeb",
+  "pastel_soft": "#f3eff6",
+  "tint": "#c4aed2",
+  "deep": "#7b4a9c",
+  "deep_on_pastel": "#7b4a9c"
+ },
+ "Salbei": {
+  "base": "#5f9f6c",
+  "pastel": "#dfece2",
+  "pastel_soft": "#f1f6f2",
+  "tint": "#b7d4bd",
+  "deep": "#4d8258",
+  "deep_on_pastel": "#45734e"
+ },
+ "Honig": {
+  "base": "#e3ab1e",
+  "pastel": "#f9eed2",
+  "pastel_soft": "#fcf7eb",
+  "tint": "#f2d99a",
+  "deep": "#916d13",
+  "deep_on_pastel": "#866512"
+ },
+ "Petrolblau": {
+  "base": "#1f82a8",
+  "pastel": "#d2e6ee",
+  "pastel_soft": "#ebf4f7",
+  "tint": "#9ac7d8",
+  "deep": "#1e7da1",
+  "deep_on_pastel": "#196a89"
+ },
+ "Terracotta": {
+  "base": "#c9552e",
+  "pastel": "#f4ddd5",
+  "pastel_soft": "#faf0ec",
+  "tint": "#e7b2a1",
+  "deep": "#c1522c",
+  "deep_on_pastel": "#a44526"
+ },
+ "Beere": {
+  "base": "#b3397a",
+  "pastel": "#f0d7e4",
+  "pastel_soft": "#f8edf3",
+  "tint": "#dda6c3",
+  "deep": "#b3397a",
+  "deep_on_pastel": "#a53570"
+ },
+ "_ring": {
+  "BL": "#7b4a9c",
+  "L": "#5f9f6c",
+  "T": "#e3ab1e",
+  "R": "#1f82a8",
+  "BR": "#c9552e"
+ },
+ "_neutral": {
+  "ink": "#1d1d1b",
+  "paper": "#ffffff",
+  "paper_warm": "#fbf9f6",
+  "grey": "#f5f5f7"
+ }
+}

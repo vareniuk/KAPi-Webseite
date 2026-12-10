@@ -1,0 +1,63 @@
+{
+ "Pink": {
+  "base": "#c52866",
+  "pastel": "#f3d4e0",
+  "pastel_soft": "#faecf1",
+  "tint": "#e59eba",
+  "deep": "#c52866",
+  "deep_on_pastel": "#b6255e"
+ },
+ "Grün": {
+  "base": "#6aa12f",
+  "pastel": "#e1ecd5",
+  "pastel_soft": "#f2f7ec",
+  "tint": "#bcd5a1",
+  "deep": "#537e25",
+  "deep_on_pastel": "#496f21"
+ },
+ "Amber": {
+  "base": "#e0a100",
+  "pastel": "#f9eccc",
+  "pastel_soft": "#fcf7e8",
+  "tint": "#f1d58c",
+  "deep": "#956b00",
+  "deep_on_pastel": "#896300"
+ },
+ "Blau": {
+  "base": "#0a93d6",
+  "pastel": "#cee9f7",
+  "pastel_soft": "#e9f5fb",
+  "tint": "#91ceed",
+  "deep": "#087db6",
+  "deep_on_pastel": "#076a9a"
+ },
+ "Violett": {
+  "base": "#7a4fb0",
+  "pastel": "#e4dcef",
+  "pastel_soft": "#f3eff8",
+  "tint": "#c3b0db",
+  "deep": "#7a4fb0",
+  "deep_on_pastel": "#754ca9"
+ },
+ "Petrol": {
+  "base": "#1a9e8f",
+  "pastel": "#d1ece9",
+  "pastel_soft": "#eaf6f5",
+  "tint": "#98d3cd",
+  "deep": "#158175",
+  "deep_on_pastel": "#137267"
+ },
+ "_ring": {
+  "BL": "#c52866",
+  "L": "#6aa12f",
+  "T": "#e0a100",
+  "R": "#0a93d6",
+  "BR": "#7a4fb0"
+ },
+ "_neutral": {
+  "ink": "#1d1d1b",
+  "paper": "#ffffff",
+  "paper_warm": "#fbf9f6",
+  "grey": "#f5f5f7"
+ }
+}

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zehn Wortmarken für den Ring</title>
+<meta name="description" content="Schriftvarianten für die Wortmarke KAPi neben der Ring-Bildmarke: zehn Lockups mit Header- und Invers-Probe, Begründung und Jury-Schnitt.">
+<link rel="icon" href="../../assets/logo/ring-mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Manrope';font-weight:200 800;font-style:normal;font-display:swap;src:url('../../assets/fonts/manrope-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-weight:200 800;font-style:normal;font-display:swap;src:url('../../assets/fonts/manrope-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Caveat Brush';font-weight:400;font-style:normal;font-display:block;src:url('fonts/caveat-brush-400.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-style:normal;font-display:block;src:url('fonts/plus-jakarta-sans-600.woff2') format('woff2')}
+@font-face{font-family:'Mansalva';font-weight:400;font-style:normal;font-display:block;src:url('fonts/mansalva-400.woff2') format('woff2')}
+@font-face{font-family:'Kalam';font-weight:700;font-style:normal;font-display:block;src:url('fonts/kalam-700.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-weight:600;font-style:normal;font-display:block;src:url('fonts/outfit-600.woff2') format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:600;font-style:normal;font-display:block;src:url('fonts/bricolage-grotesque-600.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:500;font-style:normal;font-display:block;src:url('fonts/fraunces-500.woff2') format('woff2')}
+@font-face{font-family:'Gabarito';font-weight:600;font-style:normal;font-display:block;src:url('fonts/gabarito-600.woff2') format('woff2')}
+@font-face{font-family:'Covered By Your Grace';font-weight:400;font-style:normal;font-display:block;src:url('fonts/covered-by-your-grace-400.woff2') format('woff2')}
+
+:root{
+  --ink:#1d1d1b; --ink-soft:#4a4a47; --muted:#6b6b67; --hair:rgba(29,29,27,.1); --paper:#fff; --paper-warm:#fbf9f6;
+  --gutter:16px; --wrap:1180px; --cap:30px; --cmp-h:52px; --claim-h:58px; --ink-h:36px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;font-feature-settings:'kern'}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+section[id],h2[id]{scroll-margin-top:24px}
+
+/* Kopf */
+.head{padding:56px 0 40px;border-bottom:1px solid var(--hair)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.head h1{font-size:clamp(32px,5.5vw,60px);line-height:1.04;max-width:14ch}
+.head .lead{margin-top:22px;max-width:58ch;font-size:17px;color:var(--ink-soft)}
+.head .ref{margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.head .ref img{height:34px;width:auto}
+.head .ref span{font-size:13px;color:var(--muted)}
+
+/* Schnellvergleich */
+.cmp{padding:48px 0 24px}
+.sect-title{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.sect-title h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.sect-title p{font-size:14px;color:var(--muted)}
+.cmp ol{list-style:none;margin:0;padding:0}
+.cmp-row{border-top:1px solid var(--hair)}
+.cmp-row:last-child{border-bottom:1px solid var(--hair)}
+.cmp-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;text-decoration:none;color:inherit}
+.cmp-link:hover .fam,.cmp-link:focus-visible .fam{text-decoration:underline;text-underline-offset:3px}
+.cmp-link:hover .kat::after{content:' – zur Variante'}
+.cmp-word{display:block;height:var(--cmp-h);position:relative;overflow:visible}
+.cmp-word img{position:absolute;left:0;height:calc(var(--cap) * var(--f));width:auto;top:calc(var(--cmp-h) * .78 - var(--cap) * var(--f) * var(--b))}
+.cmp-meta{display:grid;grid-template-columns:auto;justify-items:end;text-align:right;line-height:1.3}
+.cmp-meta .fam{font-size:14px;font-weight:600}
+.cmp-meta .kat{font-size:13px;color:var(--muted)}
+
+/* Varianten */
+.variant{padding:64px 0 56px;border-top:1px solid var(--hair)}
+.variant-head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;row-gap:4px}
+.variant-head h2{font-size:clamp(24px,3vw,34px);line-height:1.1}
+.variant-head .tag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 8px 2px;border:1px solid var(--hair);border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.variant-head .back{grid-column:2;justify-self:start;order:3;margin-top:4px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.variant-head .back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.variant-font{grid-column:2 / -1;font-size:14px;color:var(--muted)}
+.lockups{margin-top:32px;display:grid;gap:28px;align-items:start}
+.lockup-primary{margin:0;padding:34px 24px;border:1px solid var(--hair);border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.lockup-primary img{width:min(100%,560px);height:auto}
+figcaption{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.proofs{display:grid;gap:22px;align-content:start}
+.proof{margin:0;display:grid;gap:10px;grid-template-rows:1fr auto}
+.proof--pill{padding:16px;background:var(--paper-warm);border-radius:4px;border-bottom:1px solid var(--hair)}
+.pill{display:inline-flex;align-items:center;gap:22px;height:64px;padding:0 24px 0 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(29,29,27,.05),0 18px 40px -22px rgba(29,29,27,.4);width:max-content;max-width:100%;justify-self:start}
+.pill img{width:auto;flex:none}
+.pill-nav{display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.ink{background:var(--ink);border-radius:4px;padding:22px 24px;display:flex;align-items:center;min-height:calc(var(--ink-h) + 44px);height:100%}
+.ink svg{width:100%;height:auto;max-height:calc(var(--ink-h) * var(--r,1))}
+.stack{display:grid;place-items:center;padding:18px 20px;border:1px solid var(--hair);border-radius:4px}
+.stack img{height:calc(150px * var(--r,1));width:auto}
+.claim-check{margin:28px 0 0;padding:28px 24px 22px;background:var(--paper-warm);border-radius:4px;display:grid;gap:18px;justify-items:start}
+.claim-logo{height:calc(var(--claim-h) * var(--r,1));width:auto}
+.claim-line{height:44px;width:auto;margin-left:2px}
+.variant-text{margin-top:36px;display:grid;gap:28px}
+.variant-text h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.variant-text p{max-width:58ch;font-size:17px;color:var(--ink-soft)}
+.specimen{margin-top:18px;font-size:22px;line-height:1.3;color:var(--ink)}
+.specimen--none{font-size:15px;color:var(--muted)}
+.score{margin-top:18px;display:flex;align-items:baseline;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.score strong{font-size:28px;letter-spacing:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Abschluss */
+.reco{padding:64px 0 80px;border-top:1px solid var(--hair)}
+.reco h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin-top:-6px}
+.reco ol{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.reco li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:22px 0;border-top:1px solid var(--hair)}
+.reco li:last-child{border-bottom:1px solid var(--hair)}
+.reco li a{grid-column:2;display:inline-block;justify-self:start}
+.reco li img{height:40px;width:auto}
+.reco li .num{padding-top:12px}
+.reco li p{grid-column:2;color:var(--ink-soft);max-width:58ch;margin-top:10px;font-size:17px}
+.reco li strong{color:var(--ink)}
+.web-note{margin-top:32px;max-width:62ch;font-size:17px;color:var(--ink-soft)}
+.foot{padding:24px 0 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--hair)}
+
+/* Sprungleiste rechts (nur breite Bildschirme) */
+.rail{display:none;position:fixed;right:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:2px;font-size:11px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--muted);z-index:2}
+.rail a{text-decoration:none;color:inherit;padding:3px 7px;border-radius:3px;text-align:center}
+.rail a:hover{color:var(--ink);background:var(--paper-warm)}
+.rail a.top,.rail a.end{font-size:10px;text-transform:uppercase;margin:0 0 4px}
+.rail a.end{margin:4px 0 0}
+
+@media (max-width:480px){ .pill-nav span:nth-child(n+2){display:none} }
+@media (min-width:720px){
+  :root{--gutter:32px;--cap:44px;--cmp-h:72px;--claim-h:72px;--ink-h:44px}
+  .proofs{grid-template-columns:1fr 1fr}
+  .proof--pill{grid-column:1 / -1}
+  .lockup-primary{padding:48px 36px}
+  .variant-head{grid-template-columns:auto 1fr auto}
+  .variant-head .back{grid-column:3;grid-row:1;order:0;margin-top:0}
+  .variant-text{grid-template-columns:1fr 1fr;gap:48px}
+  .claim-check{padding:36px 36px 28px}
+  .claim-line{height:54px}
+}
+@media (min-width:1000px){
+  .lockups{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:stretch}
+  .lockup-primary{min-height:300px;justify-content:center}
+}
+@media (min-width:1000px) and (max-width:1099px){ .pill-nav span:nth-child(3){display:none} }
+@media (min-width:1100px){
+  :root{--gutter:48px;--cap:56px;--cmp-h:92px}
+  .head{padding:88px 0 56px}
+}
+@media (min-width:1360px){ .rail{display:flex} }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow">KAPi · Branding · Schriftvarianten</p>
+    <h1>Zehn Wortmarken für den Ring</h1>
+    <p class="lead">Gesucht ist eine Wortmarke „KAPi“, die neben dem Ring trägt – warm, erwachsen und möglichst nah an der Handschrift des Claims „stark durch Vielfalt“.</p>
+    <div class="ref"><img src="../../assets/logo/ring-primary.svg" alt="Heutiges KAPi-Logo mit Wortmarke in Inter"><span>Heutige Wortmarke (Inter) als Referenz</span></div>
+  </div>
+</header>
+
+<section class="cmp" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sect-title"><h2 id="cmp-h">Schnellvergleich</h2><p>Alle zehn in gleicher Kappenhöhe, auf einer Grundlinie – jede Zeile führt zur Variante</p></div>
+    <ol>
+<li class="cmp-row"><a class="cmp-link" href="#v01">
+  <span class="cmp-word"><img src="01-caveat-brush/wortmarke.svg" alt="KAPi in Caveat Brush" style="--f:1.2416;--b:0.9000"></span>
+  <span class="cmp-meta"><span class="num">01</span><span class="fam">Caveat Brush</span><span class="kat">Handschrift / Marker</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v02">
+  <span class="cmp-word"><img src="02-plus-jakarta-sans/wortmarke.svg" alt="KAPi in Plus Jakarta Sans" style="--f:1.0800;--b:0.9630"></span>
+  <span class="cmp-meta"><span class="num">02</span><span class="fam">Plus Jakarta Sans</span><span class="kat">Sans</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v03">
+  <span class="cmp-word"><img src="03-mansalva/wortmarke.svg" alt="KAPi in Mansalva" style="--f:1.1334;--b:0.9176"></span>
+  <span class="cmp-meta"><span class="num">03</span><span class="fam">Mansalva</span><span class="kat">Handschrift / Marker</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v04">
+  <span class="cmp-word"><img src="04-eigene-handschrift/wortmarke.svg" alt="KAPi in Eigene Handschrift" style="--f:1.4814;--b:0.6931"></span>
+  <span class="cmp-meta"><span class="num">04</span><span class="fam">Eigene Handschrift</span><span class="kat">Handschrift / Marker</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v05">
+  <span class="cmp-word"><img src="05-kalam/wortmarke.svg" alt="KAPi in Kalam" style="--f:1.0962;--b:0.9794"></span>
+  <span class="cmp-meta"><span class="num">05</span><span class="fam">Kalam</span><span class="kat">Handschrift / Marker</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v06">
+  <span class="cmp-word"><img src="06-outfit/wortmarke.svg" alt="KAPi in Outfit" style="--f:1.0914;--b:0.9633"></span>
+  <span class="cmp-meta"><span class="num">06</span><span class="fam">Outfit</span><span class="kat">Sans</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v07">
+  <span class="cmp-word"><img src="07-bricolage-grotesque/wortmarke.svg" alt="KAPi in Bricolage Grotesque" style="--f:1.1906;--b:0.9664"></span>
+  <span class="cmp-meta"><span class="num">07</span><span class="fam">Bricolage Grotesque</span><span class="kat">Sans</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v08">
+  <span class="cmp-word"><img src="08-fraunces/wortmarke.svg" alt="KAPi in Fraunces" style="--f:1.0829;--b:0.9631"></span>
+  <span class="cmp-meta"><span class="num">08</span><span class="fam">Fraunces</span><span class="kat">Serif</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v09">
+  <span class="cmp-word"><img src="09-gabarito/wortmarke.svg" alt="KAPi in Gabarito" style="--f:1.1402;--b:0.9649"></span>
+  <span class="cmp-meta"><span class="num">09</span><span class="fam">Gabarito</span><span class="kat">Sans</span></span>
+</a></li>
+<li class="cmp-row"><a class="cmp-link" href="#v10">
+  <span class="cmp-word"><img src="10-covered-by-your-grace/wortmarke.svg" alt="KAPi in Covered By Your Grace" style="--f:1.3026;--b:0.9690"></span>
+  <span class="cmp-meta"><span class="num">10</span><span class="fam">Covered By Your Grace</span><span class="kat">Handschrift / Marker</span></span>
+</a></li>
+    </ol>
+  </div>
+</section>
+
+<main>
+<div class="wrap"><section class="variant" id="v01" aria-labelledby="h01">
+  <header class="variant-head">
+    <span class="num">01</span>
+    <h2 id="h01">Marker wie der Claim</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Caveat Brush · Gewicht 400 · Handschrift / Marker</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="01-caveat-brush/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Caveat Brush"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="01-caveat-brush/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 252.79 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(113.841 66.000) scale(0.52500)">
+<path fill="#ffffff" d="M30.05 -100Q37.64 -99.03 38.37 -98.79Q39.1 -98.55 39.26 -98.14Q39.42 -97.74 39.66 -97.09Q39.9 -96.45 39.74 -95.32Q39.26 -92.57 37.56 -87.88Q35.86 -83.2 36.35 -79.32Q34.25 -71.24 33.6 -61.39V-59.29Q37.64 -66.72 38.13 -67.37Q40.06 -69.63 44.91 -77.22L49.92 -82.39Q50.08 -82.55 50.81 -83.84Q51.53 -85.14 51.7 -85.78Q61.39 -96.45 66.4 -97.09Q69.63 -97.74 72.86 -97.25Q76.74 -96.45 76.74 -93.46Q76.74 -90.47 72.86 -86.75L63.97 -74.8Q63.33 -73.02 61.71 -71.41Q61.07 -70.6 58.97 -68.34Q57.35 -66.4 52.02 -58.64L48.3 -54.77Q47.33 -53.8 46.04 -51.37Q42.81 -46.53 42.97 -45.15Q43.13 -43.78 44.26 -41.84Q46.69 -39.42 50.24 -33.6Q52.99 -31.02 56.06 -25.85L59.94 -22.78Q61.07 -22.13 62.52 -20.19Q68.66 -14.05 70.36 -12.52Q72.05 -10.99 73.67 -10.18Q74.15 -9.69 76.82 -7.43Q79.48 -5.17 79.81 -4.04Q80.13 -2.91 78.35 -0.97Q77.54 -0.97 69.95 0.48H65.59Q64.94 0.16 63.33 0Q58.32 -0.16 56.06 -1.29L50.73 -5.65L47.17 -8.24Q46.69 -9.69 44.59 -12.76L43.46 -15.02Q41.03 -17.45 40.39 -18.58Q36.51 -24.56 34.41 -26.82L32.63 -29.89Q31.99 -30.53 30.53 -32.47L29.73 -33.12Q29.73 -30.37 29.08 -28.59Q28.43 -26.82 28.03 -25.69Q27.63 -24.56 27.95 -19.87Q27.63 -18.58 27.46 -15.67Q26.98 -13.25 27.46 -12.44Q27.3 -12.12 26.33 -6.46Q25.53 -4.68 26.01 -1.45Q25.69 4.04 20.36 5.01Q17.77 5.17 15.19 5.17Q13.41 4.85 9.21 1.45Q6.62 0 6.14 -2.75Q5.65 -5.49 6.46 -7.92Q6.46 -9.37 6.79 -13.57Q6.3 -15.99 7.27 -18.42Q8.72 -21.16 8.72 -23.99Q8.72 -26.82 8.24 -29.73Q7.11 -33.44 8.24 -37L8.56 -40.87Q8.56 -46.04 9.53 -48.79Q10.66 -60.9 11.95 -64.3L12.6 -66.72Q12.6 -69.31 14.7 -73.67Q15.19 -73.51 15.19 -74.96Q15.83 -80.13 16.72 -81.58Q17.61 -83.04 17.29 -87.88Q17.29 -90.47 18.74 -93.21Q20.52 -96.93 21.08 -97.33Q21.65 -97.74 21.81 -97.9Q21.97 -98.06 22.78 -98.47Q23.59 -98.87 23.75 -99.03V-98.87Q24.72 -99.84 30.05 -100ZM113.21 -43.62Q113.53 -43.94 117 -44.35Q120.48 -44.75 125.16 -47.17Q125.32 -47.17 125 -51.05Q124.52 -57.84 124.19 -60.74Q123.87 -64.62 123.55 -66.24Q123.55 -69.31 121.12 -79L114.02 -54.93Q111.75 -44.91 112.24 -42.65ZM91.4 -38.93 92.37 -46.04Q92.37 -48.14 93.01 -50.24Q93.01 -52.99 95.76 -58.48Q95.76 -58.8 97.21 -62.68Q97.21 -63 100.28 -72.21L102.22 -76.9Q102.22 -77.54 103.03 -79.4Q103.84 -81.26 104.24 -83.12Q104.65 -84.98 105.29 -86.75Q107.55 -91.11 109.33 -94.18Q112.72 -100.65 121.93 -100L127.1 -99.52Q131.95 -98.22 134.53 -96.77Q138.25 -95.32 139.54 -93.62Q140.83 -91.92 140.67 -88.05Q140.83 -86.11 141.64 -71.24Q142.45 -56.38 142.45 -56.22L143.26 -49.27Q143.26 -48.3 146.81 -26.01L150.37 -14.7Q153.6 -5.65 153.84 -5.25Q154.08 -4.85 155.21 -1.78Q156.99 3.55 152.14 5.33Q147.78 5.98 145.68 4.52Q144.87 4.52 141.96 3.07Q141.64 2.26 140.11 1.53Q138.57 0.81 138.09 0.32Q136.31 -0.16 134.86 -4.68Q134.37 -5.01 133.08 -7.27Q131.95 -9.53 132.43 -10.99Q131.3 -12.44 131.3 -16.96Q129.85 -19.39 129.85 -24.56Q129.85 -29.73 128.23 -32.63Q119.99 -28.92 110.62 -28.59Q108.85 -28.59 108.85 -27.95Q108.85 -26.49 107.88 -22.78L105.13 -5.01Q106.75 6.95 102.22 7.59Q100.93 7.59 97.94 8.24Q94.95 8.89 93.01 7.11Q89.3 5.01 87.76 2.83Q86.23 0.65 86.39 -2.1Q86.55 -4.36 87.2 -11.79Q87.52 -12.12 87.44 -15.43Q87.36 -18.74 87.84 -20.52L90.43 -30.53Q90.91 -30.86 91.72 -35.38Q91.56 -35.7 91.56 -37ZM208.1 -87.08Q203.9 -89.5 191.78 -89.5L192.75 -79.48Q194.05 -70.76 195.01 -46.85Q196.47 -47.17 196.95 -47.66Q198.25 -48.63 199.7 -48.63Q201.8 -49.11 203.74 -51.53Q208.58 -55.57 211.17 -58.32L216.5 -64.46Q216.99 -64.62 218.12 -68.09Q219.25 -71.57 219.57 -73.83Q219.57 -78.51 218.6 -79.16Q218.6 -79.48 216.66 -83.2Q216.02 -83.68 212.79 -85.62ZM174.66 -105.65 183.71 -106.95 195.34 -107.75 201.48 -106.95Q202.12 -106.3 204.55 -106.14Q209.23 -106.3 217.15 -100.81Q219.09 -100.16 220.38 -98.55L226.52 -91.11Q226.84 -90.79 227.49 -89.42Q228.13 -88.05 229.26 -86.27Q228.94 -86.27 229.75 -84.98Q231.85 -81.42 231.69 -80.78Q232.49 -80.13 233.3 -76.58Q234.11 -73.02 233.79 -71.73Q233.95 -71.57 233.46 -68.01Q232.33 -60.26 229.42 -56.54L227.32 -52.67L223.77 -47.5L221.67 -45.56Q215.85 -39.1 207.45 -35.54Q207.13 -35.38 206.48 -35.22L202.61 -33.93L196.31 -32.31Q196.31 -27.63 197.44 -10.66Q198.08 -4.85 198.41 -4.2Q198.41 1.13 197.76 2.99Q197.11 4.85 195.66 5.74Q194.21 6.62 190.65 6.79Q189.68 7.11 187.26 6.22Q184.84 5.33 183.38 3.55L182.41 -1.62Q182.74 -1.94 181.44 -4.68Q180.31 -5.98 179.67 -9.21L178.54 -24.56L178.37 -29.73Q169 -29.08 167.07 -34.89Q165.45 -37.96 166.42 -38.93L167.23 -41.03Q169.17 -44.1 174.66 -44.1H178.05Q177.73 -44.43 177.73 -46.37L177.08 -53.15V-56.06L176.92 -58.16Q177.08 -59.61 176.76 -61.39V-62.36L176.44 -66.4V-69.47L176.27 -71.08Q176.27 -82.55 174.98 -85.62Q169.65 -82.55 167.87 -82.31Q166.1 -82.07 161.9 -84.65Q160.12 -86.11 159.96 -87.88Q157.05 -91.92 158.02 -94.51Q158.34 -95.8 160.6 -98.55Q160.77 -99.19 164.48 -101.45Q167.39 -104.36 174.66 -105.65ZM256.4 -101.29Q267.22 -101.29 271.58 -96.93Q271.58 -94.18 267.87 -85.78Q267.22 -83.04 265.77 -81.42L263.67 -79.32Q262.86 -78.84 262.05 -78.84Q256.23 -77.38 253 -81.1Q252.36 -82.07 251.47 -82.55Q250.58 -83.04 250.1 -85.46Q248.64 -87.56 248.64 -88.69Q248.32 -98.71 255.91 -101.29ZM255.1 -63.17Q256.72 -63.97 262.7 -61.55Q263.34 -60.9 264.63 -60.26L267.22 -58.16Q267.87 -57.51 267.87 -56.06V-41.84Q267.87 -38.61 267.54 -36.03V-35.06Q267.06 -28.43 268.35 -5.17Q268.84 -0.65 266.25 0.32Q263.5 0.32 262.7 -0.48Q262.05 -0.81 261.57 -0.81H260.43L259.47 -0.48Q258.98 -0.48 257.69 -1.21Q256.4 -1.94 255.99 -2.75Q255.59 -3.55 254.62 -3.72Q252.84 -4.36 252.68 -6.14Q250.42 -10.5 250.34 -11.31Q250.26 -12.12 249.77 -13.09L248.96 -27.14Q248.96 -29.56 249.29 -30.86V-34.73Q249.45 -36.51 249.61 -41.28Q249.77 -46.04 250.1 -48.95Q249.77 -53.15 249.77 -54.6Q249.77 -56.06 249.93 -56.7Q248.16 -58.48 250.1 -61.55Q252.2 -63.17 254.13 -63.17Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="01-caveat-brush/kapi-stacked.svg" alt="" style="--r:1.0304"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  <figure class="claim-check"><img src="01-caveat-brush/kapi-primary.svg" alt="" class="claim-logo" style="--r:1.0000"><img src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="stark durch Vielfalt" class="claim-line"><figcaption>Verwandtschaft mit dem Claim: Wortmarke über der originalen Handschrift „stark durch Vielfalt“</figcaption></figure>
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Breiter, leicht geneigter Pinsel-Marker mit schnellem Tempo – Strichstärke und Duktus kommen dem handgeschriebenen „stark durch Vielfalt“ am nächsten, das K steht selbstbewusst, das kleine i bleibt auch bei 28 px Ringhöhe klar. Erwachsen und kräftig, trägt neben dem bunten Ring ohne zu konkurrieren.</p><p class="specimen" style="font-family:'Caveat Brush';font-weight:400">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Namensverwandt mit dem früher abgelehnten Caveat – formal ein anderer, deutlich ruhigerer Schnitt, aber im Gespräch so benennen. Das A ist leicht schmaler als der Rest.</p><p class="score"><span>Jury-Schnitt</span><strong>9</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v02" aria-labelledby="h02">
+  <header class="variant-head">
+    <span class="num">02</span>
+    <h2 id="h02">Ruhig und zeitgemäß</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Plus Jakarta Sans · Gewicht 600 · Sans</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="02-plus-jakarta-sans/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Plus Jakarta Sans"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="02-plus-jakarta-sans/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 255.98 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(110.417 64.400) scale(0.50800)">
+<path fill="#ffffff" d="M10.34 0V-100H26.17V-45.77L22.01 -47.38L67.25 -100H86.98L46.98 -53.15L47.79 -64.43L88.59 0H69.93L40.67 -45.77L26.17 -28.86V0ZM91.54 0 126.71 -100H146.31L181.48 0H164.56L156.91 -22.42H116.24L108.46 0ZM120.81 -36.51H152.08L134.36 -88.86H138.79ZM193.29 0V-100H229.66Q239.73 -100 247.45 -96.31Q255.17 -92.62 259.46 -85.57Q263.76 -78.52 263.76 -68.72Q263.76 -59.06 259.4 -52.08Q255.03 -45.1 247.38 -41.34Q239.73 -37.58 229.66 -37.58H209.13V0ZM209.13 -51.68H230.07Q235.44 -51.68 239.46 -53.83Q243.49 -55.97 245.77 -59.8Q248.05 -63.62 248.05 -68.86Q248.05 -74.09 245.77 -77.92Q243.49 -81.74 239.46 -83.83Q235.44 -85.91 230.07 -85.91H209.13ZM278.52 0V-72.62H293.69V0ZM278.52 -82.55V-100H293.69V-82.55Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="02-plus-jakarta-sans/kapi-stacked.svg" alt="" style="--r:1.0000"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Humanistisch-geometrische Sans mit breiten, offenen Formen und weichen Bögen, die die Ringfiguren aufnehmen, ohne steril zu werden. Wirkt verlässlich, freundlich und erwachsen; die sicherste Alltags-Wortmarke mit null Kindlich-Risiko.</p><p class="specimen" style="font-family:'Plus Jakarta Sans';font-weight:600">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Weniger Eigencharakter als die Handschriften – lebt vom Zusammenspiel mit Ring und Claim, isoliert nicht unverwechselbar.</p><p class="score"><span>Jury-Schnitt</span><strong>8,6</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v03" aria-labelledby="h03">
+  <header class="variant-head">
+    <span class="num">03</span>
+    <h2 id="h03">Marker mit Schwung</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Mansalva · Gewicht 400 · Handschrift / Marker</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="03-mansalva/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Mansalva"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="03-mansalva/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 274.43 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(114.660 66.000) scale(0.52500)">
+<path fill="#ffffff" d="M19.43 5.34Q16.14 4.24 14.3 3.49Q12.45 2.74 11.42 0.41Q10.4 -1.92 9.44 -7.8L8.89 -14.77Q8.62 -17.65 8.41 -20.11Q8.21 -22.57 8.21 -24.76Q8.21 -31.19 9.23 -37.69Q10.26 -44.19 12.31 -53.9Q13.68 -60.74 15.25 -67.1Q16.83 -73.46 18.6 -79.34Q20.25 -84.54 23.12 -90.01Q24.62 -92.75 25.44 -94.39Q26.27 -96.03 26.54 -96.58Q28.32 -100 30.92 -100Q32.97 -100 37.21 -97.95Q39.26 -96.99 40.01 -96.17Q40.77 -95.35 40.77 -94.12Q40.77 -92.89 39.95 -90.56L35.29 -77.29Q34.75 -75.79 33.99 -73.53Q33.24 -71.27 32.15 -68.26Q31.87 -67.44 31.46 -65.8Q31.05 -64.16 30.37 -61.56Q30.92 -61.15 31.46 -60.88Q34.06 -62.79 36.73 -64.77Q39.4 -66.76 42.27 -68.81L72.23 -90.01Q73.73 -91.11 76.74 -91.11Q79.21 -91.11 81.46 -90.22Q83.72 -89.33 84.68 -87.82Q85.5 -86.59 85.5 -85.36Q85.5 -83.58 83.31 -81.4L68.26 -68.67L64.43 -65.53Q57.87 -60.47 54.72 -57.46Q51.03 -54.31 51.03 -52.26Q51.03 -50.75 53.35 -46.79L55.81 -42.95Q61.83 -33.38 66.62 -26.13Q71.41 -18.88 75.99 -13Q80.57 -7.11 85.77 -1.5L88.1 1.09Q85.77 3.01 83.99 3.01Q82.35 3.01 80.85 1.78Q71.41 -5.2 64.02 -12.52Q56.63 -19.84 51.3 -28.59Q49.93 -30.78 48.22 -33.24Q46.51 -35.7 44.46 -38.44Q44.32 -38.71 43.43 -40.01Q42.54 -41.31 40.9 -43.64L36.94 -40.36Q33.11 -37.35 30.3 -34.95Q27.5 -32.56 25.58 -30.64Q24.35 -29.55 23.67 -27.56Q22.98 -25.58 22.85 -23.67Q22.71 -22.57 22.71 -20.93Q22.71 -19.29 22.71 -16.96L22.85 -3.42Q22.85 -0.27 22.23 1.85Q21.61 3.97 19.43 5.34ZM180.98 1.92 179.48 1.64Q172.5 0 172.5 -6.98Q172.5 -8.21 172.64 -8.62Q172.36 -9.44 172.64 -10.94Q172.77 -12.18 172.7 -13.34Q172.64 -14.5 172.36 -15.46Q171.68 -18.06 170.86 -21.61Q170.04 -25.17 168.94 -29.69Q168.12 -33.38 165.52 -33.38Q164.56 -33.38 163.33 -32.97Q159.09 -31.6 155.88 -30.57Q152.66 -29.55 150.2 -28.86L143.63 -26.95Q140.9 -26.13 138.23 -25.51Q135.56 -24.9 133.24 -24.35Q128.59 -23.12 125.85 -18.74Q124.76 -16.83 123.11 -14.02Q121.47 -11.22 119.56 -7.66Q116.96 -3.01 112.72 -3.01Q108.34 -3.01 105.33 -6.7Q103.28 -9.03 103.28 -11.22Q103.28 -12.72 104.1 -14.36L113.54 -33.52Q121.34 -49.38 125.99 -58.89Q130.64 -68.4 132.14 -71.55Q141.03 -87.55 155.54 -94.53Q158.82 -96.03 161.97 -96.03Q166.07 -96.03 169.56 -93.91Q173.05 -91.79 174.96 -87.96Q177.7 -82.22 178.93 -73.32Q179.75 -67.44 180.57 -56.22L180.84 -49.11Q180.98 -29.69 186.04 -13.68Q186.32 -12.59 186.52 -11.22Q186.73 -9.85 186.73 -8.07Q186.73 -7.11 186.66 -5.81Q186.59 -4.51 186.45 -2.87Q186.32 -0.68 184.81 0.62Q183.31 1.92 180.98 1.92ZM134.74 -38.71Q144.04 -40.36 152.05 -41.72Q160.05 -43.09 166.62 -44.05Q166.48 -52.8 166.21 -58.96Q165.93 -65.12 165.45 -70.04Q164.97 -74.97 163.88 -80.03Q157.18 -78.8 152.94 -72.91Q145.82 -63.34 140.62 -51.98Q140.21 -51.03 139.32 -49.11Q138.44 -47.2 137.07 -44.05ZM213.89 0Q211.29 0 210.27 -1.23Q209.24 -2.46 209.38 -5.61L209.65 -11.08Q210.47 -27.36 211.7 -35.29Q212.25 -39.26 213.21 -43.91Q214.17 -48.56 215.05 -52.39Q215.94 -56.22 216.22 -57.59Q217.18 -61.56 217.86 -64.57Q218.54 -67.58 218.95 -69.63L211.84 -70.86Q210.06 -74.42 210.2 -77.02Q210.47 -81.4 214.3 -85.91Q217.18 -89.19 221.14 -91.24Q225.11 -93.3 229.35 -93.98Q232.5 -94.25 235.23 -94.46Q237.97 -94.66 240.29 -94.66Q259.17 -94.66 278.32 -86.73Q279.42 -86.18 280.65 -85.5Q281.88 -84.82 282.98 -83.86Q284.07 -82.9 284.89 -82.22Q285.71 -81.53 285.98 -81.26Q291.32 -77.02 291.32 -71.82Q291.32 -68.54 289.27 -64.57Q288.31 -62.38 285.57 -59.23Q273.13 -44.87 252.61 -37.35Q250.14 -36.39 248.37 -36.39Q245.36 -36.39 242.69 -38.44Q240.02 -40.49 238.24 -44.05L242.07 -46.51Q245.36 -48.7 247.82 -50.34Q250.28 -51.98 251.79 -53.21Q256.98 -57.32 261.63 -61.15Q266.29 -64.98 270.12 -68.54Q271.76 -69.9 273.67 -73.6Q272.58 -78.39 271.35 -78.93Q270.66 -79.21 270.05 -79.34Q269.43 -79.48 268.89 -79.62L242.21 -81.81Q237.42 -82.22 236.19 -76.74L224.7 -23.53Q224.15 -21.48 223.81 -19.7Q223.47 -17.92 223.19 -16.42L222.24 -11.22L221.01 -5.06Q220.46 -2.87 219.23 -1.57Q218 -0.27 215.67 -0.14ZM301.47 -60.19 296 -61.15Q290.93 -61.97 291.07 -68.67Q289.98 -69.77 289.98 -71.27Q289.98 -72.23 290.52 -72.98Q291.07 -73.73 292.3 -73.73Q297.23 -73.73 303.93 -70.31Q304.75 -70.18 305.37 -68.06Q305.98 -65.94 305.57 -64.57Q305.43 -63.61 303.93 -62.38Q302.15 -61.01 301.47 -60.19ZM304.75 0.14Q301.33 0.14 298.94 -1.78Q296.54 -3.69 296 -6.7L292.44 -35.7L291.89 -38.3Q292.58 -41.18 292.58 -42.68Q292.58 -44.6 293.74 -45.69Q294.9 -46.79 298.18 -46.79Q302.01 -46.79 304.96 -44.39Q307.9 -42 308.58 -38.17Q308.99 -36.25 309.13 -33.93Q309.26 -31.6 309.26 -30.92L311.18 -7.52Q311.45 -3.83 310.09 -1.85Q308.72 0.14 304.75 0.14Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="03-mansalva/kapi-stacked.svg" alt="" style="--r:1.0222"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  <figure class="claim-check"><img src="03-mansalva/kapi-primary.svg" alt="" class="claim-logo" style="--r:1.0000"><img src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="stark durch Vielfalt" class="claim-line"><figcaption>Verwandtschaft mit dem Claim: Wortmarke über der originalen Handschrift „stark durch Vielfalt“</figcaption></figure>
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Dynamischer Marker mit Haltung: großes, ausladendes K, schnelle Bögen, klare Verwandtschaft zu Neigung und Tempo des Claims. Lebendig und warm, dabei eindeutig erwachsen – gute Balance aus Charakter und Lesbarkeit.</p><p class="specimen" style="font-family:'Mansalva';font-weight:400">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Das K greift breit aus und braucht etwas mehr Abstand zum Ring; die Kombination K–A schließt sich optisch, in sehr kleinen Größen minimal unruhiger als Caveat Brush.</p><p class="score"><span>Jury-Schnitt</span><strong>8,4</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v04" aria-labelledby="h04">
+  <header class="variant-head">
+    <span class="num">04</span>
+    <h2 id="h04">Aus dem Claim gebaut <span class="tag">Studie</span></h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Eigene Handschrift · ohne Schriftdatei (Claim-Vektoren) · Handschrift / Marker</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="04-eigene-handschrift/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Eigene Handschrift"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="04-eigene-handschrift/kapi-primary.svg" alt="" style="height:30.94px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 223.46 90.59" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.1050" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(-17.531 -19.822) scale(0.35318)">
+<path fill="#ffffff" d="M381.2 248C378.2 244.5 378 243.8 378 236.8C378 231.3 378.4 228.9 379.5 228C380.6 227.1 381 224.5 381 217.6C381 208.7 381.1 208.3 384 205.5C386.5 203.1 387 201.8 387 197.9C387 195 387.6 192.8 388.5 192C389.6 191.1 390 188.7 390 183C390 177.3 390.4 174.9 391.5 174C392.6 173.1 393 170.7 393 165C393 159.3 393.4 156.9 394.5 156C395.5 155.1 396 152.8 396 148.5C396 144.2 396.5 141.9 397.5 141C398.6 140.1 399 137.7 399 132C399 126.3 399.4 123.9 400.5 123C401.6 122.1 402 119.7 402 114C402 108.4 402.4 105.9 403.5 105C404.3 104.3 405 101.6 405.2 98.7L405.5 93.5H416.5L416.8 109.1C417 122.1 416.8 124.9 415.5 126C414.5 126.9 414 129.1 414 133.5C414 137.8 413.5 140.1 412.5 141C411.4 141.9 411 144.3 411 150C411 155.7 410.6 158.1 409.5 159C407.8 160.4 407.4 168 409.1 168C409.7 168 411.3 166.7 412.7 165C414 163.4 416 162 417 162C418 162 419.3 161.3 420 160.5C420.7 159.7 422 159 423 159C424 159 425.3 159.7 426 160.5C426.7 161.3 428 162 428.9 162C429.9 162 431.6 163 432.8 164.3C434.6 166.2 435 167.8 435 172.8C435 177.4 434.6 179.2 433.5 179.6C432.7 180 432 181.3 432 182.6C432 184 431.3 185.3 430.5 185.6C429.7 186 429 187.2 429 188.4C429 190.9 416.3 204 413.9 204C411.6 204 407.8 208.5 408.2 210.7C408.4 211.7 409.5 212.6 410.7 212.8C411.9 213 413.4 213.8 414 214.6C414.7 215.4 416 216 417 216C418 216 419.3 216.7 420 217.5C420.7 218.3 422.7 219 424.5 219C426.3 219 428.3 219.7 429 220.5C429.9 221.6 432.3 222 437.9 222H445.6L450 217.5C452.4 215 455.2 213 456.1 213C457 213 458.3 212.3 459 211.5C460.8 209.3 463.3 209.6 465.8 212.3C466.1 212.6 466.4 213 466.6 213.3C466.8 212.3 466.9 211.1 466.9 209.8C466.9 206.4 467.3 204.8 468.4 204.4C469.2 204 469.9 202.8 469.9 201.5C469.9 200.3 470.6 198.7 471.4 198C472.2 197.3 472.9 195.2 472.9 193.3C472.9 191.2 473.5 189.7 474.4 189.4C475.2 189 475.9 187.8 475.9 186.6C475.9 184.1 494.5 165 497 165C497.9 165 499.2 164.3 499.9 163.5C500.6 162.7 501.9 162 502.9 162C503.9 162 505.2 161.3 505.9 160.5C506.7 159.6 508.9 159 511.9 159C514.9 159 517.1 158.4 517.9 157.5C518.8 156.5 521.1 156 525.4 156C529.7 156 532 156.5 532.9 157.5C533.6 158.3 535.6 159 537.4 159C539.2 159 541.2 159.6 541.9 160.4C542.5 161.2 544 162 545.2 162.2C547.1 162.5 547.4 163.2 547.7 167.5C548 172.3 547.8 172.7 543.4 177C540.9 179.4 538.9 182.2 538.9 183.1C538.9 184 538.2 185.3 537.4 186C536.6 186.7 535.9 188.7 535.9 190.5C535.9 192.3 535.2 194.3 534.4 195C533.6 195.7 532.9 197.7 532.9 199.5C532.9 201.3 532.2 203.3 531.4 204C529.3 205.7 529.2 222 531.3 222C532.1 222 533 221.3 533.3 220.4C533.7 219.3 535.1 219 539.1 219.2L544.4 219.5L544.7 224.8C544.9 228.8 544.6 230.2 543.5 230.6C542.5 231 541.9 232.4 541.9 234.1C541.9 236.5 541.5 237 539.6 237C538.3 237 536 238.3 534.4 240C531.8 242.7 530.9 243 525.4 243C519.7 243 519.1 242.8 515.6 239.2L511.9 235.4V226.3C511.9 219.5 512.3 216.9 513.4 216C515.2 214.5 515.6 201 513.8 201C513.2 201 511.6 202.3 510.2 204C508.9 205.7 507 207 506 207C505.1 207 500.3 211.1 495.4 216C490.5 220.9 485.7 225 484.9 225C484 225 482 226.4 480.4 228C477.8 230.8 476.9 231.1 472.4 230.8C467.9 230.5 467.4 230.2 467.1 228C466.9 226.6 466.1 225.1 465.3 224.7C464.8 224.4 464.5 223.9 464.3 223.2C461.9 227 454.9 234 452.8 234C452 234 450.7 234.7 450 235.5C449.3 236.3 448 237 447 237C446 237 444.7 237.7 444 238.5C443.3 239.3 441.3 240 439.5 240C437.7 240 435.7 239.3 435 238.5C434.2 237.6 432 237 429 237C426 237 423.8 236.4 423 235.5C422.3 234.7 420.3 234 418.5 234C416.7 234 414.7 233.3 414 232.5C413.3 231.7 412 231 411 231C410 231 408.7 230.3 408 229.5C407 228.3 405.2 228 401.6 228.2L396.5 228.5L396.2 236.5C395.9 245 393.8 249 389.8 249C388.8 249 387.7 249.7 387.4 250.5C386.5 252.8 384.8 252.2 381.2 248ZM551.4 305C548.7 302.5 548.2 299.7 550.3 298.7C551.3 298.2 551.6 296.3 551.3 291.2C550.9 286.5 551.2 284.1 552.2 283.2C553 282.3 553.5 280.1 553.3 277.1C553.1 274.1 553.5 271.8 554.4 271C555.2 270.1 555.6 267.9 555.4 264.9C555.2 261.9 555.7 259.7 556.5 258.8C557.4 257.9 557.8 255.7 557.6 252.7C557.4 249.7 557.8 247.5 558.7 246.6C559.5 245.8 560 243.5 559.7 240.5C559.5 237.5 560 235.3 560.8 234.4C561.5 233.8 562 232.2 562 230.6C559.6 230.3 559.2 229.8 558.9 228C558.7 226.6 557.9 225.1 557.1 224.7C555.2 223.6 555.3 217.6 557.2 216C558.2 215.2 558.7 213 558.7 209.8C558.7 206.4 559.1 204.8 560.2 204.4C561 204 561.7 202.8 561.7 201.5C561.7 200.3 562.4 198.7 563.2 198C564 197.3 564.7 195.2 564.7 193.3C564.7 191.2 565.3 189.7 566.2 189.4C567 189 567.7 187.8 567.7 186.6C567.7 185.7 570.1 182.7 573.3 179.2C573.4 178.4 573.4 177.4 573.3 176.4C573.1 173.4 573.5 171.2 574.4 170.3C575.2 169.5 575.7 167.2 575.5 164.3C575.3 161.4 575.7 159 576.4 158.2C577.2 157.5 577.9 156 578 154.8C578.2 152 581.2 151.1 583.5 153C584.4 153.7 586.2 154.5 587.3 154.6C589.1 154.8 589.4 155.7 590.3 164.3L590.3 164.6C590.9 164.3 591.4 163.9 591.7 163.5C592.4 162.7 593.7 162 594.7 162C595.7 162 597 161.3 597.7 160.5C598.5 159.6 600.7 159 603.7 159C606.7 159 608.9 158.4 609.7 157.5C610.6 156.5 612.9 156 617.2 156C621.5 156 623.8 156.5 624.7 157.5C625.4 158.3 627.4 159 629.2 159C631 159 633 159.6 633.7 160.4C634.3 161.2 635.8 162 637 162.2C638.9 162.5 639.2 163.2 639.5 167.5C639.8 172.3 639.6 172.7 635.2 177C632.7 179.4 630.7 182.2 630.7 183.1C630.7 184 630 185.3 629.2 186C628.4 186.7 627.7 188.7 627.7 190.5C627.7 192.3 627 194.3 626.2 195C625.4 195.7 624.7 197.7 624.7 199.5C624.7 201.2 624.1 203.1 623.3 203.9C623.4 204.4 623.5 204.9 623.5 205.4C623.5 210 619.7 213.8 615.1 213.8C610.4 213.8 606.7 210 606.7 205.4C606.7 205.1 606.7 204.7 606.7 204.4C606.6 202.4 606.2 201 605.6 201C605 201 603.4 202.3 602 204C600.7 205.7 598.8 207 597.8 207C596.9 207 592.1 211.1 587.2 216C583.7 219.6 580.2 222.7 578.2 224.2C578.2 224.2 578.2 224.2 578.2 224.2C577.3 225.1 576.9 227.3 577.1 230.3C577.3 233.3 576.8 235.5 576 236.4C575.1 237.3 574.7 239.5 574.9 242.7C575.2 246.1 574.9 247.7 573.8 248.2C572.2 249 572 251.7 573.7 251.6C574 251.6 574.7 251.1 575.4 250.4L568.7 296.3C568.5 296.5 568.4 296.6 568.2 296.7C567.4 297.1 566.8 298.4 566.9 299.6C567.3 305.7 556.4 309.5 551.4 305ZM690.5 225.6C690.5 228.5 688.9 231.1 686.5 232.5C683.3 236 678.8 240 677.4 240C676.6 240 675.3 240.7 674.6 241.5C673.9 242.3 672.6 243 671.6 243C670.6 243 669.3 243.7 668.6 244.5C667.7 245.5 665.4 246 661.2 246C656 246 654.6 245.6 652.8 243.7C651.6 242.4 650.6 240.4 650.6 239.3C650.6 238.1 649.9 237 649.1 236.6C648 236.2 647.6 234.4 647.6 229.5C647.6 224.6 647.2 222.8 646.1 222.4C645.3 222 644.6 221.2 644.6 220.5C644.6 219.8 645.3 219 646.1 218.6C647.3 218.2 647.6 216.1 647.6 208.7C647.6 201.5 648 198.9 649.1 198C649.9 197.3 650.6 195.3 650.6 193.5C650.6 191.7 651.3 189.7 652.1 189C652.9 188.3 653.6 186.3 653.6 184.5C653.6 182.7 654.3 180.7 655.1 180C656 179.2 656.6 177 656.6 174C656.6 171 657.2 168.8 658.1 168C658.9 167.3 659.6 165.3 659.6 163.6C659.6 156.9 667.9 153.5 672.4 158.3C674.2 160.2 674.6 161.8 674.6 166.7C674.6 170.9 674.1 173.1 673.1 174C672.2 174.8 671.6 177 671.6 180C671.6 183 671 185.2 670.1 186C669.3 186.7 668.6 188.7 668.6 190.5C668.6 192.3 667.9 194.3 667.1 195C666.3 195.7 665.6 197.7 665.6 199.5C665.6 201.3 664.9 203.3 664.1 204C663 204.9 662.6 207.5 662.6 214.4C662.6 222.8 662.8 223.9 664.9 225.8C666.2 227 667.9 228 668.7 228C669.9 228 672.8 225.5 675 223C676.1 219.9 679 217.6 682.5 217.6C686.9 217.6 690.5 221.2 690.5 225.6ZM684.3 134.4C683.9 134 683.6 132.8 683.6 131.8C683.6 130.7 682.2 128.7 680.6 127.3C677.8 125 677.5 124.3 677.8 119.6L678.1 114.5L683 114.2C689.7 113.8 692.6 116.4 692.6 123.1C692.6 126.2 692.1 128.2 691.2 128.7C690.4 129.1 689.6 130.6 689.4 132C689.1 134.5 685.9 135.9 684.3 134.4ZM500.8 189.8C506.9 183.6 511.9 178.2 511.9 177.8C511.9 176.4 509.1 177 508.5 178.5C508.2 179.3 507.2 180 506.2 180C503.9 180 490.9 192.9 490.9 195.3C490.9 196.2 490.2 197.3 489.4 197.6C487.8 198.2 487.3 201 488.8 201C489.2 201 494.6 195.9 500.8 189.8ZM592.6 189.8C598.7 183.6 603.7 178.2 603.7 177.8C603.7 176.4 600.9 177 600.3 178.5C600 179.3 599 180 598 180C596.5 180 590.2 185.7 586.2 190.3C586.1 191.7 585.6 193.1 585 193.7C584.3 194.4 583.7 196.5 583.9 198.2L583.9 198.3C586.1 196.2 589.2 193.1 592.6 189.8Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="04-eigene-handschrift/kapi-stacked.svg" alt="" style="--r:1.1322"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  <figure class="claim-check"><img src="04-eigene-handschrift/kapi-primary.svg" alt="" class="claim-logo" style="--r:1.1050"><img src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="stark durch Vielfalt" class="claim-line"><figcaption>Verwandtschaft mit dem Claim: Wortmarke über der originalen Handschrift „stark durch Vielfalt“</figcaption></figure>
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Konstruiert aus den echten vektorisierten Buchstaben des Claims: k und a aus „stark“, i aus „Vielfalt“; das p ist aus dem Abstrich des h in „durch“ (Stamm mit Unterlänge) und dem Bauch des a zusammengesetzt. Strichstärke, Marker und Neigung sind damit nicht nachempfunden, sondern identisch – die Verwandtschaft zum Claim ist unmittelbar sichtbar, und die Marke ist unverwechselbar.</p><p class="specimen specimen--none">Keine Schriftdatei – die Buchstaben stammen aus dem vektorisierten Claim.</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Eine Studie, kein fertiger Schriftzug: Schreibweise bewusst „kapi“ in Kleinbuchstaben, weil die Claim-Handschrift keine Versalien kennt – Abweichung von K A P i. Das p ist montiert und wirkt bei 28 px etwas schwerer als k und i; ein einziges handgeschriebenes p (und ein K) vom Original-Schreiber würde aus der Studie eine sichere Wortmarke machen.</p><p class="score"><span>Jury-Schnitt</span><strong>8,1</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v05" aria-labelledby="h05">
+  <header class="variant-head">
+    <span class="num">05</span>
+    <h2 id="h05">Filzstift, aufrecht</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Kalam · Gewicht 700 · Handschrift / Marker</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="05-kalam/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Kalam"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="05-kalam/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 254.22 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(113.947 65.500) scale(0.52000)">
+<path fill="#ffffff" d="M15.97 -1.74H15.7Q12.75 -1.74 8.32 -7.18Q3.89 -12.62 3.89 -16.71Q3.89 -20.81 11.74 -53.42Q19.6 -86.04 19.6 -94.63Q19.6 -100 23.49 -100Q26.71 -100 31.28 -93.62Q35.84 -87.25 35.84 -81.48Q35.84 -77.99 32.35 -63.62Q43.36 -78.26 53.02 -88.12Q62.68 -97.99 66.24 -97.99Q69.8 -97.99 73.42 -94.97Q77.05 -91.95 77.05 -89.73Q77.05 -87.52 70.2 -81.07Q63.36 -74.63 53.29 -64.7Q43.22 -54.77 37.72 -46.17Q37.72 -35.84 49.66 -25.37Q53.29 -22.28 59.33 -18.99Q65.37 -15.7 68.79 -13.36Q72.21 -11.01 72.21 -8.59Q72.21 -1.74 62.55 -1.74Q52.89 -1.74 41.74 -9.6Q30.6 -17.45 25.1 -30.47Q21.61 -20.54 20.81 -16.04Q20 -11.54 19.66 -10.07Q19.33 -8.59 19.06 -7.72Q18.79 -6.85 18.52 -5.77Q18.26 -4.7 17.99 -4.09Q17.72 -3.49 17.45 -2.95Q16.64 -1.74 15.97 -1.74ZM148.63 -52.08Q154 -52.08 156.35 -51.07Q158.69 -50.07 158.69 -47.38Q158.69 -43.76 147.02 -40Q147.29 -29.8 147.29 -20.47Q147.29 -11.14 145.81 -6.51Q144.33 -1.88 141.11 -1.88Q137.89 -1.88 136.08 -5.17Q134.27 -8.46 133.12 -15.97Q131.98 -23.49 130.78 -35.84Q117.08 -32.75 111.04 -30.87Q100.57 -1.88 97.08 -1.88Q94.27 -1.88 89.63 -5.64Q85 -9.4 85 -13.42Q85 -15.7 90.24 -27.65Q87.96 -29.13 86.28 -31.88Q84.6 -34.63 84.6 -37.18Q84.6 -41.61 97.89 -45.64Q98.96 -48.32 100.1 -51.74Q101.24 -55.17 105.88 -67.79Q110.51 -80.4 113.19 -88.86Q114.4 -92.89 121.58 -96.38Q128.76 -99.87 132.79 -99.87Q137.49 -99.87 141.18 -86.85Q144.87 -73.83 146.35 -52.08ZM117.62 -49.8Q121.65 -50.34 129.3 -51.14Q128.9 -55.03 128.02 -64.43Q127.15 -73.83 126.75 -77.99Q124.47 -70.47 117.62 -49.8ZM180.5 -2.42Q177.41 -2.42 173.12 -7.58Q168.82 -12.75 168.82 -15.97Q168.82 -19.19 172.04 -29.26Q181.98 -60.13 182.65 -83.36Q178.08 -88.19 178.08 -91.01Q178.08 -95.44 188.62 -99.4Q199.16 -103.36 208.69 -103.36Q224.8 -103.36 234.12 -95.84Q243.45 -88.32 243.45 -76.64Q243.45 -61.74 228.89 -49.66Q214.33 -37.58 192.18 -33.15Q185.87 -10.47 183.92 -6.44Q181.98 -2.42 180.5 -2.42ZM224.39 -76.24Q224.39 -80.54 221.31 -83.29Q218.22 -86.04 212.98 -86.04Q207.75 -86.04 198.49 -81.07Q201.17 -76.38 201.17 -72.62Q201.17 -65.23 197.28 -50.74Q209.36 -55.57 216.88 -62.35Q224.39 -69.13 224.39 -76.24ZM270.16 -73.96Q266.27 -73.96 261.17 -79.06Q256.07 -84.16 256.07 -87.65Q256.07 -91.14 259.22 -94.83Q262.38 -98.52 265.4 -98.52Q268.42 -98.52 272.58 -91.28Q276.74 -84.03 276.74 -80.74Q276.74 -77.45 274.59 -75.7Q272.45 -73.96 270.16 -73.96ZM258.08 -70.87Q262.78 -70.87 266.47 -65.5Q270.16 -60.13 270.16 -55.17Q270.16 -52.62 265.53 -36.85Q260.9 -21.07 256.34 -6.98Q254.73 -1.74 249.76 -1.74Q246.81 -1.74 244.59 -3.96Q242.38 -6.17 242.38 -9.73Q242.38 -13.29 245.8 -27.45Q249.22 -41.61 251.04 -51.61Q252.85 -61.61 254.39 -66.24Q255.94 -70.87 258.08 -70.87Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="05-kalam/kapi-stacked.svg" alt="" style="--r:1.0056"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  <figure class="claim-check"><img src="05-kalam/kapi-primary.svg" alt="" class="claim-logo" style="--r:1.0000"><img src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="stark durch Vielfalt" class="claim-line"><figcaption>Verwandtschaft mit dem Claim: Wortmarke über der originalen Handschrift „stark durch Vielfalt“</figcaption></figure>
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Aufrechter Filzstift mit sattem, gleichmäßigem Strich, der in der Stärke genau zu den Ringbögen passt. Warm und sehr gut lesbar, auch invers und im Header – die ruhigste der Handschriften, näher an „verlässlich“ als an „schnell“.</p><p class="specimen" style="font-family:'Kalam';font-weight:700">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Weniger Neigung und Tempo als der Claim, dadurch geringere Verwandtschaft; ein Hauch Schulheft bleibt spürbar, kippt aber nicht ins Kindliche.</p><p class="score"><span>Jury-Schnitt</span><strong>8</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v06" aria-labelledby="h06">
+  <header class="variant-head">
+    <span class="num">06</span>
+    <h2 id="h06">Geometrisch wie der Ring</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Outfit · Gewicht 600 · Sans</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="06-outfit/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Outfit"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="06-outfit/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 264.48 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(110.468 64.400) scale(0.50800)">
+<path fill="#ffffff" d="M70.7 0 27.31 -52.2 69.56 -100H93.74L46.66 -48.08V-57.04L95.31 0ZM10.24 0V-100H29.59V0ZM95.81 0 136.06 -100H151.85L191.97 0H171.34L140.33 -82.08H147.44L116 0ZM117.14 -18.63V-34.85H170.91V-18.63ZM218.5 -37.13V-52.92H241.68Q246.23 -52.92 249.93 -54.77Q253.63 -56.61 255.77 -60.1Q257.9 -63.58 257.9 -68.56Q257.9 -73.4 255.77 -76.96Q253.63 -80.51 249.93 -82.36Q246.23 -84.21 241.68 -84.21H218.5V-100H243.67Q253.2 -100 260.82 -96.16Q268.43 -92.32 272.83 -85.28Q277.24 -78.24 277.24 -68.56Q277.24 -58.89 272.83 -51.85Q268.43 -44.81 260.82 -40.97Q253.2 -37.13 243.67 -37.13ZM204.27 0V-100H223.62V0ZM290.4 0V-68.71H309.18V0ZM299.79 -79.8Q295.24 -79.8 292.25 -82.86Q289.27 -85.92 289.27 -90.47Q289.27 -94.88 292.25 -98.01Q295.24 -101.14 299.79 -101.14Q304.49 -101.14 307.4 -98.01Q310.32 -94.88 310.32 -90.47Q310.32 -85.92 307.4 -82.86Q304.49 -79.8 299.79 -79.8Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="06-outfit/kapi-stacked.svg" alt="" style="--r:1.0000"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Streng geometrische Sans mit kreisrunden Bögen – das P und der i-Punkt echoen die Ringfigur fast wörtlich, die Wortmarke wirkt aufgeräumt und modern. Klare Haltung, sehr gute Lesbarkeit in kleinen Größen.</p><p class="specimen" style="font-family:'Outfit';font-weight:600">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Leicht technische Anmutung; Wärme kommt hier aus Farbe und Claim, nicht aus der Schrift. Das A mit spitzer Scheitelform wirkt neben den Rundungen etwas hart.</p><p class="score"><span>Jury-Schnitt</span><strong>7,9</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v07" aria-labelledby="h07">
+  <header class="variant-head">
+    <span class="num">07</span>
+    <h2 id="h07">Grotesk mit Charakter</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Bricolage Grotesque · Gewicht 600 · Sans</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="07-bricolage-grotesque/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Bricolage Grotesque"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="07-bricolage-grotesque/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 282.16 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(109.665 64.400) scale(0.50800)">
+<path fill="#ffffff" d="M11.82 0V-100H30.91V-54.24Q38.79 -57.42 45.91 -62.35Q53.03 -67.27 58.86 -73.41Q64.7 -79.55 68.86 -86.29Q73.03 -93.03 75 -100H96.82Q94.39 -92.12 89.85 -84.62Q85.3 -77.12 79.32 -70.68Q73.33 -64.24 66.67 -59.32Q60 -54.39 53.33 -51.36V-49.39Q60.45 -49.24 66.14 -47.58Q71.82 -45.91 76.36 -42.35Q80.91 -38.79 84.39 -33.48Q87.88 -28.18 90.61 -20.91L98.18 0H76.52L71.67 -16.52Q68.94 -24.7 65.15 -29.7Q61.36 -34.7 55.3 -37.12Q49.24 -39.55 39.85 -39.55H30.91V0ZM111.47 0 146.02 -100H174.05L208.59 0H187.68L161.17 -84.7H159.05L132.23 0ZM129.8 -20.61V-34.09H192.83V-20.61ZM238.67 -29.09V-44.39H262.15Q274.27 -44.39 280.26 -49.17Q286.24 -53.94 286.24 -65Q286.24 -74.85 280.64 -79.85Q275.03 -84.85 263.36 -84.85H238.67V-100H263.82Q273.52 -100 281.24 -97.73Q288.97 -95.45 294.42 -91.06Q299.88 -86.67 302.76 -79.92Q305.64 -73.18 305.64 -64.39Q305.64 -52.88 300.41 -45Q295.18 -37.12 284.95 -33.11Q274.73 -29.09 259.58 -29.09ZM226.09 0V-100H245.18V0ZM325.05 0V-79.24H344.14V0ZM334.59 -91.67Q328.83 -91.67 325.73 -94.17Q322.62 -96.67 322.62 -101.36Q322.62 -106.06 325.73 -108.56Q328.83 -111.06 334.59 -111.06Q340.65 -111.06 343.68 -108.64Q346.71 -106.21 346.71 -101.36Q346.71 -96.67 343.61 -94.17Q340.5 -91.67 334.59 -91.67Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="07-bricolage-grotesque/kapi-stacked.svg" alt="" style="--r:1.0000"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Charaktervolle Grotesk mit humanistischen Details, hoher x-Höhe und einem eigenwilligen, offenen K – die am wenigsten austauschbare der Sans-Varianten. Lebendig und erwachsen, wirkt gestaltet statt „Standardschrift“.</p><p class="specimen" style="font-family:'Bricolage Grotesque';font-weight:600">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Die Eigenheiten (gestauchter Bogen im P, enge Zurichtung) können im Vereinsumfeld als zu designt wahrgenommen werden; braucht in kleinen Größen minimal mehr Laufweite.</p><p class="score"><span>Jury-Schnitt</span><strong>7,7</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v08" aria-labelledby="h08">
+  <header class="variant-head">
+    <span class="num">08</span>
+    <h2 id="h08">Weiche Serif als Kontrast</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Fraunces · Gewicht 500 · Serif</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="08-fraunces/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Fraunces"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="08-fraunces/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 288.32 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(111.753 64.400) scale(0.50800)">
+<path fill="#ffffff" d="M30.71 -38.43 76.86 -84Q79.21 -86.29 79.93 -88.07Q80.64 -89.86 79.86 -91.11Q79.07 -92.36 77 -93.07L72.93 -93.93Q71.36 -94.43 70.71 -95.18Q70.07 -95.93 70.07 -97.07Q70.07 -98.43 71.07 -99.21Q72.07 -100 74 -100H101.07Q103.14 -100 104.11 -99.21Q105.07 -98.43 105.07 -97.07Q105.07 -95.86 104.25 -95.18Q103.43 -94.5 100.86 -93.71Q99.64 -93.36 98.5 -92.86Q97.36 -92.36 95.86 -91.29Q94.36 -90.21 92.07 -88.14Q89.79 -86.07 86.14 -82.79L33.71 -32.14ZM49.5 -53.64 64.5 -65.93 98.93 -11.71Q100.5 -9.29 102.18 -8.14Q103.86 -7 106.14 -6.57Q108.57 -5.86 109.36 -4.96Q110.14 -4.07 110.14 -2.93Q110.14 -1.57 109.14 -0.79Q108.14 0 106.07 0H73Q70.93 0 69.96 -0.79Q69 -1.57 69 -3Q69 -4.14 69.68 -4.93Q70.36 -5.71 71.64 -6.07L75.86 -6.86Q77.43 -7.21 77.5 -8.39Q77.57 -9.57 76.21 -11.71ZM37.93 -11Q37.93 -9.5 38.71 -8.54Q39.5 -7.57 41.14 -7.07L45.14 -6.21Q46.79 -5.57 47.39 -4.86Q48 -4.14 48 -2.93Q48 -1.64 47.07 -0.82Q46.14 0 44.14 0H11.64Q9.64 0 8.68 -0.82Q7.71 -1.64 7.71 -2.93Q7.71 -5.36 10.57 -6.21L15 -7.07Q16.71 -7.5 17.64 -8.5Q18.57 -9.5 18.57 -11V-89Q18.57 -90.5 17.64 -91.5Q16.71 -92.5 15 -92.93L10.57 -93.79Q7.71 -94.64 7.71 -97.07Q7.71 -98.43 8.68 -99.21Q9.64 -100 11.64 -100H44.86Q46.86 -100 47.79 -99.21Q48.71 -98.43 48.71 -97.07Q48.71 -94.64 45.86 -93.79L41.43 -92.93Q39.79 -92.5 38.86 -91.5Q37.93 -90.5 37.93 -89ZM136.64 -40.21H179L179.43 -33.43H136.07ZM144.21 -2.93Q144.21 -1.64 143.25 -0.82Q142.29 0 140.21 0H118Q115.93 0 114.96 -0.79Q114 -1.57 114 -2.93Q114 -3.86 114.57 -4.54Q115.14 -5.21 116.71 -5.93L119.21 -6.86Q121.36 -7.86 122.46 -9.46Q123.57 -11.07 124.86 -15.21L148.86 -87.71Q149.79 -90.57 149.32 -91.82Q148.86 -93.07 146.29 -93.79Q144.36 -94.43 143.57 -95.21Q142.79 -96 142.79 -97.14Q142.79 -98.5 143.79 -99.25Q144.79 -100 146.79 -100H179Q181.07 -100 182 -99.25Q182.93 -98.5 182.93 -97.14Q182.93 -95.93 182.18 -95.14Q181.43 -94.36 179.57 -93.86Q177.57 -93.36 177.21 -92.39Q176.86 -91.43 177.57 -89.21L203 -13.36Q204 -10.14 205.32 -8.57Q206.64 -7 209.07 -6.36Q211.07 -5.64 211.79 -4.89Q212.5 -4.14 212.5 -2.93Q212.5 -1.64 211.5 -0.82Q210.5 0 208.43 0H178.5Q176.5 0 175.5 -0.82Q174.5 -1.64 174.5 -2.93Q174.5 -4.07 175.21 -4.79Q175.93 -5.5 177.43 -5.93L182 -6.71Q183.86 -7.21 183.86 -8.46Q183.86 -9.71 182.93 -12.43L156.64 -92.43L158.86 -93.64L133.36 -16.14Q132.5 -13.36 132.5 -11.61Q132.5 -9.86 133.61 -8.75Q134.71 -7.64 137.07 -6.79L141.29 -5.86Q142.79 -5.36 143.5 -4.71Q144.21 -4.07 144.21 -2.93ZM309.43 -63.86Q309.43 -54.64 304.75 -47.89Q300.07 -41.14 291.54 -37.39Q283 -33.64 271.5 -33.64Q263.79 -33.64 257.32 -35.29Q250.86 -36.93 246.14 -39.86L247.07 -45.57Q249.64 -43.86 252.79 -42.68Q255.93 -41.5 259.43 -40.89Q262.93 -40.29 266.64 -40.29Q273.5 -40.29 278.86 -43.11Q284.21 -45.93 287.25 -51.32Q290.29 -56.71 290.29 -64.36Q290.29 -73.21 286.64 -79.79Q283 -86.36 276.39 -89.96Q269.79 -93.57 260.79 -93.57H254.21V-11Q254.21 -9.5 255.07 -8.43Q255.93 -7.36 257.71 -7.07L264.5 -6.21Q266.14 -5.93 266.86 -5.14Q267.57 -4.36 267.57 -2.93Q267.57 -1.57 266.64 -0.79Q265.71 0 263.71 0H227.93Q225.93 0 224.96 -0.79Q224 -1.57 224 -2.93Q224 -5.36 226.86 -6.21L231.29 -7.07Q233 -7.5 233.93 -8.5Q234.86 -9.5 234.86 -11V-89Q234.86 -90.5 233.93 -91.5Q233 -92.5 231.29 -92.93L226.86 -93.79Q224 -94.64 224 -97.07Q224 -98.43 224.96 -99.21Q225.93 -100 227.93 -100H261.29Q276.5 -100 287.25 -95.36Q298 -90.71 303.71 -82.54Q309.43 -74.36 309.43 -63.86ZM346.5 -64.36V-10.64Q346.5 -8.57 347.18 -7.57Q347.86 -6.57 349.14 -6.14L352.14 -5.43Q353.43 -5 354.07 -4.32Q354.71 -3.64 354.71 -2.64Q354.71 -1.43 353.86 -0.71Q353 0 351.14 0H324.14Q322.29 0 321.43 -0.71Q320.57 -1.43 320.57 -2.64Q320.57 -3.64 321.18 -4.32Q321.79 -5 323.14 -5.43L326.21 -6.14Q327.57 -6.57 328.25 -7.54Q328.93 -8.5 328.93 -10.57V-53.29Q328.93 -55 328.36 -55.75Q327.79 -56.5 326.57 -56.71L322.29 -56.93Q321 -57.14 320.46 -57.75Q319.93 -58.36 319.93 -59.21Q319.93 -60.29 320.57 -60.96Q321.21 -61.64 323 -62.21L335.57 -66.79Q338.14 -67.71 339.64 -68.11Q341.14 -68.5 342.29 -68.5Q344.36 -68.5 345.43 -67.36Q346.5 -66.21 346.5 -64.36ZM336.14 -80.57Q330.93 -80.57 327.79 -83.32Q324.64 -86.07 324.64 -90.5Q324.64 -94.93 327.79 -97.61Q330.93 -100.29 336.14 -100.29Q341.36 -100.29 344.54 -97.57Q347.71 -94.86 347.71 -90.5Q347.71 -86.07 344.54 -83.32Q341.36 -80.57 336.14 -80.57Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="08-fraunces/kapi-stacked.svg" alt="" style="--r:1.0000"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Warme Soft-Serif mit weichen Tropfenformen und freundlichem Rhythmus – menschlich statt institutionell, und als Kontrast zum lockeren Marker-Claim überraschend stimmig. Trägt neben dem Ring mit Gewicht und Ruhe.</p><p class="specimen" style="font-family:'Fraunces';font-weight:500">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Serifen verlieren bei 28 px Ringhöhe an Feinheit; Gesamtanmutung eher Boutique oder Verlag als Nachbarschaft, daher bewusst als Gegenpol und nicht als Favorit.</p><p class="score"><span>Jury-Schnitt</span><strong>7,5</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v09" aria-labelledby="h09">
+  <header class="variant-head">
+    <span class="num">09</span>
+    <h2 id="h09">Rund und herzlich</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Gabarito · Gewicht 600 · Sans</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="09-gabarito/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Gabarito"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="09-gabarito/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 260.50 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(110.595 64.400) scale(0.50800)">
+<path fill="#ffffff" d="M9.99 0V-100H29.22V0ZM65.64 0 22.32 -48.46V-51.25L66.67 -100H90.6L41.7 -46.26L42.58 -53.45L90.9 0ZM115.18 -38.03H164.52V-20.12H115.18ZM94.33 0 129.87 -100H152.34L186.7 0H167.31L138.39 -86.78H143.97L113.72 0ZM212.75 -47.58H231.54Q240.06 -47.58 245.05 -51.98Q250.05 -56.39 250.05 -64.46Q250.05 -72.98 245.13 -77.31Q240.21 -81.64 231.69 -81.64H212.6L216.71 -85.9V0H197.48V-100H233.45Q244.47 -100 252.54 -95.52Q260.62 -91.04 265.17 -83.11Q269.72 -75.18 269.72 -64.46Q269.72 -53.89 265.17 -45.89Q260.62 -37.89 252.47 -33.48Q244.32 -29.07 233.45 -29.07H212.75ZM300.33 0H281.09V-71.81H300.33ZM279.03 -94.13Q279.03 -99.41 282.19 -102.72Q285.35 -106.02 290.63 -106.02Q295.92 -106.02 299.08 -102.72Q302.23 -99.41 302.23 -94.13Q302.23 -89.13 299.08 -85.9Q295.92 -82.67 290.63 -82.67Q285.35 -82.67 282.19 -85.9Q279.03 -89.13 279.03 -94.13Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="09-gabarito/kapi-stacked.svg" alt="" style="--r:1.0000"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Rund-geometrische Sans mit weichen Terminals und offenem Charakter – die wärmste der Sans-Varianten, deren Formen sich mit den Ringfiguren verbinden, ohne in Nunito-Blasenoptik zu rutschen. Nahbar, freundlich, gut lesbar.</p><p class="specimen" style="font-family:'Gabarito';font-weight:600">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Von allen Sans am nächsten an der Verspieltheitsgrenze, die der Auftraggeber früher abgelehnt hat; je nach Kontext kann sie leicht weich wirken.</p><p class="score"><span>Jury-Schnitt</span><strong>7,3</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+<div class="wrap"><section class="variant" id="v10" aria-labelledby="h10">
+  <header class="variant-head">
+    <span class="num">10</span>
+    <h2 id="h10">Schneller Stift</h2>
+    <a class="back" href="#cmp-h">Schnellvergleich<span aria-hidden="true"> ↑</span></a>
+    <p class="variant-font">Covered By Your Grace · Gewicht 400 · Handschrift / Marker</p>
+  </header>
+  <div class="lockups">
+    <figure class="lockup-primary"><img src="10-covered-by-your-grace/kapi-primary.svg" alt="KAPi-Logo, Wortmarke in Covered By Your Grace"><figcaption>Primärlogo</figcaption></figure>
+    <div class="proofs">
+      <figure class="proof proof--pill"><div class="pill"><img src="10-covered-by-your-grace/kapi-primary.svg" alt="" style="height:28.00px"><span class="pill-nav" aria-hidden="true"><span>Termine</span><span>Angebote</span><span>Kontakt</span></span></div><figcaption>Header-Pille, Ringhöhe 28 px</figcaption></figure>
+      <figure class="proof proof--inv"><div class="ink"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4.03 -2.00 256.21 81.98" role="img" class="inv-svg" focusable="false" preserveAspectRatio="xMinYMid meet" style="--r:1.0000" aria-label="KAPi – Kappelrodeck International">
+<path fill="#c52866" d="M33 79.44A34 34 0 0 1 16.01 50.9L24.02 50.9A26 26 0 0 0 37 72.52A4 4 0 0 1 33 79.44Z"/>
+<path fill="#6aa12f" d="M16.01 49.1A34 34 0 0 1 32.23 21.02L36.23 27.95A26 26 0 0 0 24.02 49.1Z"/>
+<path fill="#ef8f1e" d="M33.79 20.12A34 34 0 0 1 66.21 20.12L62.21 27.05A26 26 0 0 0 37.79 27.05Z"/>
+<path fill="#0a93d6" d="M67.77 21.02A34 34 0 0 1 83.99 49.1L75.98 49.1A26 26 0 0 0 63.77 27.95Z"/>
+<path fill="#e2231a" d="M83.99 50.9A34 34 0 0 1 67 79.44A4 4 0 0 1 63 72.52A26 26 0 0 0 75.98 50.9Z"/>
+<circle cx="11.03" cy="72.5" r="7" fill="#c52866"/>
+<circle cx="11.03" cy="27.5" r="7" fill="#6aa12f"/>
+<circle cx="50" cy="5" r="7" fill="#ef8f1e"/>
+<circle cx="88.97" cy="27.5" r="7" fill="#0a93d6"/>
+<circle cx="88.97" cy="72.5" r="7" fill="#e2231a"/>
+<g transform="translate(113.844 66.000) scale(0.52500)">
+<path fill="#ffffff" d="M11.83 -22.26Q10.12 -23.04 8.64 -24.76Q7.16 -26.47 7.16 -28.18Q7.16 -30.36 8.49 -31.92Q9.81 -33.48 9.81 -35.65Q9.81 -39.24 8.95 -42.82Q8.1 -46.4 8.56 -50.13L4.05 -94.04V-94.35Q4.05 -96.22 5.61 -98.25Q7.16 -100.27 9.19 -99.96Q9.65 -99.96 10.51 -99.72Q11.37 -99.49 12.46 -99.1Q13.55 -98.71 14.4 -98.25Q15.26 -97.78 15.73 -97.31Q16.04 -97 16.82 -95.44Q17.59 -93.89 17.75 -93.42Q19 -88.9 18.92 -83.38Q18.84 -77.85 19.15 -73.02Q19.31 -71.31 19.54 -67.65Q19.77 -63.99 20.16 -60.33Q20.55 -56.67 21.02 -53.95Q21.49 -51.22 21.95 -51.22L22.26 -51.38Q30.21 -59.32 36.2 -67.81Q42.19 -76.29 46.09 -86.72Q46.09 -87.04 46.4 -87.97Q46.71 -88.9 47.02 -89.92Q47.33 -90.93 47.57 -91.94Q47.8 -92.95 47.96 -93.42Q47.96 -93.42 48.11 -94.35Q48.27 -95.29 48.58 -96.3Q48.89 -97.31 49.28 -98.25Q49.67 -99.18 50.13 -99.18H57.3Q58.39 -99.18 59.09 -98.4Q59.79 -97.62 60.26 -96.53Q60.72 -95.44 60.88 -94.43Q61.03 -93.42 61.03 -92.8Q61.03 -92.64 60.8 -92.1Q60.57 -91.55 60.41 -91.4V-90.15Q59.17 -85.79 57.76 -82.21Q56.36 -78.63 54.73 -75.2Q53.09 -71.78 51.07 -68.35Q49.05 -64.93 46.71 -61.03Q45.93 -59.79 44.22 -58.31Q42.51 -56.83 42.04 -55.12L27.71 -38.15L25.69 -34.1H26.31Q33.01 -35.81 39.16 -36.59Q45.31 -37.37 51.38 -37.68Q57.45 -37.99 63.68 -37.99Q69.91 -37.99 76.92 -38.15Q77.07 -38.15 78 -38.22Q78.94 -38.3 79.87 -38.46Q80.81 -38.61 81.66 -38.69Q82.52 -38.77 82.83 -38.77H84.23Q85.95 -38.77 88.05 -38.15Q90.15 -37.52 90.77 -35.34Q91.4 -33.63 90.23 -31.68Q89.06 -29.74 87.5 -28.96Q87.04 -28.8 85.87 -28.65Q84.7 -28.49 83.45 -28.26Q82.21 -28.03 81.12 -27.79Q80.03 -27.56 79.56 -27.56H77.54Q74.27 -27.4 69.36 -27.4Q64.46 -27.4 59.94 -27.25Q54.65 -27.09 48.73 -26.94L25.69 -22.26V-21.33Q25.69 -17.91 26.7 -14.64Q27.71 -11.37 27.71 -7.94Q27.71 -4.83 26.16 -2.41Q24.6 0 21.02 0Q19.15 0 16.97 -2.02Q14.79 -4.05 14.32 -5.92L11.83 -22.26ZM96.07 -9.81Q96.07 -19.15 97.31 -28.34Q98.56 -37.52 99.49 -46.71Q99.49 -47.18 99.65 -48.81Q99.8 -50.45 100.04 -52.31Q100.27 -54.18 100.5 -55.82Q100.74 -57.45 100.74 -57.92V-58.54L107.28 -107.12Q106.96 -110.23 108.29 -112.65Q109.61 -115.06 113.19 -115.06Q117.09 -115.53 119.65 -114.05Q122.22 -112.57 123.94 -110.23Q125.65 -107.9 126.74 -105.1Q127.83 -102.29 129.07 -99.96Q129.85 -97.78 131.02 -94.82Q132.19 -91.86 133.82 -87.35Q135.46 -82.83 137.72 -76.29Q139.97 -69.75 142.93 -60.41L143.55 -59.79Q144.64 -60.41 147.68 -61.81Q150.72 -63.21 154.06 -64.77Q157.41 -66.33 160.37 -67.73Q163.33 -69.13 164.57 -69.6Q164.73 -69.91 165.43 -70.14Q166.13 -70.38 166.44 -70.53H166.75Q168.31 -70.53 169.09 -69.36Q169.87 -68.2 169.87 -67.11Q169.87 -65.39 169.09 -64.15Q168.31 -62.9 167.3 -61.89Q166.29 -60.88 165.12 -59.94Q163.95 -59.01 163.33 -57.92L147.91 -50.13Q147.29 -49.36 147.29 -48.89Q147.29 -47.64 148.61 -45Q149.94 -42.35 150.72 -40.79Q151.18 -39.86 152.27 -37.37Q153.36 -34.88 154.61 -32.23Q155.85 -29.58 157.02 -27.17Q158.19 -24.76 158.66 -23.82V-23.35Q158.66 -17.75 153.05 -17.75Q151.34 -17.75 149.47 -18.14Q147.6 -18.53 146.67 -20.4L136.24 -42.66H134.83Q128.92 -38.15 122.22 -33.79Q115.53 -29.43 108.52 -26.31Q107.43 -20.71 107.2 -14.95Q106.96 -9.19 107.28 -3.43Q106.03 -1.71 104.79 -0.86Q103.54 0 101.36 0Q99.18 0 98.09 -1.01Q97 -2.02 96.53 -3.5Q96.07 -4.98 96.07 -6.7Q96.07 -8.41 96.07 -9.81ZM109.92 -40.01Q114.59 -41.88 119.03 -45Q123.47 -48.11 127.52 -50.76Q127.98 -51.07 128.68 -51.38Q129.39 -51.69 130.01 -52.16Q130.63 -52.63 131.57 -53.25V-54.49L117.24 -95.29L116.62 -95.91Q116.15 -94.98 115.45 -90.62Q114.75 -86.26 113.89 -79.33Q113.04 -72.4 112.03 -63.37Q111.01 -54.34 109.92 -44.06ZM193.38 -30.98Q193.53 -34.1 193.3 -37.21Q193.07 -40.33 192.75 -43.44Q192.6 -44.22 192.37 -45.93Q192.13 -47.64 192.13 -47.96Q192.13 -48.11 191.82 -48.66Q191.51 -49.2 191.51 -49.36L191.82 -49.67Q192.29 -50.13 192.13 -50.13V-80.18H191.51Q189.64 -78 187.15 -75.51Q184.66 -73.02 181.23 -73.02Q178.74 -73.02 176.48 -74.74Q174.23 -76.45 174.23 -79.25V-79.56Q174.23 -79.72 174.38 -80.03Q174.54 -80.34 174.69 -80.65Q174.85 -81.12 175.01 -81.43L192.44 -96.69V-105.25Q192.44 -106.81 194.31 -107.67Q196.18 -108.52 197.43 -108.52Q199.45 -108.52 201.16 -107.51Q202.88 -106.5 204.59 -106.5Q206.14 -106.5 207.39 -107.43Q208.64 -108.37 209.88 -109.14Q215.8 -112.73 221.33 -114.59Q226.85 -116.46 233.7 -116.46Q236.66 -116.46 240.79 -115.92Q244.91 -115.37 248.73 -113.97Q252.54 -112.57 255.19 -110.08Q257.84 -107.59 257.84 -103.7Q257.84 -96.69 255.03 -90.31Q252.23 -83.92 247.25 -78.94Q240.71 -72.71 235.03 -67.81Q229.34 -62.9 222.34 -57.92Q222.18 -57.76 222.03 -57.53Q221.87 -57.3 221.71 -57.14L206.61 -46.71Q205.83 -46.09 205.83 -44.45Q205.83 -42.82 205.83 -42.35Q205.83 -37.83 206.38 -33.4Q206.92 -28.96 207.55 -24.44Q208.17 -19.93 208.71 -15.41Q209.26 -10.9 209.26 -6.38Q209.26 -3.89 208.09 -1.95Q206.92 0 203.97 0Q201.79 0 199.37 -1.79Q196.96 -3.58 196.65 -5.92ZM205.83 -61.03 234.17 -82.68Q236.04 -84.08 237.99 -86.33Q239.93 -88.59 241.57 -91.16Q243.2 -93.73 244.29 -96.53Q245.38 -99.34 245.38 -101.83Q245.38 -103.38 244.06 -104.24Q242.73 -105.1 241.02 -105.49Q239.31 -105.88 237.52 -105.88Q235.73 -105.88 234.64 -105.88Q227.63 -105.88 221.79 -102.68Q215.95 -99.49 210.66 -95.91Q210.35 -95.6 209.41 -95.05Q208.48 -94.51 207.55 -93.81Q206.61 -93.11 205.91 -92.48Q205.21 -91.86 205.21 -91.4V-61.81ZM264.22 -5.92Q262.66 -21.49 261.57 -32.54Q260.48 -43.6 259.71 -51.07Q258.93 -58.54 258.38 -62.98Q257.84 -67.42 257.53 -69.68Q257.21 -71.93 257.06 -72.71Q256.9 -73.49 256.9 -73.65V-74.27Q256.9 -75.98 258.38 -77.15Q259.86 -78.32 261.42 -78.32Q263.75 -78.32 266.48 -77.54Q269.2 -76.76 270.14 -74.27Q271.54 -66.64 272.08 -58.85Q272.63 -51.07 273.02 -43.36Q273.41 -35.65 274.11 -27.87Q274.81 -20.09 276.68 -12.46Q276.68 -12.14 276.91 -11.21Q277.14 -10.28 277.38 -9.19Q277.61 -8.1 277.77 -7.16Q277.92 -6.23 277.92 -5.92V-5.61Q277.92 -5.45 278.08 -5.29Q278.08 -3.43 276.36 -1.56Q274.65 0.31 272.78 0Q272.32 -0.16 270.53 -0.54Q268.74 -0.93 268.11 -1.25Q267.65 -1.4 266.87 -1.95Q266.09 -2.49 265.39 -3.11Q264.69 -3.74 264.22 -4.52Q263.75 -5.29 264.22 -5.92ZM255.5 -119.42Q255.5 -120.51 257.29 -121.37Q259.08 -122.22 260.02 -122.22Q262.35 -122.22 265.23 -120.9Q268.11 -119.58 268.11 -116.93Q268.11 -114.28 267.41 -113.35Q266.71 -112.41 264.06 -112.41Q261.26 -112.41 258.38 -114.28Q255.5 -116.15 255.5 -119.42Z"/>
+</g>
+</svg></div><figcaption>Invers auf Ink</figcaption></figure>
+      <figure class="proof proof--stack"><div class="stack"><img src="10-covered-by-your-grace/kapi-stacked.svg" alt="" style="--r:1.0082"></div><figcaption>Gestapelt</figcaption></figure>
+    </div>
+  </div>
+  <figure class="claim-check"><img src="10-covered-by-your-grace/kapi-primary.svg" alt="" class="claim-logo" style="--r:1.0000"><img src="../../assets/logo/claim-stark-durch-vielfalt.svg" alt="stark durch Vielfalt" class="claim-line"><figcaption>Verwandtschaft mit dem Claim: Wortmarke über der originalen Handschrift „stark durch Vielfalt“</figcaption></figure>
+  <div class="variant-text">
+    <div class="col"><h3>Charakter</h3><p>Schmaler, rechtsgeneigter Marker mit genau dem Tempo des Claims – lebendig, unprätentiös, erwachsen. Ergibt eine kompakte, griffige Wortmarke, die unter dem Claim wie aus derselben Hand wirkt.</p><p class="specimen" style="font-family:'Covered By Your Grace';font-weight:400">Kappelrodeck International&nbsp;· Termine&nbsp;· Angebote&nbsp;· Mitmachen</p></div>
+    <div class="col"><h3>Einschränkung</h3><p>Strich deutlich dünner als Claim und Ringbögen, wirkt bei 28 px und invers leicht; das P ist kantig und das A eher ein Dreieck – Lesbarkeit gut, Harmonie mit den Rundungen begrenzt.</p><p class="score"><span>Jury-Schnitt</span><strong>7</strong><span class="of">/ 10</span></p></div>
+  </div>
+</section></div>
+</main>
+
+<section class="reco" aria-labelledby="reco-h">
+  <div class="wrap">
+    <p class="eyebrow">Empfehlung</p>
+    <h2 id="reco-h">Drei zur Entscheidung</h2>
+    <ol>
+<li><span class="num">01</span><a href="#v01"><img src="01-caveat-brush/kapi-primary.svg" alt="KAPi in Caveat Brush – zur Variante 01"></a><p><strong>Caveat Brush – Marker wie der Claim.</strong> Strich, Neigung und Tempo kommen dem Claim am nächsten – die Wortmarke bleibt dabei kräftig und auch bei 28 px klar lesbar.</p></li>
+<li><span class="num">02</span><a href="#v02"><img src="02-plus-jakarta-sans/kapi-primary.svg" alt="KAPi in Plus Jakarta Sans – zur Variante 02"></a><p><strong>Plus Jakarta Sans – Ruhig und zeitgemäß.</strong> Die ruhige, verlässliche Alltagsvariante ohne Kindlich-Risiko; lebt vom Zusammenspiel mit Ring und Claim.</p></li>
+<li><span class="num">03</span><a href="#v03"><img src="03-mansalva/kapi-primary.svg" alt="KAPi in Mansalva – zur Variante 03"></a><p><strong>Mansalva – Marker mit Schwung.</strong> Die lebendigste Handschrift mit Haltung – mehr Schwung als Caveat Brush, braucht etwas mehr Luft zum Ring.</p></li>
+    </ol>
+    <p class="web-note">Alle zehn Varianten liegen als Primärlogo, gestapelt und als reine Wortmarke vor – jeweils als konturierter SVG-Pfad (<code>kapi-primary.svg</code>, <code>kapi-stacked.svg</code>, <code>wortmarke.svg</code>), der ohne Schriftdatei lädt und überall gleich aussieht. Die zugehörige Schrift kann zusätzlich, selbst gehostet per <code>@font-face</code>, für Überschriften eingesetzt werden; nötig ist das nicht.</p>
+  </div>
+</section>
+<footer class="foot"><div class="wrap">Alle Schriften SIL Open Font License, selbst gehostet unter <code>fonts/</code>. Die „eigene Handschrift“ nutzt die vektorisierten Buchstaben des Claims. Stand Dezember 2026.</div></footer>
+<nav class="rail" aria-label="Sprungmarken"><a class="top" href="#cmp-h">Vergleich</a><a href="#v01" aria-label="Variante 01: Caveat Brush">01</a><a href="#v02" aria-label="Variante 02: Plus Jakarta Sans">02</a><a href="#v03" aria-label="Variante 03: Mansalva">03</a><a href="#v04" aria-label="Variante 04: Eigene Handschrift">04</a><a href="#v05" aria-label="Variante 05: Kalam">05</a><a href="#v06" aria-label="Variante 06: Outfit">06</a><a href="#v07" aria-label="Variante 07: Bricolage Grotesque">07</a><a href="#v08" aria-label="Variante 08: Fraunces">08</a><a href="#v09" aria-label="Variante 09: Gabarito">09</a><a href="#v10" aria-label="Variante 10: Covered By Your Grace">10</a><a class="end" href="#reco-h">Fazit</a></nav>
+</body>
+</html>
