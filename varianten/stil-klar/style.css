@@ -120,8 +120,11 @@ p { margin: 0; }
 .hero[data-zeit="morgen"] .btn-glass:hover, .hero[data-zeit="tag"] .btn-glass:hover { background: rgba(255,255,255,.85); }
 .btn-glass:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .link-quiet { font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.hero-langs { position: absolute; left: 0; right: 0; bottom: 28px; padding: 0 var(--gutter); font-size: 13px; letter-spacing: .04em; opacity: .72; }
-.hero[data-zeit="abend"] .hero-langs, .hero[data-zeit="nacht"] .hero-langs { text-shadow: 0 1px 10px rgba(10,10,20,.55); opacity: .85; }
+/* Pfeil nach unten: zeigt, dass es weitergeht */
+.hero-down { position: absolute; left: 50%; bottom: 26px; display: grid; place-items: center; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; color: inherit; opacity: .75; transition: opacity .3s; animation: nudge 2.4s var(--ease) infinite; }
+.hero-down:hover { opacity: 1; }
+.hero-down:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 /* ---------- Abschnitte ---------- */
 .sec { padding-top: clamp(88px, 12vw, 160px); padding-bottom: clamp(88px, 12vw, 160px); }
@@ -284,7 +287,7 @@ h2 { margin-top: 0; font: 600 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
   .facts div, .contact-list div, .kapi-facts div { grid-template-columns: 1fr; gap: 4px; }
   .specials { grid-template-columns: 1fr; padding: 0 6px; }
   .hero { padding-bottom: 120px; }
-  .hero-langs { bottom: 22px; line-height: 1.7; }
+  .hero-down { bottom: 18px; }
   .today { padding: 12px 20px 13px; }
   .today-list { font-size: 15px; }
   .eyebrow { letter-spacing: .2em; font-size: 12px; }
@@ -304,12 +307,12 @@ h2 { margin-top: 0; font: 600 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
 html:has(body:not([data-page])) { scroll-padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .sky, .today.is-live .dot { animation: none; }
+  .js .sky, .today.is-live .dot, .hero-down { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .greet-word, .greet-lang { transition: none; }
 }
 @media print {
-  .site-header, .menu, .hero-actions, .hero-langs, .sky { display: none !important; }
+  .site-header, .menu, .hero-actions, .hero-down, .sky { display: none !important; }
   .hero { min-height: 0; color: var(--ink); padding: 24px 0; }
   .sec, .quote { padding: 32px 0; }
   .quote { background: none; color: var(--ink); }
