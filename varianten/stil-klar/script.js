@@ -57,19 +57,23 @@
     var text = box.querySelector('.today-text');
     var jetzt = now.getHours() * 60 + now.getMinutes();
     var heute = amTag(now).filter(function (e) { return min(e.bis) > jetzt; });
-    var msg = '';
+    /* [vorne, Veranstaltung (fett), hinten] */
+    var msg = null;
     if (heute.length) {
       var e = heute[0];
-      if (min(e.von) <= jetzt) { msg = 'Gerade im KaM·in: ' + e.titel + ' · bis ' + e.bis + ' Uhr'; box.classList.add('is-live'); }
-      else msg = 'Heute im KaM·in: ' + e.titel + ' · ab ' + e.von + ' Uhr';
+      if (min(e.von) <= jetzt) { msg = ['Gerade jetzt: ', e.titel, ' · bis ' + e.bis + ' Uhr']; box.classList.add('is-live'); }
+      else msg = ['Heute im KaM·in: ', e.titel, ' · ab ' + e.von + ' Uhr'];
     } else {
       for (var i = 1; i <= 14 && !msg; i++) {
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
         var l = amTag(d);
-        if (l.length) msg = 'Nächster Termin: ' + (i === 1 ? 'morgen' : tage[d.getDay()]) + ', ' + l[0].von + ' Uhr · ' + l[0].titel;
+        if (l.length) msg = ['Nächster Termin: ' + (i === 1 ? 'morgen' : tage[d.getDay()]) + ', ' + l[0].von + ' Uhr · ', l[0].titel, ''];
       }
     }
-    if (msg) text.textContent = msg;
+    if (msg) {
+      var b = document.createElement('strong'); b.textContent = msg[1];
+      text.textContent = msg[0]; text.appendChild(b); text.appendChild(document.createTextNode(msg[2]));
+    }
     /* Heutige Zeilen im Wochenprogramm markieren */
     var wd = now.getDay() || 7;
     document.querySelectorAll('.week li').forEach(function (li) {
