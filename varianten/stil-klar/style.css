@@ -7,7 +7,7 @@
 @font-face { font-family: 'Caveat Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('../../assets/fonts/caveat-brush-400.woff2') format('woff2'); }
 
 :root {
-  --ink: #1d1d1b; --ink-2: #4a4844; --mut: #5d5b57; --line: #e7e4de; --paper: #fbfaf7; --white: #fff;
+  --ink: #1d1d1b; --head: #3a3936; --ink-2: #4a4844; --mut: #5d5b57; --line: #e7e4de; --paper: #fbfaf7; --white: #fff;
   /* Logo-Farben (Anordnung 01) · base / ink = Text auf hellen Flächen (≥ 4,5 : 1) / soft = Fläche */
   --terracotta: #c9552e; --terracotta-deep: #a44526; --terracotta-soft: #faf0ec;
   --salbei: #5f9f6c;     --salbei-deep: #45734e;     --salbei-soft: #f1f6f2;
@@ -120,7 +120,7 @@ p { margin: 0; }
 .kicker { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c-deep); }
 .kicker::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .kicker-ink { color: var(--mut); } .kicker-ink::before { background: var(--ink); }
-h2 { margin-top: 0; font: 500 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+h2 { margin-top: 0; font: 600 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-spacing: -.03em; color: var(--head); text-wrap: balance; }
 .sec-head { max-width: 760px; }
 .body-l { margin-top: 22px; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.65; color: var(--ink-2); }
 .small { font-size: 15px; color: var(--mut); max-width: 520px; }
@@ -181,18 +181,18 @@ h2 { margin-top: 0; font: 500 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .contact .contact-actions .btn { margin-top: 0; }
 .join { margin-top: clamp(64px, 8vw, 104px); padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: var(--c-soft); }
-.join-title { font: 500 clamp(26px, 3vw, 36px)/1.15 var(--sans); letter-spacing: -.02em; }
+.join-title { font: 600 clamp(26px, 3vw, 36px)/1.15 var(--sans); letter-spacing: -.02em; color: var(--head); }
 .join .steps { margin-top: 28px; }
 
 /* Aktuelles-Seite */
 .news-page { padding-top: clamp(140px, 16vw, 200px); padding-bottom: clamp(80px, 10vw, 140px); }
 .news-head { max-width: 760px; }
-.news-title { margin-top: 0; font: 500 clamp(42px, 6vw, 76px)/1.06 var(--sans); letter-spacing: -.035em; }
+.news-title { margin-top: 0; font: 600 clamp(42px, 6vw, 76px)/1.06 var(--sans); letter-spacing: -.035em; color: var(--head); }
 .posts { margin-top: 64px; border-top: 1px solid var(--ink); max-width: 860px; }
 .post { padding: 36px 0 40px; border-bottom: 1px solid var(--line); }
 .post-meta { display: flex; gap: 14px; align-items: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
 .post-meta span { color: var(--c-deep); font-weight: 600; }
-.post h2 { margin-top: 10px; font: 500 clamp(24px, 2.6vw, 32px)/1.25 var(--sans); letter-spacing: -.015em; }
+.post h2 { margin-top: 10px; font: 600 clamp(24px, 2.6vw, 32px)/1.25 var(--sans); letter-spacing: -.015em; }
 .post p { margin-top: 12px; color: var(--ink-2); max-width: 680px; }
 .post a { color: var(--c-deep); text-underline-offset: 3px; }
 .post-note { font-size: 13px; color: var(--mut) !important; font-style: italic; }
@@ -212,7 +212,7 @@ h2 { margin-top: 0; font: 500 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
 /* Haltung */
 .quote { background: #1d1d1b; color: #fff; padding: clamp(96px, 14vw, 180px) 0; text-align: center; }
 .quote blockquote { margin: 0 auto; max-width: 1000px; }
-.quote blockquote p { font: 500 clamp(28px, 3.8vw, 50px)/1.18 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+.quote blockquote p { font: 600 clamp(28px, 3.8vw, 50px)/1.18 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
 .quote figcaption { margin-top: 36px; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.66); }
 .quote figure { margin: 0 auto; }
 
@@ -238,7 +238,7 @@ h2 { margin-top: 0; font: 500 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
 
 /* Fuß */
 .site-footer { padding: clamp(80px, 10vw, 140px) 0 max(40px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--white); }
-.footer-big { font: 500 clamp(48px, 9vw, 120px)/1 var(--sans); letter-spacing: -.04em; text-align: center; }
+.footer-big { font: 600 clamp(48px, 9vw, 120px)/1 var(--sans); letter-spacing: -.04em; color: var(--head); text-align: center; }
 .footer-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: center; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line); color: var(--mut); font-size: 15px; }
 .footer-logo { color: var(--ink); } .footer-logo .logo { width: 180px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; }
