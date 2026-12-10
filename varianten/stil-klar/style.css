@@ -391,3 +391,5 @@ main > section h2, .news-page h1 { color: var(--c-deep); }
 #programm .week { border-top: 0; margin-top: clamp(36px, 4vw, 56px); }
 @media (min-width: 601px) { #programm .sec-head h2 { white-space: nowrap; } }
 #programm .sec-head h2 { color: color-mix(in srgb, var(--c) 42%, transparent); }
+#programm .sec-head h2 { margin: calc(var(--mark-size) * .08) 0 0 calc(var(--mark-size) * 1.44); font: 400 calc(var(--mark-size) * .3)/1 var(--hand); letter-spacing: 0; text-transform: none; white-space: nowrap; color: color-mix(in srgb, var(--c) 55%, transparent); transform: rotate(-3deg); transform-origin: left center; }
+#programm .week { margin-top: clamp(28px, 3vw, 40px); }
