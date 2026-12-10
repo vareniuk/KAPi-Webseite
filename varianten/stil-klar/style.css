@@ -112,15 +112,14 @@ p { margin: 0; }
 .today strong { font-weight: 600; }
 .today.is-live .dot { background: #6fc27f; animation: blink 1.6s ease-in-out infinite; }
 @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(111,194,127,.55); } 50% { opacity: .35; box-shadow: 0 0 0 6px rgba(111,194,127,0); } }
-/* „Heute“-Karte und Weg zum Wochenprogramm gehören zusammen */
-.today { min-width: min(100%, 340px); }
-.today-more { display: flex; align-items: center; justify-content: center; gap: .5em; margin: 18px -26px -15px; padding: 18px 26px 19px; border-top: 1px solid rgba(255,255,255,.24); border-radius: 0 0 24px 24px; background: rgba(255,255,255,.08); font-size: 18px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; color: inherit; transition: background-color .3s; }
+/* „Heute“-Karte; der Knopf zum Wochenprogramm sitzt auf ihrer unteren Kante */
+.today { position: relative; min-width: min(100%, 340px); margin-bottom: 26px; padding-bottom: 44px; }
+.today-more { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); display: inline-flex; align-items: center; gap: .5em; min-height: 50px; padding: 0 26px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 600; white-space: nowrap; text-decoration: none; box-shadow: 0 10px 26px -12px rgba(0,0,0,.5); transition: box-shadow .3s, transform .3s var(--ease); }
 .today-more::after { content: '→'; transition: transform .3s var(--ease); }
-.today-more:hover { background: rgba(255,255,255,.18); }
+.today-more:hover { box-shadow: 0 14px 32px -12px rgba(0,0,0,.55); transform: translate(-50%, calc(50% - 1px)); }
 .today-more:hover::after { transform: translateX(3px); }
-.today-more:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.hero[data-zeit="morgen"] .today-more, .hero[data-zeit="tag"] .today-more { border-top-color: rgba(29,29,27,.1); background: rgba(255,255,255,.45); }
-.hero[data-zeit="morgen"] .today-more:hover, .hero[data-zeit="tag"] .today-more:hover { background: rgba(255,255,255,.8); }
+.today-more:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.hero[data-zeit="morgen"] .today-more, .hero[data-zeit="tag"] .today-more { background: var(--ink); color: #fff; }
 .link-quiet { font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 /* Pfeil nach unten: zeigt, dass es weitergeht */
 .hero-down { position: absolute; left: 50%; bottom: 26px; display: grid; place-items: center; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; color: inherit; opacity: .75; transition: opacity .3s; animation: nudge 2.4s var(--ease) infinite; }
@@ -291,7 +290,8 @@ h2 { margin-top: 0; font: 600 clamp(36px, 4.8vw, 62px)/1.08 var(--sans); letter-
   .hero { padding-bottom: 120px; }
   .hero-down { bottom: 18px; }
   .today { padding: 12px 20px 13px; }
-  .today-more { margin: 16px -20px -13px; padding: 16px 20px 17px; font-size: 17px; }
+  .today { padding-bottom: 40px; }
+  .today-more { min-height: 48px; padding: 0 22px; font-size: 15px; }
   .today-list { font-size: 15px; }
   .eyebrow { letter-spacing: .2em; font-size: 12px; }
 }
