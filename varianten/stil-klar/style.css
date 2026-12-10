@@ -274,6 +274,8 @@ h2 { margin-top: 18px; font: 400 clamp(46px, 6.4vw, 84px)/1.02 var(--hand); lett
   .today { font-size: 14px; }
   .eyebrow { letter-spacing: .2em; font-size: 12px; }
 }
+/* Startseite: Sprungziele beginnen ganz oben (Kopfleiste schwebt über dem Innenabstand) */
+html:has(body:not([data-page])) { scroll-padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .sky, .today.is-live .dot { animation: none; }
