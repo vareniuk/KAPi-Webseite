@@ -47,18 +47,18 @@ p { margin: 0; }
 .brand { display: flex; color: inherit; }
 .logo { width: 150px; height: auto; overflow: visible; }
 .logo .seg > * { transition: opacity .5s var(--ease); }
-/* Standort-Anzeige im Logo: fünf Bereiche = fünf Köpfe, nur der Kopf des aktuellen Bereichs bleibt farbig */
+/* Standort-Anzeige im Logo: nur der Kopf des aktuellen Teils bleibt farbig
+   Programm = links · Über uns: Bürgertreff = unten links, KAPi = oben · Kontakt = unten rechts · Aktuelles = rechts */
 .site-header[data-active] .seg > * { opacity: .22; }
-.site-header[data-active="kamin"] .seg-bl > *, .site-header[data-active="programm"] .seg-l > *, .site-header[data-active="ueber-uns"] .seg-t > *,
-.site-header[data-active="mitmachen"] .seg-r > *, .site-header[data-active="kontakt"] .seg-br > * { opacity: 1; }
+.site-header[data-active="programm"] .seg-l > *, .site-header[data-active="kamin"] .seg-bl > *, .site-header[data-active="kapi"] .seg-t > *,
+.site-header[data-active="kontakt"] .seg-br > *, .site-header[data-active="aktuelles"] .seg-r > * { opacity: 1; }
 .nav { margin-left: auto; margin-right: 8px; }
 .nav ul { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
 .nav a { position: relative; display: block; padding: 10px 12px; font-size: 12.5px; white-space: nowrap; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.nav a[data-sec="programm"] { --dot: var(--salbei); } .nav a[data-sec="ueber-uns"] { --dot: var(--petrol); }
+.nav a[data-sec="kontakt"] { --dot: var(--beere); } .nav a[data-sec="aktuelles"] { --dot: var(--safran); }
 .nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--dot, currentColor); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
-.nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
-.nav a[data-sec="kamin"] { --dot: var(--terracotta); } .nav a[data-sec="programm"] { --dot: var(--salbei); } 
-.nav a[data-sec="mitmachen"] { --dot: var(--safran); } .nav a[data-sec="kontakt"] { --dot: var(--beere); }
-.nav a[data-sec="ueber-uns"] { --dot: var(--petrol); }
+.nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
 .bar-cta { min-height: 44px; padding: 0 20px; font-size: 14px; background: var(--petrol-deep); }
 .bar-cta::after { content: none; }
 .menu-btn { display: none; margin-left: auto; min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 14px/1 var(--sans); cursor: pointer; }
@@ -171,6 +171,28 @@ h2 { margin-top: 18px; font: 400 clamp(46px, 6.4vw, 84px)/1.02 var(--hand); lett
 .kapi-facts dd { margin: 0; }
 .wanted { margin-top: 40px; max-width: 760px; padding: 20px 24px; border-left: 4px solid var(--c); background: rgba(255,255,255,.7); border-radius: 0 14px 14px 0; color: var(--ink-2); }
 .wanted strong { color: var(--ink); }
+
+/* Kontakt & Mitmachen */
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.contact .contact-actions .btn { margin-top: 0; }
+.join { margin-top: clamp(64px, 8vw, 104px); padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: var(--c-soft); }
+.join-title { font: 400 clamp(32px, 4vw, 48px)/1.1 var(--hand); }
+.join .steps { margin-top: 28px; }
+
+/* Aktuelles-Seite */
+.news-page { padding-top: clamp(140px, 16vw, 200px); padding-bottom: clamp(80px, 10vw, 140px); }
+.news-head { max-width: 760px; }
+.news-title { margin-top: 18px; font: 400 clamp(56px, 8vw, 104px)/1 var(--hand); }
+.posts { margin-top: 64px; border-top: 1px solid var(--ink); max-width: 860px; }
+.post { padding: 36px 0 40px; border-bottom: 1px solid var(--line); }
+.post-meta { display: flex; gap: 14px; align-items: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.post-meta span { color: var(--c-deep); font-weight: 600; }
+.post h2 { margin-top: 10px; font: 600 clamp(24px, 2.6vw, 32px)/1.25 var(--sans); letter-spacing: -.015em; }
+.post p { margin-top: 12px; color: var(--ink-2); max-width: 680px; }
+.post a { color: var(--c-deep); text-underline-offset: 3px; }
+.post-note { font-size: 13px; color: var(--mut) !important; font-style: italic; }
+.post-photo { margin: 20px 0 0; } .post-photo img { width: 100%; height: auto; border-radius: 18px; }
+.news-back { margin-top: 48px; }
 
 /* Aktuelles */
 .news-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }

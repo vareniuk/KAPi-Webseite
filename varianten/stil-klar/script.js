@@ -4,13 +4,13 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.querySelector('.site-header');
   var hero = document.querySelector('.hero');
+  var fixedPage = document.body.getAttribute('data-page');
   var now = new Date();
 
   /* 1 · Himmel nach Tageszeit: morgen 5–11, tag 11–17, abend 17–21, nacht 21–5 */
   var h = now.getHours();
   var zeit = h >= 5 && h < 11 ? 'morgen' : h >= 11 && h < 17 ? 'tag' : h >= 17 && h < 21 ? 'abend' : 'nacht';
-  hero.setAttribute('data-zeit', zeit);
-  header.setAttribute('data-zeit', zeit);
+  if (hero) { hero.setAttribute('data-zeit', zeit); header.setAttribute('data-zeit', zeit); }
 
   /* 2 · Begrüßung in vielen Sprachen (alle Zeichen sind in Caveat Brush enthalten) */
   var greets = [
@@ -80,20 +80,22 @@
   }
 
   /* 4 · Kopf: Pille nach dem Himmel, Standort im Logo */
-  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > hero.offsetHeight - 140); };
+  var onScroll = function () { header.classList.toggle('is-scrolled', !hero || window.scrollY > hero.offsetHeight - 140); };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
   var secs = Array.prototype.slice.call(document.querySelectorAll('main [data-sec]'));
   var links = document.querySelectorAll('.nav a[data-sec]');
-  var setActive = function (id) {
+  /* data-sec = Kopf im Logo, data-nav = Menüpunkt (Über uns hat zwei Teile: Bürgertreff und KAPi) */
+  var setActive = function (id, nav) {
     if (id) header.setAttribute('data-active', id); else header.removeAttribute('data-active');
-    links.forEach(function (a) { if (a.getAttribute('data-sec') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    links.forEach(function (a) { if (a.getAttribute('data-sec') === nav) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
   var pick = function () {
-    var mid = window.innerHeight * 0.4, cur = null;
-    secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.getAttribute('data-sec'); });
-    setActive(cur);
+    if (fixedPage) return;
+    var mid = window.innerHeight * 0.4, cur = null, nav = null;
+    secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = s.getAttribute('data-sec'); nav = s.getAttribute('data-nav') || cur; } });
+    setActive(cur, nav);
   };
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; pick(); }); } }, { passive: true });
